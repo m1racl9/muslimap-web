@@ -1,0 +1,262 @@
+const drawings={
+mos:'<path d="M2 21h20M4 20V8m16 12V8M2.5 8h3l-1.5-4zM18.5 8h3l-1.5-4zM7 20v-7h10v7M7 13C5 9 10 8 12 5c2 3 7 4 5 8M10 21v-3a2 2 0 0 1 4 0v3M12 5V3"/>',
+room:'<path d="M4 21v-9c0-4 4-7 8-10 4 3 8 6 8 10v9H4zm3 0v-8q0-3.5 5-7 5 3.5 5 7v8M2 21h20"/>',
+search:'<circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>',
+fav:'<path d="M6 3h12q1 0 1 2v16l-7-4.6L5 21V5q0-2 1-2z"/>',
+map:'<path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
+close:'<path d="m6 6 12 12M6 18 18 6"/>',
+loc:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>',
+list:'<path d="M9 5h12m-12 7h12M9 19h12M3 5h1m-1 7h1m-1 7h1" stroke-width="2.2"/>',
+menu:'<path d="M3 6h18M3 12h18M3 18h12"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+home:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+down:'<path d="m6 9 6 6 6-6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>',
+layers:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+route:'<path d="M9 6h8a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h7"/><circle cx="5" cy="6" r="3"/><circle cx="18" cy="20" r="2.6"/>',
+}
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+drawings[k]+'</svg>'
+const esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(id,t,cls='')=>'<button class="'+cls+'" data-do="'+id+'">'+t+'</button>'
+const cities={'Казань':[55.77977,49.11553],'Альметьевск':[54.90079,52.28544],'Набережные Челны':[55.74358,52.43288],'Зеленодольск':[55.8463,48.5158],'Нижнекамск':[55.64366,51.7998],'Елабуга':[55.7576,52.03136],'Бугульма':[54.53529,52.8104],'Чистополь':[55.364,50.628],'Болгар':[54.975,49.03]}
+const dlg=$('dialog'),input=$('input'),result=$('#results')
+let points=[],filtered=[],kind='all',favorites=false,saved=new Set(),anchor=cities['Казань'],city='Казань',from='city',limit=24,mode='pd',chosen,timer,request=0
+try{saved=new Set(JSON.parse(localStorage.getItem('namaz-saved')||'[]'))}catch{}
+const map=L.map('map',{zoomControl:false,attributionControl:false,zoomSnap:.25,minZoom:5,maxZoom:19}).setView(anchor,15.25)
+L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map).addAttribution('<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>')
+let fallback=false
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).on('tileerror',()=>{
+ if(fallback)return;fallback=true
+ notify('Часть карты не загрузилась. Список и маршруты доступны.')
+}).addTo(map)
+const marks=L.layerGroup().addTo(map)
+const pin=(p,html,s,anchor,title)=>L.marker(p,{icon:L.divIcon({html,className:'',iconSize:[s,s],iconAnchor:anchor}),title,alt:title,keyboard:true,riseOnHover:true})
+let my,dataReady=false,autoPending=false,dialogOpener=null
+let autoLocation=true
+try{autoLocation=localStorage.getItem('muslimap-no-auto-location')!=='1'}catch{}
+function locationPreference(value){autoLocation=value;try{if(value)localStorage.removeItem('muslimap-no-auto-location');else localStorage.setItem('muslimap-no-auto-location','1')}catch{}}
+function clearLocation(){request++;autoPending=false;locationPreference(false);position(cities['Казань'],'Казань','city',14);if(my){my.remove();my=null}}
+function privacySettings(){modal('Настройки данных','<p>Геопозиция нужна только для поиска ближайших мест. Она не сохраняется в хранилище сайта. Карта загружается с OpenStreetMap; область просмотра может указывать на ваше примерное местоположение.</p><p>Автоматический запрос при открытии: <strong>'+(autoLocation?'включён':'выключен')+'</strong>.</p>'+btn('location-pref',autoLocation?'Отключить автозапрос':'Включить автозапрос','more')+btn('forget-location','Сбросить текущую геопозицию','more')+btn('clear-favorites','Удалить избранное с этого устройства','more')+'<p>Чтобы полностью отозвать разрешение, измените доступ к геопозиции в настройках браузера. Поиск по городу доступен без неё.</p><p><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия использования</a></p>')}
+const fmt=d=>d<1000?Math.round(d)+' м':(d/1000).toLocaleString('ru',{maximumFractionDigits:1})+' км'
+const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9әөңүҗһ]+/gi,' ').trim()
+function notify(message){clearTimeout(timer);$('#note').hidden=false;$('#note').textContent=message;timer=setTimeout(()=>$('#note').hidden=true,4300)}
+// Keep the map fixed underneath a freely resizable mobile sheet.
+const mobileSheet=matchMedia('(max-width:740px)'),sheet=$('#sheet'),head=$('#head'),grip=$('#grip')
+let sheetHeight=0,sheetDrag=null,suppressSheetClick=0,sheetResizeFrame=0
+function sheetBounds(){
+ const viewport=$('main').clientHeight
+ const top=Math.ceil($('header').getBoundingClientRect().bottom)+10
+ const safe=parseFloat(getComputedStyle(document.body).getPropertyValue('--sheet-safe'))||0
+ const min=54+safe,max=Math.max(min,viewport-top)
+ return {min,max,mid:Math.min(max,Math.max(min,Math.round(viewport*(viewport<=700?.47:.48))))}
+}
+function setSheetHeight(value,animate=false){
+ if(!mobileSheet.matches)return
+ const {min,max}=sheetBounds()
+ const h=Math.round(Math.max(min,Math.min(max,value)))
+ sheetHeight=h
+ sheet.classList.toggle('sheet-animate',animate)
+ document.body.style.setProperty('--sheet-height',h+'px')
+ const closed=h<=min+4,compact=h<Math.min(max,204),full=h>=max-8
+ document.body.classList.toggle('sheet-closed',closed)
+ document.body.classList.toggle('sheet-compact',compact)
+ document.body.classList.toggle('sheet-full',full)
+ document.body.classList.toggle('sheet-tools-hidden',h>max-150)
+ for(const el of [$('#results'),sheet.querySelector('nav'),sheet.querySelector('footer')]){
+  el.inert=closed||(compact&&el!==$('#results'))
+ }
+ $('#toggle').innerHTML=icon(full?'map':'list')+(full?'Карта':'Список')
+ $('#toggle').setAttribute('aria-expanded',String(full))
+ grip.setAttribute('aria-expanded',String(!closed))
+ grip.setAttribute('aria-label',closed?'Развернуть список мест':'Изменить высоту списка; стрелки вверх и вниз, Home — свернуть, End — развернуть')
+}
+function expand(state){
+ if(!mobileSheet.matches)return
+ const {mid,max}=sheetBounds()
+ setSheetHeight(state?max:mid,true)
+}
+function toggleSheet(){
+ const {min,mid,max}=sheetBounds()
+ setSheetHeight(sheetHeight<=min+5?mid:sheetHeight>=max-8?mid:max,true)
+}
+function visibleMapCenter(){
+ if(!mobileSheet.matches)return map.getCenter()
+ const size=map.getSize()
+ return map.containerPointToLatLng([size.x/2,Math.max(0,(size.y-sheetHeight)/2)])
+}
+function move(p,z){map.setView(p,z,{animate:false});$('#here').hidden=true}
+function center(p,z){if(mobileSheet.matches){const {mid}=sheetBounds();const offset=Math.min(sheetHeight||mid,map.getSize().y-40)/2;p=map.unproject(map.project(p,z).add([0,offset]),z)}move(p,z)}
+function showPins(){
+ marks.clearLayers()
+ const buckets=new Map(),z=map.getZoom(),b=map.getBounds().pad(.15)
+ for(let p of filtered){
+  if(!b.contains(p.ll))continue
+  let q=map.project(p.ll,z),key=z>=17?p.id:Math.floor(q.x/51)+'x'+Math.floor(q.y/51)
+  if(!buckets.has(key))buckets.set(key,[])
+  buckets.get(key).push(p)
+ }
+ for(let a of buckets.values()){
+  let p=a[0],cluster=a.length>1,pt=cluster?L.latLngBounds(a.map(x=>x.ll)).getCenter():p.ll
+  let m=pin(pt,cluster?'<span class="cl">'+a.length+'</span>':'<span class="marker '+p.type+'">'+icon(p.type)+'</span>',39,cluster?[19,19]:[19,43],cluster?'Приблизить группу из '+a.length:p.name)
+  m.on('click',()=>cluster?center(pt,Math.min(18,z+2)):detail(p)).addTo(marks)
+ }
+}
+map.on('moveend',showPins).on('dragend',()=>{cancelAuto();$('#here').hidden=false})
+map.on('click',e=>{if(picking)position(e.latlng,'Точка','manual',map.getZoom())})
+let picking=false
+function position(ll,label,source,z=15.25){
+ request++;autoPending=false;picking=false;$('#here').textContent='Искать в этой области';anchor=L.latLng(ll);city=label;from=source;input.value='';favorites=false;kind='all';expand(false)
+ if(my)my.remove()
+ my=pin(anchor,'<div class="origin '+(from==='gps'?'':'manual')+'"></div>',20,[10,10],from==='gps'?'Вы здесь':'Центр поиска').addTo(map)
+ center(anchor,z);if(dataReady)update()
+}
+function update(focus=false){
+ let words=norm(input.value).split(' ').filter(Boolean)
+ filtered=points.filter(p=>(kind==='all'||kind===p.type)&&(!favorites||saved.has(p.id))&&words.every(w=>p.search.includes(w)))
+ filtered.forEach(p=>p.dist=map.distance(anchor,p.ll));const hit=p=>words.length&&norm(p.name).includes(words.join(" "))?1:0;filtered.sort((a,b)=>hit(b)-hit(a)||a.dist-b.dist)
+ all('#chips button').forEach(b=>{b.classList.toggle('on',b.dataset.do===kind);b.setAttribute('aria-pressed',String(b.dataset.do===kind))})
+ all('[data-do=fav]').forEach(b=>{b.classList.toggle('active',favorites);b.setAttribute('aria-pressed',String(favorites))})
+ all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
+ $('h1').textContent=favorites?'Избранное':words.length?'Результаты поиска':from==='gps'?'Рядом с вами':from==='manual'?'Рядом с точкой':'Места поблизости'
+ $('#caption').textContent=(words.length?"Сначала совпадения по названию":from==='city'?'От центра города':from==='gps'?'От вашей позиции':'От выбранной точки')+' · по прямой'
+ result.scrollTop=0;limit=24;rows();showPins()
+ if(focus&&filtered.length)center(filtered[0].ll,15.25)
+}
+function star(p){return '<button data-do="save:'+p.id+'" class="bookmark '+(saved.has(p.id)?'active':'')+'" aria-pressed="'+saved.has(p.id)+'" aria-label="'+(saved.has(p.id)?'Убрать из избранного':'В избранное')+'">'+icon('fav')+'</button>'}
+function rows(){
+ result.innerHTML=filtered.slice(0,limit).map(p=>'<article>'+btn('place:'+p.id,('<span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span>')+'<span class="meta"><strong>'+esc(p.name)+'</strong><small>'+esc(p.address)+'</small><em>'+fmt(p.dist)+' <span class="'+p.type+'"> · '+(p.info?'Молельная комната':'Мечеть')+'</span></em></span>','row')+star(p)+'</article>').join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
+ if(!filtered.length)result.innerHTML='<div class="empty">'+(favorites?'Нет сохранённых мест по этим условиям. Используйте значок закладки у места.':'Места не найдены. Попробуйте другое название или город.')+'</div>'+btn('reset','Показать все места','more')
+}
+function modal(title,html){if(!dlg.open)dialogOpener=document.activeElement;dlg.innerHTML='<div class="line"><h2 id="dialog-title" tabindex="-1">'+esc(title)+'</h2><button data-do="close" aria-label="Закрыть">'+icon('close')+'</button></div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dialog-title').focus()}
+dlg.addEventListener('close',()=>{if(dialogOpener?.isConnected)dialogOpener.focus();else $('#results').focus();dialogOpener=null})
+function suggestPlace(){
+ modal('Добавить место','<p>Приём предложений временно недоступен. Мы подключаем отправку заявок на новом хостинге.</p>'+btn('close','Понятно','primary'))
+}
+function routeURL(start,end,mode){
+ const coordinates=p=>p.lat.toFixed(6)+','+p.lng.toFixed(6)
+ return 'https://yandex.ru/maps/?mode=routes&rtext='+(start?coordinates(start):'')+'~'+coordinates(end)+'&rtt='+mode
+}
+function route(){let a=$('#route');a.href=routeURL(from==='city'?null:anchor,chosen.ll,mode);all('.modes button').forEach(b=>{b.classList.toggle('on',b.dataset.do==='mode:'+mode);b.setAttribute('aria-pressed',String(b.dataset.do==='mode:'+mode))})}
+function detail(p){
+ chosen=p;expand(false);center(p.ll,16)
+ modal(p.name,'<div class="line"><strong>'+esc(p.address)+'</strong>'+star(p)+'</div><p>'+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Построить маршрут</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more'))
+ route()
+}
+function fitGps(){
+ if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('В базе пока только Татарстан. Выберите город для просмотра.')}
+}
+function cancelAuto(){if(autoPending){autoPending=false;request++}}
+function gps(automatic=false){
+ if(!automatic&&dlg.open)dlg.close();
+ let id=++request;autoPending=automatic
+ function error(){
+  if(id!==request)return;autoPending=false;$('#note').hidden=true
+  if(automatic)return
+  modal('Не удалось найти вас','<p>Разрешите доступ к геопозиции в браузере или отметьте начало маршрута на карте.</p>'+btn('pick','Указать точку на карте','primary')+btn('cities','Выбрать город','more'))
+ }
+ if(!navigator.geolocation)return error()
+ if(!automatic)notify('Определяем местоположение…')
+ try{navigator.geolocation.getCurrentPosition(({coords:c})=>{
+  if(id!==request)return;autoPending=false;$('#note').hidden=true
+  position([c.latitude,c.longitude],'Моя точка','gps')
+  if(dataReady)fitGps()
+ },error,{timeout:15000,maximumAge:45000,enableHighAccuracy:true})}catch{error()}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-do]');if(!a)return
+ let [key,id]=a.dataset.do.split(':'),p=points.find(t=>t.id===id)
+ if(key!=='gps')cancelAuto()
+ if(key==='close')dlg.close()
+ else if(key==='gps')gps()
+ else if(key==='pick'){dlg.close();if(mobileSheet.matches)setSheetHeight(sheetBounds().min,true);picking=true;$('#here').hidden=false;$('#here').textContent='Взять центр карты за старт';notify('Коснитесь карты, чтобы выбрать старт. Затем откройте нужное место.')}
+ else if(key==='here')position(visibleMapCenter(),'Точка','manual',map.getZoom())
+ else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<div class="cities">'+Object.keys(cities).map((s,i)=>btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
+ else if(key==='city'){let c=Object.keys(cities)[id];dlg.close();position(cities[c],c,'city',14)}
+ else if(key==='expand'){if(performance.now()>suppressSheetClick)toggleSheet()}
+ else if(key==='plus'||key==='minus')map.setZoom(map.getZoom()+(key==='plus'?1:-1))
+ else if(key==='fav'){favorites=!favorites;kind='all';input.value='';expand(favorites);update(true)}
+ else if(key==='save'){saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('namaz-saved',JSON.stringify([...saved]))}catch{};if(favorites)filtered=filtered.filter(t=>saved.has(t.id));rows();if(dlg.open)a.outerHTML=star(p)}
+ else if(key==='place')detail(p)
+ else if(key==='mode'){mode=id;route()}
+ else if(key==='more'){limit+=30;rows()}
+ else if(key==='reset'){input.value='';favorites=false;kind='all';update();center(anchor,15.25)}
+ else if(['all','mos','room'].includes(key)){kind=key;update(true)}
+ else if(key==='suggest')suggestPlace()
+ else if(key==='privacy')privacySettings()
+ else if(key==='location-pref'){if(autoLocation)clearLocation();else locationPreference(true);privacySettings()}
+ else if(key==='forget-location'){clearLocation();privacySettings();notify('Геопозиция сброшена. Автозапрос отключён.')}
+ else if(key==='clear-favorites'){modal('Удалить избранное?','<p>Все сохранённые места будут удалены из этого браузера.</p>'+btn('confirm-clear','Удалить избранное','primary')+btn('privacy','Отмена','more'))}
+ else if(key==='confirm-clear'){saved.clear();try{localStorage.removeItem('namaz-saved')}catch{};update();privacySettings();notify('Избранное удалено.')}
+ else if(key==='info')modal('Muslimap','<p>Тестовая карта Татарстана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях. Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a>')
+})
+dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()}
+input.oninput=()=>{cancelAuto();favorites=false;expand(!!input.value);update(true);if(!input.value)center(anchor,15.25)}
+input.onkeydown=e=>{if(e.key==='Enter'){input.blur();expand(false);if(filtered[0])center(filtered[0].ll,15.5)}}
+// One pointer stream for touch, mouse and pen. Scrolling the results stays native.
+head.addEventListener('pointerdown',e=>{
+ if(!mobileSheet.matches||!e.isPrimary||e.button!==0||e.target.closest('#toggle'))return
+ cancelAuto()
+ const capture=e.target.closest('#grip')||head
+ sheetDrag={id:e.pointerId,startY:e.clientY,startHeight:sheet.getBoundingClientRect().height,moved:false,capture}
+ capture.setPointerCapture(e.pointerId)
+})
+head.addEventListener('pointermove',e=>{
+ if(!sheetDrag||e.pointerId!==sheetDrag.id)return
+ const delta=sheetDrag.startY-e.clientY
+ if(!sheetDrag.moved&&Math.abs(delta)<5)return
+ if(!sheetDrag.moved){
+  sheetDrag.moved=true
+  cancelAuto()
+  document.body.classList.add('sheet-dragging')
+ }
+ if(e.cancelable)e.preventDefault()
+ setSheetHeight(sheetDrag.startHeight+delta)
+})
+function endSheetDrag(e){
+ if(!sheetDrag||e.pointerId!==sheetDrag.id)return
+ const drag=sheetDrag;sheetDrag=null
+ if(drag.moved){
+  suppressSheetClick=performance.now()+350
+  document.body.classList.remove('sheet-dragging')
+  const {min,max}=sheetBounds()
+  // Only snap at the edges; every intermediate height is retained.
+  setSheetHeight(sheetHeight<min+24?min:sheetHeight>max-24?max:sheetHeight,true)
+ }
+ if(drag.capture.hasPointerCapture(e.pointerId))drag.capture.releasePointerCapture(e.pointerId)
+}
+head.addEventListener('pointerup',endSheetDrag)
+head.addEventListener('pointercancel',endSheetDrag)
+head.addEventListener('lostpointercapture',endSheetDrag)
+grip.addEventListener('keydown',e=>{
+ if(!mobileSheet.matches)return
+ const {min,max}=sheetBounds()
+ const target={ArrowUp:sheetHeight+48,ArrowDown:sheetHeight-48,Home:min,End:max}[e.key]
+ if(target!==undefined){e.preventDefault();setSheetHeight(target,true)}
+})
+function resizeSheet(){
+ cancelAnimationFrame(sheetResizeFrame)
+ sheetResizeFrame=requestAnimationFrame(()=>{
+  if(mobileSheet.matches)setSheetHeight(sheetHeight||sheetBounds().mid)
+  else{
+   sheetHeight=0;document.body.style.removeProperty('--sheet-height')
+   document.body.classList.remove('sheet-closed','sheet-compact','sheet-full','sheet-tools-hidden','sheet-dragging')
+   for(const el of [$('#results'),sheet.querySelector('nav'),sheet.querySelector('footer')])el.inert=false
+  }
+  map.invalidateSize({pan:false,debounceMoveend:true})
+ })
+}
+window.addEventListener('resize',resizeSheet)
+mobileSheet.addEventListener('change',resizeSheet)
+$('.skip').addEventListener('click',()=>{if(mobileSheet.matches)expand(true)})
+all('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i))
+all('#tools button').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do))
+if(mobileSheet.matches){setSheetHeight(sheetBounds().mid);center(anchor,15.25)}
+all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
+if(autoLocation)gps(true)
+fetch('places.json').then(r=>r.json()).then(data=>{
+ points=data.map(([name,addr,town,lat,lng,pic,info,url,area,tt])=>({name,address:[town,addr].filter(Boolean).join(', '),ll:L.latLng(lat,lng),pic,info,url,type:info?'room':'mos',id:lat+'_'+lng,search:norm([name,addr,town,area,tt,info?'молельная комната':'мечеть'].join(' '))}))
+ dataReady=true
+ update()
+ if(from==='gps')fitGps()
+}).catch(err=>{console.error(err);result.textContent='Ошибка загрузки. Обновите страницу.'})
