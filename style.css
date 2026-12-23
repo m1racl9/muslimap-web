@@ -221,11 +221,16 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--g);outline-offset:
  #map{background:#202c28}
  .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.85)}
  #map .leaflet-control-attribution{background:#192522;color:var(--mut)}
- #map .leaflet-control-attribution a,.legal-document a,dialog a:not(.btn),.more,#suggest,#city,#mobilecity,#toggle{color:var(--g)}
+ #map .leaflet-control-attribution a,.legal-document a,.legal-document .back,dialog a:not(.btn),.more,#suggest,.brand #city,.brand #mobilecity,#mobilecity,#toggle{color:var(--g)}
  .thumb.room,.thumb.food{background:#382c20}
  .thumb.food,#chips [data-do=food] i,.meta em span.food{color:#efca88}
  .meta em span.room{color:var(--orange)}
  .bookmark{color:#aabdb5}
  .bookmark.active{color:var(--g)}
+ .legal-page{background:#121b19}
+ .search input::placeholder,.suggest-form :is(input,textarea)::placeholder{color:var(--mut);opacity:1}
+ #suggest-status{color:#ffc09c}
+ .suggest-form button.primary:disabled{opacity:1;background:#314940;color:#e5eeea}
+ #chips button.on:focus-visible{outline-color:#fff}
  dialog::backdrop{background:#0009}
 }
