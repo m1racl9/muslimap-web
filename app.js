@@ -1,4 +1,5 @@
 const drawings={
+install:'<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 11h6m-3-3v6m-1 4h2"/>',
 qibla:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
 mos:'<path d="M2 21h20M4 20V8m16 12V8M2.5 8h3l-1.5-4zM18.5 8h3l-1.5-4zM7 20v-7h10v7M7 13C5 9 10 8 12 5c2 3 7 4 5 8M10 21v-3a2 2 0 0 1 4 0v3M12 5V3"/>',
 food:'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-4 2-5 7-5 11h5"/>',
@@ -344,6 +345,8 @@ const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platf
 const android=/Android/i.test(navigator.userAgent)
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
 let installEvent=null,appInstalled=false
+const installShortcut=$('#install-shortcut')
+installShortcut.hidden=(!appleMobile&&!android)||standalone()
 function hideInstallTip(){
  installTip.hidden=true
  try{localStorage.setItem(installTipKey,'1')}catch{}
@@ -354,6 +357,7 @@ window.addEventListener('beforeinstallprompt',event=>{
 })
 window.addEventListener('appinstalled',()=>{
  appInstalled=true
+ installShortcut.hidden=true
  installEvent=null
  hideInstallTip()
 })
@@ -484,7 +488,7 @@ window.addEventListener('resize',resizeSheet)
 mobileSheet.addEventListener('change',resizeSheet)
 $('.skip').addEventListener('click',()=>{if(mobileSheet.matches)expand(true)})
 all('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i))
-all('#tools button').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do))
+all('#tools button').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do==='install-app'?'install':b.dataset.do))
 if(mobileSheet.matches){setSheetHeight(sheetBounds().mid);center(anchor,15.25)}
 all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
 startLocation()

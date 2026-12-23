@@ -122,3 +122,4 @@ nav{padding-bottom:5px}
 #install-tip button{pointer-events:auto;color:var(--g);font-size:14px}
 #install-tip img{border-radius:6px}
 .sheet-full #install-tip,.sheet-dragging #install-tip{display:none}
+#tools button[data-do=install-app]{display:grid;place-items:center;color:var(--g)}
