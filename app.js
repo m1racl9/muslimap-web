@@ -198,7 +198,7 @@ function suggestPlace(){
   controls.forEach(el=>el.disabled=true)
   send.textContent='Отправляем…'
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),90000)
+  const timer=setTimeout(()=>controller.abort(),130000)
   const slow=setTimeout(()=>status.textContent='Ждём ответа почтового сервиса. Не закрывайте форму.',8000)
   try{
    const response=await fetch('https://formsubmit.co/ajax/'+recipient,{
@@ -212,7 +212,7 @@ function suggestPlace(){
   }catch{
    controls.forEach(el=>el.disabled=false)
    send.textContent='Попробовать снова'
-   status.textContent='Не удалось подтвердить отправку. Проверьте подключение или напишите на '+recipient
+   status.textContent='Подтверждение не получено. Заявка могла дойти, поэтому не отправляйте её повторно сразу. Для связи: '+recipient
    if(form.isConnected&&dlg.open)status.scrollIntoView({block:'nearest'})
   }finally{clearTimeout(timer);clearTimeout(slow)}
  }
