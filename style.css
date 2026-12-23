@@ -202,35 +202,39 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--g);outline-offset:
  @keyframes dialog-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 }
 
-@media(prefers-color-scheme:dark){
- :root{color-scheme:dark}
- body{
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] body{
   --ink:#e5eeea;--mut:#aabdb5;--line:#34443e;--soft:#203a32;
   --g:#7bd5b8;--orange:#f0ad7c;--sh:0 2px 10px #0006;
   background:#121b19;
  }
- aside,#sheet,dialog,button,.brand b,#suggest,#chips,#install-tip,.legal-document{background:#192522;color:var(--ink)}
- button:hover,#results article:focus-within,.cities button,.modes{background:#253630}
- .search,.suggest-form input:not([type=checkbox]),.suggest-form select,.suggest-form textarea{background:#202e29;border-color:var(--line);color:var(--ink)}
- #chips button,#mobilecity{border-color:var(--line)}
- #chips button.on,nav button:first-child,a.btn,button.primary,.brand i{background:#006956;color:#fff;border-color:#006956}
- .modes button.on,.active,.qibla-dial,.sadaqa-split div{background:#203a32;color:var(--g)}
- .marker,.cl{background:#006956}
- .marker.room{background:#a95520}
- .marker.food{background:#90601a}
- #map{background:#202c28}
- .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.85)}
- #map .leaflet-control-attribution{background:#192522;color:var(--mut)}
- #map .leaflet-control-attribution a,.legal-document a,.legal-document .back,dialog a:not(.btn),.more,#suggest,.brand #city,.brand #mobilecity,#mobilecity,#toggle{color:var(--g)}
- .thumb.room,.thumb.food{background:#382c20}
- .thumb.food,#chips [data-do=food] i,.meta em span.food{color:#efca88}
- .meta em span.room{color:var(--orange)}
- .bookmark{color:#aabdb5}
- .bookmark.active{color:var(--g)}
- .legal-page{background:#121b19}
- .search input::placeholder,.suggest-form :is(input,textarea)::placeholder{color:var(--mut);opacity:1}
- #suggest-status{color:#ffc09c}
- .suggest-form button.primary:disabled{opacity:1;background:#314940;color:#e5eeea}
- #chips button.on:focus-visible{outline-color:#fff}
- dialog::backdrop{background:#0009}
-}
+:root[data-theme=dark] aside,:root[data-theme=dark] #sheet,:root[data-theme=dark] dialog,:root[data-theme=dark] button,:root[data-theme=dark] .brand b,:root[data-theme=dark] #suggest,:root[data-theme=dark] #chips,:root[data-theme=dark] #install-tip,:root[data-theme=dark] .legal-document{background:#192522;color:var(--ink)}
+:root[data-theme=dark] button:hover,:root[data-theme=dark] #results article:focus-within,:root[data-theme=dark] .cities button,:root[data-theme=dark] .modes{background:#253630}
+:root[data-theme=dark] .search,:root[data-theme=dark] .suggest-form input:not([type=checkbox]),:root[data-theme=dark] .suggest-form select,:root[data-theme=dark] .suggest-form textarea{background:#202e29;border-color:var(--line);color:var(--ink)}
+:root[data-theme=dark] #chips button,:root[data-theme=dark] #mobilecity{border-color:var(--line)}
+:root[data-theme=dark] #chips button.on,:root[data-theme=dark] nav button:first-child,:root[data-theme=dark] a.btn,:root[data-theme=dark] button.primary,:root[data-theme=dark] .brand i{background:#006956;color:#fff;border-color:#006956}
+:root[data-theme=dark] .modes button.on,:root[data-theme=dark] .active,:root[data-theme=dark] .qibla-dial,:root[data-theme=dark] .sadaqa-split div{background:#203a32;color:var(--g)}
+:root[data-theme=dark] .marker,:root[data-theme=dark] .cl{background:#006956}
+:root[data-theme=dark] .marker.room{background:#a95520}
+:root[data-theme=dark] .marker.food{background:#90601a}
+:root[data-theme=dark] #map{background:#202c28}
+:root[data-theme=dark] .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.85)}
+:root[data-theme=dark] #map .leaflet-control-attribution{background:#192522;color:var(--mut)}
+:root[data-theme=dark] #map .leaflet-control-attribution a,:root[data-theme=dark] .legal-document a,:root[data-theme=dark] .legal-document .back,:root[data-theme=dark] dialog a:not(.btn),:root[data-theme=dark] .more,:root[data-theme=dark] #suggest,:root[data-theme=dark] .brand #city,:root[data-theme=dark] .brand #mobilecity,:root[data-theme=dark] #mobilecity,:root[data-theme=dark] #toggle{color:var(--g)}
+:root[data-theme=dark] .thumb.room,:root[data-theme=dark] .thumb.food{background:#382c20}
+:root[data-theme=dark] .thumb.food,:root[data-theme=dark] #chips [data-do=food] i,:root[data-theme=dark] .meta em span.food{color:#efca88}
+:root[data-theme=dark] .meta em span.room{color:var(--orange)}
+:root[data-theme=dark] .bookmark{color:#aabdb5}
+:root[data-theme=dark] .bookmark.active{color:var(--g)}
+:root[data-theme=dark] .legal-page{background:#121b19}
+:root[data-theme=dark] .search input::placeholder,:root[data-theme=dark] .suggest-form :is(input,textarea)::placeholder{color:var(--mut);opacity:1}
+:root[data-theme=dark] #suggest-status{color:#ffc09c}
+:root[data-theme=dark] .suggest-form button.primary:disabled{opacity:1;background:#314940;color:#e5eeea}
+:root[data-theme=dark] #chips button.on:focus-visible{outline-color:#fff}
+:root[data-theme=dark] dialog::backdrop{background:#0009}
+:root[data-theme=dark] #chips button:not(.on){background:#263832;color:#e5eeea;border-color:#34443e}
+:root[data-theme=dark] #chips button:not(.on):hover{background:#314940}
+.theme-options{display:grid;gap:8px}
+.theme-options [aria-pressed=true]{background:var(--soft);color:var(--g);outline:2px solid var(--g);outline-offset:-2px}
+
+:root[data-theme=dark] #chips.has-slider button.on{background:transparent;border-color:transparent}

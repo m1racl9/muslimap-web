@@ -187,6 +187,9 @@ function rows(){
  }).join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
  if(!filtered.length)result.innerHTML='<div class="empty">'+(favorites?'Нет сохранённых мест по этим условиям. Используйте значок закладки у места.':'Места не найдены. Попробуйте другое название или город.')+'</div>'+btn('reset','Показать все места','more')
 }
+function showThemeSettings(){
+ modal('Оформление','<div class="theme-options" role="group" aria-label="Тема">'+Object.entries(themeLabels).map(([key,label])=>'<button data-do="theme-choice:'+key+'" aria-pressed="'+(key===themeChoice)+'">'+label+'</button>').join('')+'</div>'+btn('project-menu','Назад в меню','more'))
+}
 function modal(title,html){if(!dlg.open)dialogOpener=document.activeElement;dlg.innerHTML='<div class="line"><h2 id="dialog-title" tabindex="-1">'+esc(title)+'</h2><button data-do="close" aria-label="Закрыть">'+icon('close')+'</button></div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dialog-title').focus()}
 dlg.addEventListener('close',()=>{if(dialogOpener?.isConnected)dialogOpener.focus();else $('#results').focus();dialogOpener=null})
 function suggestPlace(){
@@ -429,7 +432,9 @@ document.addEventListener('click',e=>{
  else if(key==='confirm-clear'){saved.clear();try{localStorage.removeItem('namaz-saved')}catch{};update();privacySettings();notify('Избранное удалено.')}
  else if(key==='install-app')showInstall()
  else if(key==='dismiss-install')hideInstallTip()
- else if(key==='project-menu')modal('Меню проекта','<div class="project-menu">'+btn('install-app','На главный экран','more')+btn('sadaqa','Садака','primary')+btn('info','О проекте','more')+'<a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a>'+btn('privacy','Настройки данных','more')+'</div>')
+ else if(key==='theme-settings')showThemeSettings()
+ else if(key==='theme-choice'){setTheme(id);all('.theme-options button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.do==='theme-choice:'+themeChoice)))}
+ else if(key==='project-menu')modal('Меню проекта','<div class="project-menu">'+btn('install-app','На главный экран','more')+btn('sadaqa','Садака','primary')+btn('info','О проекте','more')+'<a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a>'+btn('theme-settings','Оформление','more')+btn('privacy','Настройки данных','more')+'</div>')
  else if(key==='sadaqa')modal('Садака','<p>Пожертвования будут распределяться поровну.</p><dl class="sadaqa-split"><div><dt>50%</dt><dd>Мечеть «Нур», село Айша, Зеленодольский район</dd></div><div><dt>50%</dt><dd>На развитие Muslimap</dd></div></dl><p>Перевод поступает Дунаеву Камилю Радиковичу. Он перечисляет долю мечети отдельно.</p><p>Номер карты для перевода<br><strong id="sadaqa-card">2204 2402 4578 3867</strong></p>'+btn('copy-sadaqa-card','Скопировать номер','primary')+'<p id="sadaqa-copy-status" role="status"></p>'+btn('project-menu','Назад в меню','more'))
  else if(key==='copy-sadaqa-card'){
   const card=$('#sadaqa-card'),status=$('#sadaqa-copy-status')
