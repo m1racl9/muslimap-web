@@ -175,12 +175,81 @@ function gps(automatic=false){
   if(dataReady)fitGps()
  },error,{timeout:15000,maximumAge:45000,enableHighAccuracy:true})}catch{error()}
 }
+function qiblaBearing(latitude, longitude) {
+ const radians=Math.PI/180
+ const lat=latitude*radians
+ const kaabaLat=21.4225*radians
+ const delta=(39.8262-longitude)*radians
+ const y=Math.sin(delta)*Math.cos(kaabaLat)
+ const x=Math.cos(lat)*Math.sin(kaabaLat)-Math.sin(lat)*Math.cos(kaabaLat)*Math.cos(delta)
+ if(Math.hypot(x,y)<1e-10)return null
+ return (Math.atan2(y,x)/radians+360)%360
+}
+function openQibla() {
+ modal('Компас Киблы','<p id="qibla-status" role="status">Определяем местоположение…</p><div class="qibla-dial" hidden aria-hidden="true"><span>С</span><div class="qibla-arrow"></div></div><button id="qibla-sensor" class="btn" hidden>Включить компас</button>')
+ const status=$('#qibla-status')
+ const dial=$('.qibla-dial')
+ const arrow=$('.qibla-arrow')
+ const sensor=$('#qibla-sensor')
+ const active=()=>dlg.open&&status.isConnected
+ const unavailable=()=>{if(active())status.textContent='Разрешите доступ к геопозиции в браузере и откройте Киблу снова.'}
+ function show({latitude,longitude}) {
+  if(!active())return
+  const bearing=qiblaBearing(latitude,longitude)
+  if(bearing===null){status.textContent='Для этой точки направление не определено.';return}
+  const label='Кибла · '+(Math.round(bearing)%360)+'° от севера'
+  status.textContent=label+'. Север на шкале сверху.'
+  arrow.style.transform='rotate('+bearing+'deg)'
+  dial.hidden=false
+  if(!window.DeviceOrientationEvent)return
+  sensor.hidden=false
+  sensor.onclick=async()=>{
+   sensor.disabled=true
+   const controller=new AbortController()
+   dlg.addEventListener('close',()=>controller.abort(),{once:true})
+   try{
+    if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw new Error()
+    if(!active()||controller.signal.aborted)return
+    status.textContent=label+'. Держите телефон горизонтально.'
+    let received=false
+    function orient(event) {
+     const compass=event.webkitCompassHeading
+     const heading=Number.isFinite(compass)&&compass>=0&&event.webkitCompassAccuracy!==-1
+      ?compass
+      :event.absolute&&Number.isFinite(event.alpha)?360-event.alpha:null
+     if(heading===null)return
+     received=true
+     const top=heading+(screen.orientation?.angle??window.orientation??0)
+     arrow.style.transform='rotate('+(bearing-top)+'deg)'
+     dial.firstElementChild.hidden=true
+     status.textContent=label+'. Стрелка показывает направление относительно телефона.'
+     sensor.hidden=true
+    }
+    const options={signal:controller.signal}
+    window.addEventListener('deviceorientationabsolute',orient,options)
+    window.addEventListener('deviceorientation',orient,options)
+    setTimeout(()=>{
+     if(received||!active())return
+     controller.abort()
+     status.textContent=label+'. Датчик компаса недоступен. Север на шкале сверху.'
+     sensor.disabled=false
+    },2500)
+   }catch{
+    controller.abort()
+    if(active()){status.textContent=label+'. Разрешение на компас не получено.';sensor.disabled=false}
+   }
+  }
+ }
+ if(!navigator.geolocation)return unavailable()
+ navigator.geolocation.getCurrentPosition(({coords})=>show(coords),unavailable,{timeout:12000,maximumAge:45000})
+}
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-do]');if(!a)return
  let [key,id]=a.dataset.do.split(':'),p=points.find(t=>t.id===id)
  if(key!=='gps')cancelAuto()
  if(key==='close')dlg.close()
  else if(key==='gps')gps()
+ else if(key==='qibla')openQibla()
  else if(key==='pick'){dlg.close();if(mobileSheet.matches)setSheetHeight(sheetBounds().min,true);picking=true;$('#here').hidden=false;$('#here').textContent='Взять центр карты за старт';notify('Коснитесь карты, чтобы выбрать старт. Затем откройте нужное место.')}
  else if(key==='here')position(visibleMapCenter(),'Точка','manual',map.getZoom())
  else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<div class="cities">'+Object.keys(cities).map((s,i)=>btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
@@ -262,7 +331,7 @@ window.addEventListener('resize',resizeSheet)
 mobileSheet.addEventListener('change',resizeSheet)
 $('.skip').addEventListener('click',()=>{if(mobileSheet.matches)expand(true)})
 all('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i))
-all('#tools button').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do))
+all('#tools button:not([data-do=qibla])').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do))
 if(mobileSheet.matches){setSheetHeight(sheetBounds().mid);center(anchor,15.25)}
 all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
 if(autoLocation)gps(true)
