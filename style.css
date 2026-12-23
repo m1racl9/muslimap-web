@@ -90,3 +90,16 @@ nav{padding-bottom:5px}
  #chips {gap:3px}
  #chips button {font-size:11px}
 }
+
+#chips [data-do=food] i {display:inline-flex;flex:none}
+#chips [data-do=food] svg {width:18px;height:18px;stroke-width:2.2}
+#results article {display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0}
+#results .row {width:100%;white-space:normal}
+.row-route {
+ grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;
+ gap:6px;color:var(--g);font-size:13px;font-weight:600;text-decoration:none;
+ min-height:40px;margin-left:94px;padding-right:8px;
+}
+.row-route svg {width:18px;height:18px}
+.row-route:hover {text-decoration:underline}
+@media(max-width:740px){.row-route {margin-left:84px;min-height:44px}}

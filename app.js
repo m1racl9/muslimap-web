@@ -126,7 +126,18 @@ function update(focus=false){
 }
 function star(p){return '<button data-do="save:'+p.id+'" class="bookmark '+(saved.has(p.id)?'active':'')+'" aria-pressed="'+saved.has(p.id)+'" aria-label="'+(saved.has(p.id)?'Убрать из избранного':'В избранное')+'">'+icon('fav')+'</button>'}
 function rows(){
- result.innerHTML=filtered.slice(0,limit).map(p=>'<article>'+btn('place:'+p.id,('<span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span>')+'<span class="meta"><strong>'+esc(p.name)+'</strong><small>'+esc(p.address)+'</small><em>'+fmt(p.dist)+' <span class="'+p.type+'"> · '+(p.type==='food'?p.category:p.info?'Молельная комната':'Мечеть')+'</span></em></span>','row')+star(p)+'</article>').join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
+ result.innerHTML=filtered.slice(0,limit).map(p=>{
+  const category=p.category||(p.type==='room'?'Молельная комната':'Мечеть')
+  const link=routeURL(from==='city'?null:anchor,p.ll,'pd')
+  return `<article>
+   <button class="row" data-do="place:${p.id}">
+    <span class="thumb ${p.type}" aria-hidden="true">${icon(p.type)}</span>
+    <span class="meta"><strong>${esc(p.name)}</strong><small>${esc(p.address)}</small>
+    <em>${fmt(p.dist)} <span class="${p.type}"> · ${category}</span></em></span>
+   </button>${star(p)}
+   <a class="row-route" href="${esc(link)}" target="_blank" rel="noreferrer" aria-label="Составить маршрут к ${esc(p.name)}">${icon('route')}Составить маршрут</a>
+  </article>`
+ }).join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
  if(!filtered.length)result.innerHTML='<div class="empty">'+(favorites?'Нет сохранённых мест по этим условиям. Используйте значок закладки у места.':'Места не найдены. Попробуйте другое название или город.')+'</div>'+btn('reset','Показать все места','more')
 }
 function modal(title,html){if(!dlg.open)dialogOpener=document.activeElement;dlg.innerHTML='<div class="line"><h2 id="dialog-title" tabindex="-1">'+esc(title)+'</h2><button data-do="close" aria-label="Закрыть">'+icon('close')+'</button></div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dialog-title').focus()}
@@ -189,7 +200,7 @@ document.addEventListener('click',e=>{
  else if(key==='forget-location'){clearLocation();privacySettings();notify('Геопозиция сброшена. Автозапрос отключён.')}
  else if(key==='clear-favorites'){modal('Удалить избранное?','<p>Все сохранённые места будут удалены из этого браузера.</p>'+btn('confirm-clear','Удалить избранное','primary')+btn('privacy','Отмена','more'))}
  else if(key==='confirm-clear'){saved.clear();try{localStorage.removeItem('namaz-saved')}catch{};update();privacySettings();notify('Избранное удалено.')}
- else if(key==='info')modal('Muslimap','<p>Тестовая карта Татарстана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях. Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a>')
+ else if(key==='info')modal('Muslimap','<p>Тестовая карта Татарстана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях. Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
 })
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()}
 input.oninput=()=>{cancelAuto();favorites=false;expand(!!input.value);update(true);if(!input.value)center(anchor,15.25)}
@@ -255,20 +266,26 @@ all('#tools button').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.da
 if(mobileSheet.matches){setSheetHeight(sheetBounds().mid);center(anchor,15.25)}
 all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
 if(autoLocation)gps(true)
-fetch('places.json').then(r=>r.json()).then(data=>{
+async function loadData(file){
+ const response=await fetch(file)
+ if(!response.ok)throw new Error(file)
+ return response.json()
+}
+Promise.all([loadData('places.json'),loadData('dining.json').catch(()=>{
+ notify('Не удалось загрузить заведения. Обновите страницу.')
+ return []
+})]).then(([data,dining])=>{
  points=data.map(([name,addr,town,lat,lng,pic,info,url,area,tt])=>({name,address:[town,addr].filter(Boolean).join(', '),ll:L.latLng(lat,lng),pic,info,url,type:info?'room':'mos',id:lat+'_'+lng,search:norm([name,addr,town,area,tt,info?'молельная комната':'мечеть'].join(' '))}))
- const dining = [
-  ['Медина Food','Спартаковская, 12',55.778571,49.131497,'Кафе','https://rforgs.ru/a/2632261/'],
-  ['Медина Food','Татарстан, 7',55.780305,49.113547,'Кафе','https://rforgs.ru/a/2728482/'],
-  ['Тюбетей','Баумана, 47/9',55.7883,49.1201,'Ресторан','https://kzn.bebeshka.info/kazan/tyubetey-831478/'],
-  ['Гусь','проспект Победы, 141',55.781,49.2131,'Ресторан','https://kzn.bebeshka.info/kazan/gus-989006/']
- ]
- for(const [name,street,lat,lng,category,url] of dining){
-  const address='Казань, '+street
+ const descriptions = {
+  directory:'Халяльная кухня по данным справочника.',
+  yes:'По данным OpenStreetMap, есть халяльные блюда. Уточните состав выбранного блюда.',
+  only:'По данным OpenStreetMap, всё меню халяльное.'
+ }
+ for(const [name,address,lat,lng,category,url,status] of dining){
   points.push({
    name,address,url,type:'food',id:'food_'+lat+'_'+lng,ll:L.latLng(lat,lng),
-   category:category+' · Халяль',
-   info:category+' с халяльной кухней по данным справочника. Актуальность сертификата уточните в заведении.',
+   category:category+(status==='yes'?' · Есть халяль':' · Халяль'),
+   info:descriptions[status]+' Наличие действующего сертификата уточните в заведении.',
    search:norm([name,address,category,'халяль еда кухня halal'].join(' '))
   })
  }
