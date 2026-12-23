@@ -123,3 +123,69 @@ nav{padding-bottom:5px}
 #install-tip img{border-radius:6px}
 .sheet-full #install-tip,.sheet-dragging #install-tip{display:none}
 #tools button[data-do=install-app]{display:grid;place-items:center;color:var(--g)}
+
+/* Search and list share one visual rhythm around the live map. */
+body {
+ --ink:#142c2a;
+ --mut:#536663;
+ --line:#dce5e1;
+ --soft:#e5f4ee;
+ --sh:0 2px 9px #142c2a16;
+ font-variant-numeric:tabular-nums;
+}
+header {padding:16px}
+.brand {margin-bottom:12px}
+.brand b {gap:8px;font-weight:600;letter-spacing:0}
+.brand i {border-radius:8px}
+#suggest,.search,#tools button,#toggle,#install-tip {border-radius:12px}
+#suggest {letter-spacing:0}
+.search {border:1px solid var(--line)}
+#chips {gap:4px}
+#chips button {gap:4px;padding:0 8px;border-radius:8px;font-weight:600}
+#chips button.on {background:var(--g);color:white}
+#chips button.on i {color:inherit}
+.heading h1,dialog h2 {font-weight:600;letter-spacing:0}
+#caption {color:var(--mut)}
+#results {padding:0 16px}
+#results article {padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+#results .row {
+ display:grid;grid-template-columns:44px minmax(0,1fr);
+ justify-content:start;align-items:start;gap:12px;
+ min-height:48px;padding:4px 0;border-radius:8px;
+}
+#results .thumb {width:44px;height:44px;border-radius:10px}
+#results .meta {min-width:0}
+#results .meta strong {font-size:16px;line-height:1.25;font-weight:600;letter-spacing:0}
+#results .meta small {font-size:13px;color:var(--mut)}
+#results .meta em {font-size:13px;font-style:normal}
+#results .bookmark {border-radius:8px}
+.row-route {margin-left:56px;gap:8px;min-height:44px}
+#sheet nav {gap:8px;border-top:1px solid var(--line)}
+#sheet nav button {border-radius:10px}
+#tools {gap:4px}
+#tools button {width:44px;height:44px;border:1px solid var(--line)}
+#tools button:last-child {margin-top:0}
+#tools svg,.row-route svg {width:18px;height:18px}
+dialog {border-radius:20px}
+button:focus-visible,a:focus-visible {outline:2px solid var(--g);outline-offset:2px}
+
+@media(max-width:740px) {
+ header {padding:0}
+ .brand {margin-bottom:8px}
+ .brand b,#suggest {border:1px solid var(--line)}
+ .brand b {border-radius:12px}
+ .search {height:48px}
+ #chips {
+  width:max-content;max-width:100%;justify-content:flex-start;
+  padding:4px;background:white;border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--sh);pointer-events:auto;
+ }
+ #chips button {box-shadow:none;min-height:36px}
+ #sheet {border-radius:20px 20px 0 0;border-top:1px solid var(--line)}
+ #head {padding-inline:16px}
+ #grip:before {height:4px;width:40px}
+ dialog {border-radius:20px 20px 0 0}
+}
+@media(max-width:389px) {
+ #chips button {padding-inline:6px}
+}
