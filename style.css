@@ -117,3 +117,8 @@ nav{padding-bottom:5px}
 .sadaqa-split div{background:#f1faf6;border-radius:12px;padding:12px}
 .sadaqa-split dt{color:var(--g);font-size:24px;font-weight:700}
 .sadaqa-split dd{margin:4px 0 0}
+
+#install-tip{position:absolute;top:100%;right:0;margin-top:8px;display:flex;align-items:center;gap:2px;background:white;border-radius:14px;box-shadow:var(--sh);z-index:4}
+#install-tip button{pointer-events:auto;color:var(--g);font-size:14px}
+#install-tip img{border-radius:6px}
+.sheet-full #install-tip,.sheet-dragging #install-tip{display:none}

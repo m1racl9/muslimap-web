@@ -338,6 +338,45 @@ function openQibla() {
   show(coords)
  },unavailable,{timeout:12000,maximumAge:45000})
 }
+const installTip=$('#install-tip')
+const installTipKey='muslimap-install-tip-seen'
+const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const android=/Android/i.test(navigator.userAgent)
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+let installEvent=null,appInstalled=false
+function hideInstallTip(){
+ installTip.hidden=true
+ try{localStorage.setItem(installTipKey,'1')}catch{}
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault()
+ installEvent=event
+})
+window.addEventListener('appinstalled',()=>{
+ appInstalled=true
+ installEvent=null
+ hideInstallTip()
+})
+setTimeout(()=>{
+ if((!appleMobile&&!android)||standalone()||appInstalled||dlg.open||document.activeElement===input)return
+ try{if(localStorage.getItem(installTipKey))return;localStorage.setItem(installTipKey,'1')}catch{}
+ installTip.hidden=false
+},12000)
+async function showInstall(){
+ hideInstallTip()
+ if(standalone()||appInstalled){
+  modal('Muslimap установлен','<p>Открывайте Muslimap со значка на главном экране.</p>')
+  return
+ }
+ if(installEvent){
+  const event=installEvent
+  installEvent=null
+  try{await event.prompt();return}catch{}
+ }
+ const ios='<p>В Safari нажмите «Поделиться» → «На экран „Домой“» → «Добавить». Если доступен пункт «Открыть как веб-приложение», включите его.</p><p>Если сайт открыт внутри мессенджера, сначала откройте его в Safari.</p>'
+ const other='<p>Откройте меню браузера (⋮) и выберите «Установить приложение» или «Добавить на главный экран».</p><p>Если такой команды нет, откройте Muslimap в Chrome.</p>'
+ modal('На главный экран',appleMobile?ios:other)
+}
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-do]');if(!a)return
  let [key,id]=a.dataset.do.split(':'),p=points.find(t=>t.id===id)
@@ -364,7 +403,9 @@ document.addEventListener('click',e=>{
  else if(key==='forget-location'){clearLocation();privacySettings();notify('Геопозиция сброшена. Автозапрос отключён.')}
  else if(key==='clear-favorites'){modal('Удалить избранное?','<p>Все сохранённые места будут удалены из этого браузера.</p>'+btn('confirm-clear','Удалить избранное','primary')+btn('privacy','Отмена','more'))}
  else if(key==='confirm-clear'){saved.clear();try{localStorage.removeItem('namaz-saved')}catch{};update();privacySettings();notify('Избранное удалено.')}
- else if(key==='project-menu')modal('Меню проекта','<div class="project-menu">'+btn('sadaqa','Садака','primary')+btn('info','О проекте','more')+'<a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a>'+btn('privacy','Настройки данных','more')+'</div>')
+ else if(key==='install-app')showInstall()
+ else if(key==='dismiss-install')hideInstallTip()
+ else if(key==='project-menu')modal('Меню проекта','<div class="project-menu">'+btn('install-app','На главный экран','more')+btn('sadaqa','Садака','primary')+btn('info','О проекте','more')+'<a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a>'+btn('privacy','Настройки данных','more')+'</div>')
  else if(key==='sadaqa')modal('Садака','<p>Пожертвования будут распределяться поровну.</p><dl class="sadaqa-split"><div><dt>50%</dt><dd>Мечеть «Нур», село Айша, Зеленодольский район</dd></div><div><dt>50%</dt><dd>На развитие Muslimap</dd></div></dl><p>Перевод поступает Дунаеву Камилю Радиковичу. Он перечисляет долю мечети отдельно.</p><p>Номер карты для перевода<br><strong id="sadaqa-card">2204 2402 4578 3867</strong></p>'+btn('copy-sadaqa-card','Скопировать номер','primary')+'<p id="sadaqa-copy-status" role="status"></p>'+btn('project-menu','Назад в меню','more'))
  else if(key==='copy-sadaqa-card'){
   const card=$('#sadaqa-card'),status=$('#sadaqa-copy-status')
