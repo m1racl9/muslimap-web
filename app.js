@@ -81,7 +81,7 @@ function setSheetHeight(value,animate=false){
  document.body.classList.toggle('sheet-compact',compact)
  document.body.classList.toggle('sheet-full',full)
  document.body.classList.toggle('sheet-tools-hidden',h>max-150)
- for(const el of [$('#results'),sheet.querySelector('nav'),sheet.querySelector('footer')]){
+ for(const el of [$('#results'),sheet.querySelector('nav')]){
   el.inert=closed||(compact&&el!==$('#results'))
  }
  $('#toggle').innerHTML=icon(full?'map':'list')+(full?'Карта':'Список')
@@ -358,7 +358,7 @@ function resizeSheet(){
   else{
    sheetHeight=0;document.body.style.removeProperty('--sheet-height')
    document.body.classList.remove('sheet-closed','sheet-compact','sheet-full','sheet-tools-hidden','sheet-dragging')
-   for(const el of [$('#results'),sheet.querySelector('nav'),sheet.querySelector('footer')])el.inert=false
+   for(const el of [$('#results'),sheet.querySelector('nav')])el.inert=false
   }
   map.invalidateSize({pan:false,debounceMoveend:true})
  })
