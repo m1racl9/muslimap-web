@@ -61,7 +61,7 @@ const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9әөң
 function notify(message){clearTimeout(timer);$('#note').hidden=false;$('#note').textContent=message;timer=setTimeout(()=>$('#note').hidden=true,4300)}
 // Keep the map fixed underneath a freely resizable mobile sheet.
 const mobileSheet=matchMedia('(max-width:740px)'),sheet=$('#sheet'),head=$('#head'),grip=$('#grip')
-let sheetHeight=0,sheetDrag=null,suppressSheetClick=0,sheetResizeFrame=0
+let sheetHeight=0,sheetDrag=null,suppressSheetClick=0,sheetResizeFrame=0,sheetStop=1
 function sheetBounds(){
  const viewport=$('main').clientHeight
  const top=Math.ceil($('header').getBoundingClientRect().bottom)+10
@@ -69,11 +69,26 @@ function sheetBounds(){
  const min=54+safe,max=Math.max(min,viewport-top)
  return {min,max,mid:Math.min(max,Math.max(min,Math.round(viewport*(viewport<=700?.47:.48))))}
 }
+function sheetStops(){
+ const {min,mid,max}=sheetBounds()
+ return [min,mid,max]
+}
+function nearestSheetStop(stops,height){
+ return stops.reduce((best,stop,index)=>Math.abs(stop-height)<Math.abs(stops[best]-height)?index:best,0)
+}
+function settleSheet(start,height,velocity){
+ const stops=sheetStops()
+ const nearest=nearestSheetStop(stops,height)
+ if(Math.abs(velocity)<.45)return nearest
+ const direction=Math.sign(velocity)
+ return Math.max(0,Math.min(2,direction>0?Math.max(nearest,start+1):Math.min(nearest,start-1)))
+}
 function setSheetHeight(value,animate=false){
  if(!mobileSheet.matches)return
  const {min,max}=sheetBounds()
  const h=Math.round(Math.max(min,Math.min(max,value)))
  sheetHeight=h
+ if(!sheetDrag)sheetStop=nearestSheetStop(sheetStops(),h)
  sheet.classList.toggle('sheet-animate',animate)
  document.body.style.setProperty('--sheet-height',h+'px')
  const closed=h<=min+4,compact=h<Math.min(max,204),full=h>=max-8
@@ -370,11 +385,18 @@ head.addEventListener('pointerdown',e=>{
  if(!mobileSheet.matches||!e.isPrimary||e.button!==0||e.target.closest('#toggle'))return
  cancelAuto()
  const capture=e.target.closest('#grip')||head
- sheetDrag={id:e.pointerId,startY:e.clientY,startHeight:sheet.getBoundingClientRect().height,moved:false,capture}
+ sheetDrag={id:e.pointerId,startY:e.clientY,startHeight:sheet.getBoundingClientRect().height,moved:false,capture,startStop:sheetStop,lastY:e.clientY,lastTime:e.timeStamp,velocity:0}
  capture.setPointerCapture(e.pointerId)
 })
 head.addEventListener('pointermove',e=>{
  if(!sheetDrag||e.pointerId!==sheetDrag.id)return
+ const elapsed=e.timeStamp-sheetDrag.lastTime
+ if(elapsed>0){
+  const velocity=(sheetDrag.lastY-e.clientY)/elapsed
+  sheetDrag.velocity=elapsed>100?0:sheetDrag.velocity*.3+velocity*.7
+ }
+ sheetDrag.lastY=e.clientY
+ sheetDrag.lastTime=e.timeStamp
  const delta=sheetDrag.startY-e.clientY
  if(!sheetDrag.moved&&Math.abs(delta)<5)return
  if(!sheetDrag.moved){
@@ -391,9 +413,8 @@ function endSheetDrag(e){
  if(drag.moved){
   suppressSheetClick=performance.now()+350
   document.body.classList.remove('sheet-dragging')
-  const {min,max}=sheetBounds()
-  // Only snap at the edges; every intermediate height is retained.
-  setSheetHeight(sheetHeight<min+24?min:sheetHeight>max-24?max:sheetHeight,true)
+  const velocity=e.type==='pointerup'&&e.timeStamp-drag.lastTime<100?drag.velocity:0
+  setSheetHeight(sheetStops()[settleSheet(drag.startStop,sheetHeight,velocity)],true)
  }
  if(drag.capture.hasPointerCapture(e.pointerId))drag.capture.releasePointerCapture(e.pointerId)
 }
@@ -402,16 +423,16 @@ head.addEventListener('pointercancel',endSheetDrag)
 head.addEventListener('lostpointercapture',endSheetDrag)
 grip.addEventListener('keydown',e=>{
  if(!mobileSheet.matches)return
- const {min,max}=sheetBounds()
- const target={ArrowUp:sheetHeight+48,ArrowDown:sheetHeight-48,Home:min,End:max}[e.key]
+ const stops=sheetStops()
+ const target={ArrowUp:stops[Math.min(2,sheetStop+1)],ArrowDown:stops[Math.max(0,sheetStop-1)],Home:stops[0],End:stops[2]}[e.key]
  if(target!==undefined){e.preventDefault();setSheetHeight(target,true)}
 })
 function resizeSheet(){
  cancelAnimationFrame(sheetResizeFrame)
  sheetResizeFrame=requestAnimationFrame(()=>{
-  if(mobileSheet.matches)setSheetHeight(sheetHeight||sheetBounds().mid)
+  if(mobileSheet.matches)setSheetHeight(sheetDrag?sheetHeight:sheetStops()[sheetStop])
   else{
-   sheetHeight=0;document.body.style.removeProperty('--sheet-height')
+   sheetHeight=0;sheetStop=1;document.body.style.removeProperty('--sheet-height')
    document.body.classList.remove('sheet-closed','sheet-compact','sheet-full','sheet-tools-hidden','sheet-dragging')
    for(const el of [$('#results'),sheet.querySelector('nav')])el.inert=false
   }
