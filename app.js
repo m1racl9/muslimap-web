@@ -145,11 +145,25 @@ function position(ll,label,source,z=15.25){
  my=pin(anchor,'<div class="origin '+(from==='gps'?'':'manual')+'"></div>',20,[10,10],from==='gps'?'Вы здесь':'Центр поиска').addTo(map)
  center(anchor,z);if(dataReady)update()
 }
+const categoryBar=$('#chips')
+const categorySlider=categoryBar.querySelector('.category-slider')
+function positionCategorySlider(){
+ const selected=categoryBar.querySelector('button.on')
+ if(!selected)return
+ categorySlider.style.width=selected.offsetWidth+'px'
+ categorySlider.style.height=selected.offsetHeight+'px'
+ categorySlider.style.transform='translate('+selected.offsetLeft+'px,'+selected.offsetTop+'px)'
+ categoryBar.classList.add('has-slider')
+}
+const categoryResize=new ResizeObserver(positionCategorySlider)
+categoryResize.observe(categoryBar)
+for(const button of categoryBar.querySelectorAll('button'))categoryResize.observe(button)
 function update(focus=false){
  let words=norm(input.value).split(' ').filter(Boolean)
  filtered=points.filter(p=>(kind==='all'||kind===p.type)&&(!favorites||saved.has(p.id))&&words.every(w=>p.search.includes(w)))
  filtered.forEach(p=>p.dist=map.distance(anchor,p.ll));const hit=p=>words.length&&norm(p.name).includes(words.join(" "))?1:0;filtered.sort((a,b)=>hit(b)-hit(a)||a.dist-b.dist)
  all('#chips button').forEach(b=>{b.classList.toggle('on',b.dataset.do===kind);b.setAttribute('aria-pressed',String(b.dataset.do===kind))})
+ positionCategorySlider()
  all('[data-do=fav]').forEach(b=>{b.classList.toggle('active',favorites);b.setAttribute('aria-pressed',String(favorites))})
  all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
  $('h1').textContent=favorites?'Избранное':words.length?'Результаты поиска':from==='gps'?'Рядом с вами':from==='manual'?'Рядом с точкой':'Места поблизости'
@@ -400,7 +414,13 @@ document.addEventListener('click',e=>{
  else if(key==='mode'){mode=id;route()}
  else if(key==='more'){limit+=30;rows()}
  else if(key==='reset'){input.value='';favorites=false;kind='all';update();center(anchor,15.25)}
- else if(['all','mos','room','food'].includes(key)){kind=key;update(true)}
+ else if(['all','mos','room','food'].includes(key)){
+  const changed=kind!==key
+  kind=key
+  update(true)
+  if(changed&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   result.animate([{opacity:.72},{opacity:1}],{duration:160,easing:'ease-out'})
+ }
  else if(key==='suggest')suggestPlace()
  else if(key==='privacy')privacySettings()
  else if(key==='location-pref'){if(autoLocation)clearLocation();else locationPreference(true);privacySettings()}
