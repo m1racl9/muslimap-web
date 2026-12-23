@@ -198,11 +198,12 @@ function suggestPlace(){
   controls.forEach(el=>el.disabled=true)
   send.textContent='Отправляем…'
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),20000)
+  const timer=setTimeout(()=>controller.abort(),90000)
+  const slow=setTimeout(()=>status.textContent='Ждём ответа почтового сервиса. Не закрывайте форму.',8000)
   try{
    const response=await fetch('https://formsubmit.co/ajax/'+recipient,{
-    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(payload),signal:controller.signal,credentials:'omit',referrerPolicy:'origin'
+    method:'POST',headers:{'Accept':'application/json'},
+    body:new URLSearchParams(payload),signal:controller.signal,credentials:'omit',referrerPolicy:'origin'
    })
    if(!response.ok)throw Error()
    const data=await response.json()
@@ -213,7 +214,7 @@ function suggestPlace(){
    send.textContent='Попробовать снова'
    status.textContent='Не удалось подтвердить отправку. Проверьте подключение или напишите на '+recipient
    if(form.isConnected&&dlg.open)status.scrollIntoView({block:'nearest'})
-  }finally{clearTimeout(timer)}
+  }finally{clearTimeout(timer);clearTimeout(slow)}
  }
 }
 function routeURL(start,end,mode){
