@@ -1,5 +1,6 @@
 const drawings={
 mos:'<path d="M2 21h20M4 20V8m16 12V8M2.5 8h3l-1.5-4zM18.5 8h3l-1.5-4zM7 20v-7h10v7M7 13C5 9 10 8 12 5c2 3 7 4 5 8M10 21v-3a2 2 0 0 1 4 0v3M12 5V3"/>',
+food:'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-4 2-5 7-5 11h5"/>',
 room:'<path d="M4 21v-9c0-4 4-7 8-10 4 3 8 6 8 10v9H4zm3 0v-8q0-3.5 5-7 5 3.5 5 7v8M2 21h20"/>',
 search:'<circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>',
 fav:'<path d="M6 3h12q1 0 1 2v16l-7-4.6L5 21V5q0-2 1-2z"/>',
@@ -125,7 +126,7 @@ function update(focus=false){
 }
 function star(p){return '<button data-do="save:'+p.id+'" class="bookmark '+(saved.has(p.id)?'active':'')+'" aria-pressed="'+saved.has(p.id)+'" aria-label="'+(saved.has(p.id)?'Убрать из избранного':'В избранное')+'">'+icon('fav')+'</button>'}
 function rows(){
- result.innerHTML=filtered.slice(0,limit).map(p=>'<article>'+btn('place:'+p.id,('<span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span>')+'<span class="meta"><strong>'+esc(p.name)+'</strong><small>'+esc(p.address)+'</small><em>'+fmt(p.dist)+' <span class="'+p.type+'"> · '+(p.info?'Молельная комната':'Мечеть')+'</span></em></span>','row')+star(p)+'</article>').join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
+ result.innerHTML=filtered.slice(0,limit).map(p=>'<article>'+btn('place:'+p.id,('<span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span>')+'<span class="meta"><strong>'+esc(p.name)+'</strong><small>'+esc(p.address)+'</small><em>'+fmt(p.dist)+' <span class="'+p.type+'"> · '+(p.type==='food'?p.category:p.info?'Молельная комната':'Мечеть')+'</span></em></span>','row')+star(p)+'</article>').join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
  if(!filtered.length)result.innerHTML='<div class="empty">'+(favorites?'Нет сохранённых мест по этим условиям. Используйте значок закладки у места.':'Места не найдены. Попробуйте другое название или город.')+'</div>'+btn('reset','Показать все места','more')
 }
 function modal(title,html){if(!dlg.open)dialogOpener=document.activeElement;dlg.innerHTML='<div class="line"><h2 id="dialog-title" tabindex="-1">'+esc(title)+'</h2><button data-do="close" aria-label="Закрыть">'+icon('close')+'</button></div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dialog-title').focus()}
@@ -181,7 +182,7 @@ document.addEventListener('click',e=>{
  else if(key==='mode'){mode=id;route()}
  else if(key==='more'){limit+=30;rows()}
  else if(key==='reset'){input.value='';favorites=false;kind='all';update();center(anchor,15.25)}
- else if(['all','mos','room'].includes(key)){kind=key;update(true)}
+ else if(['all','mos','room','food'].includes(key)){kind=key;update(true)}
  else if(key==='suggest')suggestPlace()
  else if(key==='privacy')privacySettings()
  else if(key==='location-pref'){if(autoLocation)clearLocation();else locationPreference(true);privacySettings()}
@@ -256,6 +257,21 @@ all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
 if(autoLocation)gps(true)
 fetch('places.json').then(r=>r.json()).then(data=>{
  points=data.map(([name,addr,town,lat,lng,pic,info,url,area,tt])=>({name,address:[town,addr].filter(Boolean).join(', '),ll:L.latLng(lat,lng),pic,info,url,type:info?'room':'mos',id:lat+'_'+lng,search:norm([name,addr,town,area,tt,info?'молельная комната':'мечеть'].join(' '))}))
+ const dining = [
+  ['Медина Food','Спартаковская, 12',55.778571,49.131497,'Кафе','https://rforgs.ru/a/2632261/'],
+  ['Медина Food','Татарстан, 7',55.780305,49.113547,'Кафе','https://rforgs.ru/a/2728482/'],
+  ['Тюбетей','Баумана, 47/9',55.7883,49.1201,'Ресторан','https://kzn.bebeshka.info/kazan/tyubetey-831478/'],
+  ['Гусь','проспект Победы, 141',55.781,49.2131,'Ресторан','https://kzn.bebeshka.info/kazan/gus-989006/']
+ ]
+ for(const [name,street,lat,lng,category,url] of dining){
+  const address='Казань, '+street
+  points.push({
+   name,address,url,type:'food',id:'food_'+lat+'_'+lng,ll:L.latLng(lat,lng),
+   category:category+' · Халяль',
+   info:category+' с халяльной кухней по данным справочника. Актуальность сертификата уточните в заведении.',
+   search:norm([name,address,category,'халяль еда кухня halal'].join(' '))
+  })
+ }
  dataReady=true
  update()
  if(from==='gps')fitGps()
