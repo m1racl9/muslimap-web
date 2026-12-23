@@ -62,6 +62,11 @@ nav{padding-bottom:5px}
 #suggest{font-size:13px;color:var(--g);min-height:36px;white-space:nowrap;padding:0 8px;letter-spacing:-.2px}
 @media(max-width:740px){#suggest{background:#fff;box-shadow:var(--sh);border-radius:14px;padding:0 12px;min-height:36px}}
 .suggest-form{display:grid;gap:12px}
+.suggest-form>*{min-width:0;overflow-wrap:anywhere}
+.suggest-form small{font-size:14px;line-height:1.4;color:var(--mut)}
+.suggest-form :is(input,textarea,select):focus{outline:2px solid var(--g);outline-offset:1px}
+.suggest-form [role=status]:empty{display:none}
+.suggest-form [role=status]{font-size:14px;color:var(--g)}
 .suggest-form label{display:grid;gap:5px;font-size:14px;font-weight:600}
 .suggest-form input:not([type=checkbox]),.suggest-form select,.suggest-form textarea{width:100%;padding:11px 12px;border:1px solid #d5dfda;border-radius:12px;background:#f6f9f7;color:var(--ink);font:inherit;font-size:16px}
 .suggest-form textarea{resize:vertical}

@@ -160,7 +160,61 @@ function rows(){
 function modal(title,html){if(!dlg.open)dialogOpener=document.activeElement;dlg.innerHTML='<div class="line"><h2 id="dialog-title" tabindex="-1">'+esc(title)+'</h2><button data-do="close" aria-label="Закрыть">'+icon('close')+'</button></div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dialog-title').focus()}
 dlg.addEventListener('close',()=>{if(dialogOpener?.isConnected)dialogOpener.focus();else $('#results').focus();dialogOpener=null})
 function suggestPlace(){
- modal('Добавить место','<p>Приём предложений временно недоступен. Мы подключаем отправку заявок на новом хостинге.</p>'+btn('close','Понятно','primary'))
+ const recipient='dunaevkamil27@gmail.com'
+ modal('Предложить место',`
+  <form class="suggest-form" id="place-proposal">
+   <label>Категория<select name="category" required>
+    <option value="">Выберите категорию</option><option>Мечеть</option>
+    <option>Молельная комната</option><option>Халяльное кафе или ресторан</option>
+   </select></label>
+   <label>Название места<input name="title" required maxlength="80" placeholder="Например, ТЦ «Центральный»"></label>
+   <label>Адрес, координаты или ссылка на карту<input name="address" required maxlength="220" placeholder="Город, улица и дом"></label>
+   <label>Комментарий (необязательно)<textarea name="notes" rows="2" maxlength="250" placeholder="Этаж, вход, часы работы"></textarea></label>
+   <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+   <small>Заявку проверит команда Muslimap. Укажите только общедоступные сведения о месте. Для отправки используется FormSubmit. <a href="privacy.html" target="_blank" rel="noopener">Подробнее</a></small>
+   <button class="primary" type="submit">Отправить на проверку</button>
+   <div role="status" aria-live="polite"></div>
+  </form>`)
+ const form=$('#place-proposal'),status=form.querySelector('[role=status]')
+ const send=form.querySelector('button')
+ form.oninput=e=>{e.target.setCustomValidity('');status.replaceChildren()}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(send.disabled||form.elements._honey.value)return
+  const {category,title,address,notes}=form.elements
+  for(const field of [title,address]){
+   if(!field.value.trim()){
+    field.setCustomValidity('Заполните поле.')
+    field.reportValidity()
+    return
+   }
+  }
+  const payload={
+   _subject:'Muslimap — новое место',
+   'Категория':category.value,'Название':title.value.trim(),
+   'Адрес или ссылка':address.value.trim(),'Комментарий':notes.value.trim()
+  }
+  const controls=Array.from(form.elements)
+  controls.forEach(el=>el.disabled=true)
+  send.textContent='Отправляем…'
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),20000)
+  try{
+   const response=await fetch('https://formsubmit.co/ajax/'+recipient,{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload),signal:controller.signal,credentials:'omit',referrerPolicy:'origin'
+   })
+   if(!response.ok)throw Error()
+   const data=await response.json()
+   if(data.success!==true&&data.success!=='true')throw Error()
+   if(form.isConnected&&dlg.open)modal('Спасибо!','<p>Сервис принял заявку. Место появится на карте после проверки.</p>'+btn('close','Готово','primary'))
+  }catch{
+   controls.forEach(el=>el.disabled=false)
+   send.textContent='Попробовать снова'
+   status.textContent='Не удалось подтвердить отправку. Проверьте подключение или напишите на '+recipient
+   if(form.isConnected&&dlg.open)status.scrollIntoView({block:'nearest'})
+  }finally{clearTimeout(timer)}
+ }
 }
 function routeURL(start,end,mode){
  const coordinates=p=>p.lat.toFixed(6)+','+p.lng.toFixed(6)
