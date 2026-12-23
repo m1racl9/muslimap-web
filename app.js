@@ -295,7 +295,16 @@ document.addEventListener('click',e=>{
  else if(key==='clear-favorites'){modal('Удалить избранное?','<p>Все сохранённые места будут удалены из этого браузера.</p>'+btn('confirm-clear','Удалить избранное','primary')+btn('privacy','Отмена','more'))}
  else if(key==='confirm-clear'){saved.clear();try{localStorage.removeItem('namaz-saved')}catch{};update();privacySettings();notify('Избранное удалено.')}
  else if(key==='project-menu')modal('Меню проекта','<div class="project-menu">'+btn('sadaqa','Садака','primary')+btn('info','О проекте','more')+'<a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a>'+btn('privacy','Настройки данных','more')+'</div>')
- else if(key==='sadaqa')modal('Садака','<p>Пожертвования будут распределяться поровну.</p><dl class="sadaqa-split"><div><dt>50%</dt><dd>Пожертвование в мечеть</dd></div><div><dt>50%</dt><dd>На развитие Muslimap</dd></div></dl><p>Приём пожертвований пока не подключён.</p>'+btn('project-menu','Назад в меню','more'))
+ else if(key==='sadaqa')modal('Садака','<p>Пожертвования будут распределяться поровну.</p><dl class="sadaqa-split"><div><dt>50%</dt><dd>Пожертвование в мечеть</dd></div><div><dt>50%</dt><dd>На развитие Muslimap</dd></div></dl><p>Номер карты для перевода<br><strong id="sadaqa-card">2204 2402 4578 3867</strong></p>'+btn('copy-sadaqa-card','Скопировать номер','primary')+'<p id="sadaqa-copy-status" role="status"></p>'+btn('project-menu','Назад в меню','more'))
+ else if(key==='copy-sadaqa-card'){
+  const card=$('#sadaqa-card'),status=$('#sadaqa-copy-status')
+  navigator.clipboard?.writeText(card.textContent.replaceAll(' ','')).then(()=>{
+   status.textContent='Номер карты скопирован.'
+  },()=>{
+   status.textContent='Выделите номер карты и скопируйте его вручную.'
+  })
+  if(!navigator.clipboard)status.textContent='Выделите номер карты и скопируйте его вручную.'
+ }
  else if(key==='info')modal('Muslimap','<p>Тестовая карта Татарстана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях. Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
 })
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()}
