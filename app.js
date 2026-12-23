@@ -1,4 +1,5 @@
 const drawings={
+qibla:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
 mos:'<path d="M2 21h20M4 20V8m16 12V8M2.5 8h3l-1.5-4zM18.5 8h3l-1.5-4zM7 20v-7h10v7M7 13C5 9 10 8 12 5c2 3 7 4 5 8M10 21v-3a2 2 0 0 1 4 0v3M12 5V3"/>',
 food:'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-4 2-5 7-5 11h5"/>',
 room:'<path d="M4 21v-9c0-4 4-7 8-10 4 3 8 6 8 10v9H4zm3 0v-8q0-3.5 5-7 5 3.5 5 7v8M2 21h20"/>',
@@ -34,10 +35,26 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).on('t
 const marks=L.layerGroup().addTo(map)
 const pin=(p,html,s,anchor,title)=>L.marker(p,{icon:L.divIcon({html,className:'',iconSize:[s,s],iconAnchor:anchor}),title,alt:title,keyboard:true,riseOnHover:true})
 let my,dataReady=false,autoPending=false,dialogOpener=null
-let autoLocation=true
-try{autoLocation=localStorage.getItem('muslimap-no-auto-location')!=='1'}catch{}
+let autoLocation=true,autoLocationAttempted=false,gpsFix=null
+try{
+ autoLocation=localStorage.getItem('muslimap-no-auto-location')!=='1'
+ autoLocationAttempted=localStorage.getItem('muslimap-location-requested')==='1'
+}catch{}
+function rememberLocationRequest(){
+ autoLocationAttempted=true
+ try{localStorage.setItem('muslimap-location-requested','1')}catch{}
+}
+async function startLocation(){
+ if(!autoLocation)return
+ if(!autoLocationAttempted){gps(true);return}
+ const currentRequest=request
+ try{
+  const permission=await navigator.permissions.query({name:'geolocation'})
+  if(autoLocation&&request===currentRequest&&permission.state==='granted')gps(true)
+ }catch{}
+}
 function locationPreference(value){autoLocation=value;try{if(value)localStorage.removeItem('muslimap-no-auto-location');else localStorage.setItem('muslimap-no-auto-location','1')}catch{}}
-function clearLocation(){request++;autoPending=false;locationPreference(false);position(cities['Казань'],'Казань','city',14);if(my){my.remove();my=null}}
+function clearLocation(){gpsFix=null;request++;autoPending=false;locationPreference(false);position(cities['Казань'],'Казань','city',14);if(my){my.remove();my=null}}
 function privacySettings(){modal('Настройки данных','<p>Геопозиция нужна только для поиска ближайших мест. Она не сохраняется в хранилище сайта. Карта загружается с OpenStreetMap; область просмотра может указывать на ваше примерное местоположение.</p><p>Автоматический запрос при открытии: <strong>'+(autoLocation?'включён':'выключен')+'</strong>.</p>'+btn('location-pref',autoLocation?'Отключить автозапрос':'Включить автозапрос','more')+btn('forget-location','Сбросить текущую геопозицию','more')+btn('clear-favorites','Удалить избранное с этого устройства','more')+'<p>Чтобы полностью отозвать разрешение, измените доступ к геопозиции в настройках браузера. Поиск по городу доступен без неё.</p><p><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия использования</a></p>')}
 const fmt=d=>d<1000?Math.round(d)+' м':(d/1000).toLocaleString('ru',{maximumFractionDigits:1})+' км'
 const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9әөңүҗһ]+/gi,' ').trim()
@@ -169,8 +186,10 @@ function gps(automatic=false){
  }
  if(!navigator.geolocation)return error()
  if(!automatic)notify('Определяем местоположение…')
+ rememberLocationRequest()
  try{navigator.geolocation.getCurrentPosition(({coords:c})=>{
   if(id!==request)return;autoPending=false;$('#note').hidden=true
+  gpsFix={coords:c,time:Date.now()}
   position([c.latitude,c.longitude],'Моя точка','gps')
   if(dataReady)fitGps()
  },error,{timeout:15000,maximumAge:45000,enableHighAccuracy:true})}catch{error()}
@@ -241,7 +260,13 @@ function openQibla() {
   }
  }
  if(!navigator.geolocation)return unavailable()
- navigator.geolocation.getCurrentPosition(({coords})=>show(coords),unavailable,{timeout:12000,maximumAge:45000})
+ if(gpsFix&&Date.now()-gpsFix.time<45000){show(gpsFix.coords);return}
+ rememberLocationRequest()
+ navigator.geolocation.getCurrentPosition(({coords})=>{
+  if(!active())return
+  gpsFix={coords,time:Date.now()}
+  show(coords)
+ },unavailable,{timeout:12000,maximumAge:45000})
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-do]');if(!a)return
@@ -331,10 +356,10 @@ window.addEventListener('resize',resizeSheet)
 mobileSheet.addEventListener('change',resizeSheet)
 $('.skip').addEventListener('click',()=>{if(mobileSheet.matches)expand(true)})
 all('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i))
-all('#tools button:not([data-do=qibla])').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do))
+all('#tools button').forEach(b=>b.innerHTML=icon(b.dataset.do==='gps'?'loc':b.dataset.do))
 if(mobileSheet.matches){setSheetHeight(sheetBounds().mid);center(anchor,15.25)}
 all('[data-do=cities]').forEach(b=>b.innerHTML=esc(city)+icon('down'))
-if(autoLocation)gps(true)
+startLocation()
 async function loadData(file){
  const response=await fetch(file)
  if(!response.ok)throw new Error(file)

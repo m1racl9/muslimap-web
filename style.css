@@ -103,7 +103,7 @@ nav{padding-bottom:5px}
 .row-route svg {width:18px;height:18px}
 .row-route:hover {text-decoration:underline}
 @media(max-width:740px){.row-route {margin-left:84px;min-height:44px}}
-#tools button[data-do=qibla]{display:block;width:auto;padding:0 9px;color:var(--g);font-size:12px;font-weight:700}
+#tools button[data-do=qibla]{display:grid;place-items:center;color:var(--g)}
 .qibla-dial{position:relative;width:148px;height:148px;margin:18px auto;border:2px solid var(--g);border-radius:50%;background:#f1faf6;color:var(--g);text-align:center}
 .qibla-dial span{position:absolute;top:8px;left:0;right:0;font-weight:700}
 .qibla-arrow{position:absolute;inset:0}
