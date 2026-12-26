@@ -287,7 +287,9 @@ function venueDetails(place){
   menu.href=profile.menu
   menu.target='_blank'
   menu.rel='noopener noreferrer'
-  menu.textContent=profile.photo?'Меню и источник фото':'Меню ресторана'
+  menu.className='venue-menu'
+  menu.textContent='Открыть меню'
+  if(profile.photo)menu.title='Меню и источник фото'
   panel.append(description,menu)
  }
  if(id){

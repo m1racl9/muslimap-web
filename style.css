@@ -259,3 +259,5 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--g);outline-offset:
 .venue-details img{height:160px;margin:0;object-fit:cover}
 .venue-details p{margin:0}
 .venue-details small{text-align:center}
+
+dialog .venue-details a.venue-menu{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--g);font-size:17px;font-weight:600;text-decoration:none}
