@@ -181,7 +181,7 @@ function rows(){
   return `<article>
    <button class="row" data-do="place:${p.id}">
     <span class="thumb ${p.type}" aria-hidden="true">${icon(p.type)}</span>
-    <span class="meta"><strong>${esc(p.name)}</strong><small>${esc(p.address)}</small>
+    <span class="meta"><strong>${esc(p.name)}</strong><small>${esc(p.address)}</small>${p.type==='food'?venueRating(p):''}
     <em>${fmt(p.dist)} <span class="${p.type}"> · ${category}</span></em></span>
    </button>${star(p)}
    <div class="row-actions">
@@ -260,19 +260,48 @@ function routeURL(start,end,mode){
 }
 function route(){let a=$('#route');a.href=routeURL(from==='city'?null:anchor,chosen.ll,mode);all('.modes button').forEach(b=>{b.classList.toggle('on',b.dataset.do==='mode:'+mode);b.setAttribute('aria-pressed',String(b.dataset.do==='mode:'+mode))})}
 const venueCards=new Map([
- ['food_55.780305_49.113547','87736339326']
+ ['Казань, Татарстан, 7',{id:'87736339326',rating:4.9}],
+ ['Казань, Спартаковская, 12',{id:'191205451731',rating:4.7}],
+ ['Казань, проспект Ямашева, 76',{id:'104775674406',rating:5}],
+ ['Казань, улица Родины, 33А к9',{id:'82461877325',rating:5,description:'В кафе подают плов, шашлык и люля-кебаб.'}],
+ ['Казань, улица Некрасова, 9',{id:'233627152480',rating:5,description:'Суши-бар с завтраками и роллами, в том числе «Филадельфия».'}],
+ ['Казань, проспект Победы, 141',{id:'169728707018',rating:4.8,description:'Ресторан в ТЦ «МЕГА». В меню татарская кухня и блюда народов мира.',source:'https://mega.gusrest.ru/'}],
+ ['Казань, Баумана, 47/9',{description:'Татарская кухня. В основе меню — кыстыбый, лепёшка с картофельной начинкой.',source:'https://visit-tatarstan.com/places/cafes-and-restaurants/tyubetej/'}],
+ ['Казань, Газовая улица, 14',{id:'46290569785',description:'Татарская выпечка, зур бэлиш с говядиной, кыстыбый с картофелем и грибами, пироги.',source:'https://eniem-ashlary.ru/reczepty/'}],
+ ['Казань, улица Маршала Чуйкова, 15Б',{description:'Татарская, узбекская и русская кухня. Есть завтраки и десерты.',source:'https://www.kafezamzam.ru/'}]
 ])
+function venueRating(place){
+ const rating=venueCards.get(place.address)?.rating
+ if(!rating)return ''
+ const label=rating.toFixed(1).replace('.',',')
+ return '<span class="venue-rating" aria-label="Оценка Яндекс Карт '+label+' из 5"><span aria-hidden="true" class="rating-stars"><span class="stars-'+rating*10+'">★★★★★</span>★★★★★</span> '+label+'</span>'
+}
 const kazanMenus=new Map([
  ['Медина Food',{menu:'https://medinafoodkzn.ru/',photo:'medina',description:'В меню кафе есть завтраки, бизнес-ланчи, шашлык, пицца и японские блюда.'}],
  ['Кыстыбый',{menu:'https://kstbcafe.ru/menu/kistibii',photo:'kystybiy',description:'Кафе татарской кухни. В меню сети есть кыстыбый с разными начинками, завтраки и горячие блюда.'}],
  ['Туган авылым',{menu:'https://tugan-avilim.ru/kitchen',description:'Ресторан татарской кухни в комплексе «Туган авылым».'}]
 ])
 function venueDetails(place){
- const id=venueCards.get(place.id)
+ const card=venueCards.get(place.address)
+ const id=card?.id
  const query=encodeURIComponent(place.name+' '+place.address)
  const url=id?'https://yandex.ru/maps/org/'+id+'/':'https://yandex.ru/maps/?text='+query
  const panel=document.createElement('section')
  panel.className='venue-details'
+ if(card?.rating)panel.insertAdjacentHTML('beforeend',venueRating(place)+'<small>Оценка Яндекс Карт на момент проверки</small>')
+ if(card?.description){
+  const description=document.createElement('p')
+  description.textContent=card.description
+  panel.append(description)
+  if(card.source){
+   const source=document.createElement('a')
+   source.href=card.source
+   source.target='_blank'
+   source.rel='noopener noreferrer'
+   source.textContent='Источник описания'
+   panel.append(source)
+  }
+ }
  const profile=place.address.startsWith('Казань')&&kazanMenus.get(place.name)
  if(profile){
   if(profile.photo){
