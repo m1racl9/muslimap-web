@@ -238,3 +238,8 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--g);outline-offset:
 .theme-options [aria-pressed=true]{background:var(--soft);color:var(--g);outline:2px solid var(--g);outline-offset:-2px}
 
 :root[data-theme=dark] #chips.has-slider button.on{background:transparent;border-color:transparent}
+
+.venue-details{display:grid;gap:8px;margin:12px 0}
+.venue-details summary{cursor:pointer;color:var(--g);font-weight:600;padding:12px 0}
+.venue-details iframe{display:block;width:100%;height:500px;border:0;background:white;border-radius:12px;margin-top:8px}
+.venue-details a{padding:8px 0}

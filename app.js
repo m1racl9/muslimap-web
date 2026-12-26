@@ -257,9 +257,40 @@ function routeURL(start,end,mode){
  return 'https://yandex.ru/maps/?mode=routes&rtext='+(start?coordinates(start):'')+'~'+coordinates(end)+'&rtt='+mode
 }
 function route(){let a=$('#route');a.href=routeURL(from==='city'?null:anchor,chosen.ll,mode);all('.modes button').forEach(b=>{b.classList.toggle('on',b.dataset.do==='mode:'+mode);b.setAttribute('aria-pressed',String(b.dataset.do==='mode:'+mode))})}
+const venueCards=new Map([
+ ['food_55.780305_49.113547','87736339326']
+])
+function venueDetails(place){
+ const id=venueCards.get(place.id)
+ const query=encodeURIComponent(place.name+' '+place.address)
+ const url=id?'https://yandex.ru/maps/org/'+id+'/':'https://yandex.ru/maps/?text='+query
+ const panel=document.createElement('section')
+ panel.className='venue-details'
+ if(id){
+  const reviews=document.createElement('details')
+  reviews.innerHTML='<summary>Оценки и отзывы на Яндекс Картах</summary><small>При открытии Яндекс получит IP-адрес и данные браузера.</small>'
+  reviews.addEventListener('toggle',()=>{
+   if(!reviews.open||reviews.querySelector('iframe'))return
+   const frame=document.createElement('iframe')
+   frame.title='Отзывы о заведении '+place.name
+   frame.referrerPolicy='no-referrer'
+   frame.src='https://yandex.ru/maps-reviews-widget/'+id+'?comments'
+   reviews.append(frame)
+  })
+  panel.append(reviews)
+ }
+ const link=document.createElement('a')
+ link.href=url
+ link.target='_blank'
+ link.rel='noopener noreferrer'
+ link.textContent=id?'Фото, часы работы и описание в Яндекс Картах':'Найти фото, оценки и часы работы в Яндекс Картах'
+ panel.append(link)
+ $('#route').previousElementSibling.before(panel)
+}
 function detail(p){
  chosen=p;expand(false);center(p.ll,16)
  modal(p.name,'<div class="line"><strong>'+esc(p.address)+'</strong>'+star(p)+'</div><p>'+(p.pending?'<strong>Не подтверждено.</strong> Место на модерации в «Где намаз». Перед поездкой уточните адрес и доступность входа. ':'' )+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Построить маршрут</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more'))
+ if(p.type==='food')venueDetails(p)
  route()
 }
 function fitGps(){
