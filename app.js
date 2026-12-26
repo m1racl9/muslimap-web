@@ -184,7 +184,9 @@ function rows(){
     <span class="meta"><strong>${esc(p.name)}</strong><small>${esc(p.address)}</small>
     <em>${fmt(p.dist)} <span class="${p.type}"> · ${category}</span></em></span>
    </button>${star(p)}
-   <a class="row-route" href="${esc(link)}" target="_blank" rel="noreferrer" aria-label="Составить маршрут к ${esc(p.name)}">${icon('route')}Составить маршрут</a>
+   <div class="row-actions">
+   ${p.type==='food'?'<button class="venue-find" data-do="place:'+p.id+'">'+icon('search')+'Найти информацию</button>':''}
+   <a class="row-route" href="${esc(link)}" target="_blank" rel="noreferrer" aria-label="Составить маршрут к ${esc(p.name)}">${icon('route')}Составить маршрут</a></div>
   </article>`
  }).join('')+(filtered.length>limit?btn('more','Показать ещё','more'):'')
  if(!filtered.length)result.innerHTML='<div class="empty">'+(favorites?'Нет сохранённых мест по этим условиям. Используйте значок закладки у места.':'Места не найдены. Попробуйте другое название или город.')+'</div>'+btn('reset','Показать все места','more')
@@ -260,12 +262,34 @@ function route(){let a=$('#route');a.href=routeURL(from==='city'?null:anchor,cho
 const venueCards=new Map([
  ['food_55.780305_49.113547','87736339326']
 ])
+const kazanMenus=new Map([
+ ['Медина Food',{menu:'https://medinafoodkzn.ru/',photo:'medina',description:'В меню кафе есть завтраки, бизнес-ланчи, шашлык, пицца и японские блюда.'}],
+ ['Кыстыбый',{menu:'https://kstbcafe.ru/menu/kistibii',photo:'kystybiy',description:'Кафе татарской кухни. В меню сети есть кыстыбый с разными начинками, завтраки и горячие блюда.'}],
+ ['Туган авылым',{menu:'https://tugan-avilim.ru/kitchen',description:'Ресторан татарской кухни в комплексе «Туган авылым».'}]
+])
 function venueDetails(place){
  const id=venueCards.get(place.id)
  const query=encodeURIComponent(place.name+' '+place.address)
  const url=id?'https://yandex.ru/maps/org/'+id+'/':'https://yandex.ru/maps/?text='+query
  const panel=document.createElement('section')
  panel.className='venue-details'
+ const profile=place.address.startsWith('Казань')&&kazanMenus.get(place.name)
+ if(profile){
+  if(profile.photo){
+   const photo=document.createElement('img')
+   photo.src='venue-photos/'+profile.photo+'.jpg'
+   photo.alt='Блюдо из меню '+place.name
+   panel.append(photo)
+  }
+  const description=document.createElement('p')
+  description.textContent=profile.description
+  const menu=document.createElement('a')
+  menu.href=profile.menu
+  menu.target='_blank'
+  menu.rel='noopener noreferrer'
+  menu.textContent=profile.photo?'Меню и источник фото':'Меню ресторана'
+  panel.append(description,menu)
+ }
  if(id){
   const reviews=document.createElement('details')
   reviews.innerHTML='<summary>Оценки и отзывы на Яндекс Картах</summary><small>При открытии Яндекс получит IP-адрес и данные браузера.</small>'
@@ -283,8 +307,12 @@ function venueDetails(place){
  link.href=url
  link.target='_blank'
  link.rel='noopener noreferrer'
- link.textContent=id?'Фото, часы работы и описание в Яндекс Картах':'Найти фото, оценки и часы работы в Яндекс Картах'
+ link.className='venue-find'
+ link.innerHTML=icon('search')+'Найти информацию'
  panel.append(link)
+ const hint=document.createElement('small')
+ hint.textContent='Фото, оценки и часы работы в Яндекс Картах'
+ panel.append(hint)
  $('#route-options').before(panel)
 }
 function detail(p){
