@@ -268,3 +268,8 @@ dialog .venue-details a.venue-menu{display:flex;align-items:center;justify-conte
 .stars-47{width:94%}.stars-48{width:96%}.stars-49{width:98%}.stars-50{width:100%}
 :root[data-theme=dark] .rating-stars span{color:#ffca67}
 .venue-details .venue-rating{justify-content:center}
+
+.venue-source{margin-top:8px}
+.venue-source summary{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;color:var(--g);cursor:pointer;background:var(--soft);border-radius:50%}
+.venue-source summary::-webkit-details-marker{display:none}
+.venue-source p{margin:8px 0 0}

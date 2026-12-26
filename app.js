@@ -347,13 +347,17 @@ function venueDetails(place){
  $('#route-options').before(panel)
 }
 function detail(p){
+ const sourceInfo='<p>'+(p.pending?'<strong>Не подтверждено.</strong> Место на модерации в «Где намаз». Перед поездкой уточните адрес и доступность входа. ':'' )+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p>'
  chosen=p;expand(false);center(p.ll,16)
  const category=p.category||(p.type==='room'?'Молельная комната':'Мечеть')
  const distance=fmt(map.distance(anchor,p.ll))
  const origin=from==='gps'?'от вас':from==='city'?'от центра города':'от выбранной точки'
  const info='<div class="place-summary"><span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span><div><strong>'+esc(category)+'</strong><small>'+distance+' '+origin+' по прямой</small></div></div>'
- modal(p.name,info+'<div class="line"> <strong>'+esc(p.address)+'</strong>'+star(p)+'</div><p>'+(p.pending?'<strong>Не подтверждено.</strong> Место на модерации в «Где намаз». Перед поездкой уточните адрес и доступность входа. ':'' )+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p><details id="route-options"><summary class="primary">'+icon('route')+'Построить маршрут</summary><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Открыть в Яндекс Картах</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more')+'</details>')
- if(p.type==='food')venueDetails(p)
+ modal(p.name,info+'<div class="line"> <strong>'+esc(p.address)+'</strong>'+star(p)+'</div>'+(p.type==='food'?'':sourceInfo)+'<details id="route-options"><summary class="primary">'+icon('route')+'Построить маршрут</summary><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Открыть в Яндекс Картах</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more')+'</details>')
+ if(p.type==='food'){
+  venueDetails(p)
+  dlg.insertAdjacentHTML('beforeend','<details class="venue-source"><summary aria-label="Информация о халяльных блюдах и источник">'+icon('info')+'</summary>'+sourceInfo+'</details>')
+ }
  route()
 }
 function fitGps(){
