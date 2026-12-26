@@ -284,7 +284,7 @@ const kazanMenus=new Map([
 function venueDetails(place){
  const card=venueCards.get(place.address)
  const id=card?.id
- const query=encodeURIComponent(place.name+' '+place.address)
+ const query=encodeURIComponent((place.type==='mos'?'мечеть ':place.type==='room'?'молельная комната ':'')+place.name+' '+place.address)
  const url=id?'https://yandex.ru/maps/org/'+id+'/':'https://yandex.ru/maps/?text='+query
  const panel=document.createElement('section')
  panel.className='venue-details'
@@ -342,7 +342,7 @@ function venueDetails(place){
  link.innerHTML=icon('search')+'Найти информацию'
  panel.append(link)
  const hint=document.createElement('small')
- hint.textContent='Фото, оценки и часы работы в Яндекс Картах'
+ hint.textContent='Оценки, отзывы и фотографии в Яндекс Картах'
  panel.append(hint)
  $('#route-options').before(panel)
 }
@@ -354,8 +354,8 @@ function detail(p){
  const origin=from==='gps'?'от вас':from==='city'?'от центра города':'от выбранной точки'
  const info='<div class="place-summary"><span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span><div><strong>'+esc(category)+'</strong><small>'+distance+' '+origin+' по прямой</small></div></div>'
  modal(p.name,info+'<div class="line"> <strong>'+esc(p.address)+'</strong>'+star(p)+'</div>'+(p.type==='food'?'':sourceInfo)+'<details id="route-options"><summary class="primary">'+icon('route')+'Построить маршрут</summary><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Открыть в Яндекс Картах</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more')+'</details>')
+ venueDetails(p)
  if(p.type==='food'){
-  venueDetails(p)
   dlg.insertAdjacentHTML('beforeend','<details class="venue-source"><summary aria-label="Информация о халяльных блюдах и источник">'+icon('info')+'</summary>'+sourceInfo+'</details>')
  }
  route()
