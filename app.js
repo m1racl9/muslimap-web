@@ -23,6 +23,8 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
 const esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(id,t,cls='')=>'<button class="'+cls+'" data-do="'+id+'">'+t+'</button>'
 const cities={'Казань':[55.77977,49.11553],'Альметьевск':[54.90079,52.28544],'Набережные Челны':[55.74358,52.43288],'Зеленодольск':[55.8463,48.5158],'Нижнекамск':[55.64366,51.7998],'Елабуга':[55.7576,52.03136],'Бугульма':[54.53529,52.8104],'Чистополь':[55.364,50.628],'Болгар':[54.975,49.03]}
+const firstBashkirCity=Object.keys(cities).length
+Object.assign(cities,{"Уфа":[54.7261409,55.947499],"Стерлитамак":[53.6194416,55.9616172],"Салават":[53.361687,55.924641],"Нефтекамск":[56.0884031,54.2478094],"Октябрьский":[54.4809722,53.4660062],"Сибай":[52.720425,58.665466],"Туймазы":[54.6019135,53.6952117],"Белорецк":[53.9680705,58.4099549],"Ишимбай":[53.4546454,56.0439119],"Кумертау":[52.760975,55.796482],"Бирск":[55.4206774,55.5407179],"Дюртюли":[55.4855494,54.8732988],"Белебей":[54.106495,54.107811],"Мелеуз":[52.96328,55.928612],"Учалы":[54.316597,59.384636],"Янаул":[56.2657877,54.9291819],"Благовещенск":[55.046236,55.9611693],"Агидель":[55.8989632,53.9341908],"Давлеканово":[54.2129656,55.0307219],"Баймак":[52.597919,58.30756],"Межгорье":[54.2410247,57.9736815]})
 const dlg=$('dialog'),input=$('input'),result=$('#results')
 let points=[],filtered=[],kind='all',favorites=false,saved=new Set(),anchor=cities['Казань'],city='Казань',from='city',limit=24,mode='pd',chosen,timer,request=0
 try{saved=new Set(JSON.parse(localStorage.getItem('namaz-saved')||'[]'))}catch{}
@@ -58,7 +60,7 @@ function locationPreference(value){autoLocation=value;try{if(value)localStorage.
 function clearLocation(){gpsFix=null;request++;autoPending=false;locationPreference(false);position(cities['Казань'],'Казань','city',14);if(my){my.remove();my=null}}
 function privacySettings(){modal('Настройки данных','<p>Геопозиция нужна только для поиска ближайших мест. Она не сохраняется в хранилище сайта. Карта загружается с OpenStreetMap; область просмотра может указывать на ваше примерное местоположение.</p><p>Автоматический запрос при открытии: <strong>'+(autoLocation?'включён':'выключен')+'</strong>.</p>'+btn('location-pref',autoLocation?'Отключить автозапрос':'Включить автозапрос','more')+btn('forget-location','Сбросить текущую геопозицию','more')+btn('clear-favorites','Удалить избранное с этого устройства','more')+'<p>Чтобы полностью отозвать разрешение, измените доступ к геопозиции в настройках браузера. Поиск по городу доступен без неё.</p><p><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия использования</a></p>')}
 const fmt=d=>d<1000?Math.round(d)+' м':(d/1000).toLocaleString('ru',{maximumFractionDigits:1})+' км'
-const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9әөңүҗһ]+/gi,' ').trim()
+const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9әөңүҗһғҡҙҫұ]+/gi,' ').trim()
 function notify(message){clearTimeout(timer);$('#note').hidden=false;$('#note').textContent=message;timer=setTimeout(()=>$('#note').hidden=true,4300)}
 // Keep the map fixed underneath a freely resizable mobile sheet.
 const mobileSheet=matchMedia('(max-width:740px)'),sheet=$('#sheet'),head=$('#head'),grip=$('#grip')
@@ -261,7 +263,7 @@ function detail(p){
  route()
 }
 function fitGps(){
- if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('В базе пока только Татарстан. Выберите город для просмотра.')}
+ if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('В базе пока Татарстан и Башкортостан. Выберите город для просмотра.')}
 }
 function cancelAuto(){if(autoPending){autoPending=false;request++}}
 function gps(automatic=false){
@@ -407,7 +409,7 @@ document.addEventListener('click',e=>{
  else if(key==='qibla')openQibla()
  else if(key==='pick'){dlg.close();if(mobileSheet.matches)setSheetHeight(sheetBounds().min,true);picking=true;$('#here').hidden=false;$('#here').textContent='Взять центр карты за старт';notify('Коснитесь карты, чтобы выбрать старт. Затем откройте нужное место.')}
  else if(key==='here')position(visibleMapCenter(),'Точка','manual',map.getZoom())
- else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<div class="cities">'+Object.keys(cities).map((s,i)=>btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
+ else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<h3>Татарстан</h3><div class="cities">'+Object.keys(cities).map((s,i)=>(i===firstBashkirCity?'</div><h3>Башкортостан</h3><div class="cities">':'')+btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
  else if(key==='city'){let c=Object.keys(cities)[id];dlg.close();position(cities[c],c,'city',14)}
  else if(key==='expand'){if(performance.now()>suppressSheetClick)toggleSheet()}
  else if(key==='plus'||key==='minus')map.setZoom(map.getZoom()+(key==='plus'?1:-1))
@@ -445,7 +447,7 @@ document.addEventListener('click',e=>{
   })
   if(!navigator.clipboard)status.textContent='Выделите номер карты и скопируйте его вручную.'
  }
- else if(key==='info')modal('Muslimap','<p>Тестовая карта Татарстана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях. Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
+ else if(key==='info')modal('Muslimap','<p>Карта Татарстана и Башкортостана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях, включая «Где намаз». Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
 })
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()}
 input.oninput=()=>{cancelAuto();favorites=false;expand(!!input.value);update(true);if(!input.value)center(anchor,15.25)}
@@ -522,7 +524,7 @@ async function loadData(file){
  if(!response.ok)throw new Error(file)
  return response.json()
 }
-Promise.all([loadData('places.json'),loadData('dining.json').catch(()=>{
+Promise.all([loadData('places.json?v=rb1'),loadData('dining.json?v=rb1').catch(()=>{
  notify('Не удалось загрузить заведения. Обновите страницу.')
  return []
 })]).then(([data,dining])=>{
@@ -532,12 +534,12 @@ Promise.all([loadData('places.json'),loadData('dining.json').catch(()=>{
   yes:'По данным OpenStreetMap, есть халяльные блюда. Уточните состав выбранного блюда.',
   only:'По данным OpenStreetMap, всё меню халяльное.'
  }
- for(const [name,address,lat,lng,category,url,status] of dining){
+ for(const [name,address,lat,lng,category,url,status,region] of dining){
   points.push({
    name,address,url,type:'food',id:'food_'+lat+'_'+lng,ll:L.latLng(lat,lng),
    category:category+(status==='yes'?' · Есть халяль':' · Халяль'),
    info:descriptions[status]+' Наличие действующего сертификата уточните в заведении.',
-   search:norm([name,address,category,'халяль еда кухня halal'].join(' '))
+   search:norm([name,address,region,category,'халяль еда кухня halal'].join(' '))
   })
  }
  dataReady=true
