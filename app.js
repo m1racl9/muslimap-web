@@ -176,7 +176,7 @@ function update(focus=false){
 function star(p){return '<button data-do="save:'+p.id+'" class="bookmark '+(saved.has(p.id)?'active':'')+'" aria-pressed="'+saved.has(p.id)+'" aria-label="'+(saved.has(p.id)?'Убрать из избранного':'В избранное')+'">'+icon('fav')+'</button>'}
 function rows(){
  result.innerHTML=filtered.slice(0,limit).map(p=>{
-  const category=p.category||(p.type==='room'?'Молельная комната':'Мечеть')
+  const category=(p.category||(p.type==='room'?'Молельная комната':'Мечеть'))+(p.pending?' · Не подтверждено':'')
   const link=routeURL(from==='city'?null:anchor,p.ll,'pd')
   return `<article>
    <button class="row" data-do="place:${p.id}">
@@ -259,7 +259,7 @@ function routeURL(start,end,mode){
 function route(){let a=$('#route');a.href=routeURL(from==='city'?null:anchor,chosen.ll,mode);all('.modes button').forEach(b=>{b.classList.toggle('on',b.dataset.do==='mode:'+mode);b.setAttribute('aria-pressed',String(b.dataset.do==='mode:'+mode))})}
 function detail(p){
  chosen=p;expand(false);center(p.ll,16)
- modal(p.name,'<div class="line"><strong>'+esc(p.address)+'</strong>'+star(p)+'</div><p>'+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Построить маршрут</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more'))
+ modal(p.name,'<div class="line"><strong>'+esc(p.address)+'</strong>'+star(p)+'</div><p>'+(p.pending?'<strong>Не подтверждено.</strong> Место на модерации в «Где намаз». Перед поездкой уточните адрес и доступность входа. ':'' )+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Построить маршрут</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more'))
  route()
 }
 function fitGps(){
@@ -524,11 +524,11 @@ async function loadData(file){
  if(!response.ok)throw new Error(file)
  return response.json()
 }
-Promise.all([loadData('places.json?v=rb1'),loadData('dining.json?v=rb1').catch(()=>{
+Promise.all([loadData('places.json?v=rb2'),loadData('dining.json?v=rb1').catch(()=>{
  notify('Не удалось загрузить заведения. Обновите страницу.')
  return []
 })]).then(([data,dining])=>{
- points=data.map(([name,addr,town,lat,lng,pic,info,url,area,tt])=>({name,address:[town,addr].filter(Boolean).join(', '),ll:L.latLng(lat,lng),pic,info,url,type:info?'room':'mos',id:lat+'_'+lng,search:norm([name,addr,town,area,tt,info?'молельная комната':'мечеть'].join(' '))}))
+ points=data.map(([name,addr,town,lat,lng,pic,info,url,area,tt,status])=>({pending:status==="pending",name,address:[town,addr].filter(Boolean).join(', '),ll:L.latLng(lat,lng),pic,info,url,type:info?'room':'mos',id:lat+'_'+lng,search:norm([name,addr,town,area,tt,info?'молельная комната':'мечеть'].join(' '))}))
  const descriptions = {
   directory:'Халяльная кухня по данным справочника.',
   yes:'По данным OpenStreetMap, есть халяльные блюда. Уточните состав выбранного блюда.',
