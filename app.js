@@ -346,6 +346,11 @@ function venueDetails(place){
  panel.append(hint)
  $('#route-options').before(panel)
 }
+const donationUrl='https://t.tb.ru/pm_short/Ao7sXPTTAr9'
+function donationLink(){
+ if(!donationUrl)return ''
+ return '<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(donationUrl)+'">Пожертвовать через Т-Банк</a><p><small>В Т-Банке сбор называется «Сбор на общедомовые нужды». Организатор — Камиль Д.</small></p>'
+}
 function detail(p){
  const sourceInfo='<p>'+(p.pending?'<strong>Не подтверждено.</strong> Место на модерации в «Где намаз». Перед поездкой уточните адрес и доступность входа. ':'' )+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p>'
  chosen=p;expand(false);center(p.ll,16)
@@ -550,7 +555,7 @@ document.addEventListener('click',e=>{
   update()
   center(mosque.ll,17)
  }
- else if(key==='sadaqa')modal('Садака','<p>Вся сумма переводов предназначена мечети «Нур» в селе Айша Зеленодольского района.</p><dl class="sadaqa-split"><div><dt>100%</dt><dd>Мечети «Нур»</dd><dd>'+btn('sadaqa-map',icon('map')+'Показать на карте','more')+'</dd></div></dl><p>Перевод поступает Дунаеву Камилю Радиковичу. Он перечисляет средства мечети отдельно.</p><p>Номер карты для перевода<br><strong id="sadaqa-card">2204 2402 4578 3867</strong></p>'+btn('copy-sadaqa-card','Скопировать номер','primary')+'<p id="sadaqa-copy-status" role="status"></p>'+btn('project-menu','Назад в меню','more'))
+ else if(key==='sadaqa')modal('Садака','<p>Вся сумма переводов предназначена мечети «Нур» в селе Айша Зеленодольского района.</p><dl class="sadaqa-split"><div><dt>100%</dt><dd>Мечети «Нур»</dd><dd>'+btn('sadaqa-map',icon('map')+'Показать на карте','more')+'</dd></div></dl>'+donationLink()+'<p>Перевод поступает Дунаеву Камилю Радиковичу. Он перечисляет средства мечети отдельно.</p><p>Номер карты для перевода<br><strong id="sadaqa-card">2204 2402 4578 3867</strong></p>'+btn('copy-sadaqa-card','Скопировать номер','primary')+'<p id="sadaqa-copy-status" role="status"></p>'+btn('project-menu','Назад в меню','more'))
  else if(key==='copy-sadaqa-card'){
   const card=$('#sadaqa-card'),status=$('#sadaqa-copy-status')
   navigator.clipboard?.writeText(card.textContent.replaceAll(' ','')).then(()=>{
