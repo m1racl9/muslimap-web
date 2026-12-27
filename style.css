@@ -273,3 +273,6 @@ dialog .venue-details a.venue-menu{display:flex;align-items:center;justify-conte
 .venue-source summary{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;color:var(--g);cursor:pointer;background:var(--soft);border-radius:50%}
 .venue-source summary::-webkit-details-marker{display:none}
 .venue-source p{margin:8px 0 0}
+
+.sadaqa-split{grid-template-columns:1fr}
+.sadaqa-split button{background:var(--soft);color:var(--g)}
