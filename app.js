@@ -1,4 +1,5 @@
 const drawings={
+money:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9h1m12 6h1"/>',
 install:'<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 11h6m-3-3v6m-1 4h2"/>',
 qibla:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
 mos:'<path d="M2 21h20M4 20V8m16 12V8M2.5 8h3l-1.5-4zM18.5 8h3l-1.5-4zM7 20v-7h10v7M7 13C5 9 10 8 12 5c2 3 7 4 5 8M10 21v-3a2 2 0 0 1 4 0v3M12 5V3"/>',

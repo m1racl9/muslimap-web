@@ -276,3 +276,28 @@ dialog .venue-details a.venue-menu{display:flex;align-items:center;justify-conte
 
 .sadaqa-split{grid-template-columns:1fr}
 .sadaqa-split button{background:var(--soft);color:var(--g)}
+
+#sadaqa-top{background:#006956;color:white;border-radius:12px;padding:0 10px;gap:6px;font-size:13px;white-space:nowrap;box-shadow:var(--sh)}
+#sadaqa-top span{display:flex}
+#sadaqa-top svg{width:20px;height:20px}
+@media(max-width:389px),(min-width:741px) and (max-width:1300px){
+ #sadaqa-top span:last-child{display:none}
+ #sadaqa-top{min-width:44px}
+}
+@media(max-width:350px){
+ .brand{gap:4px}
+ #suggest{padding:0 6px}
+ .brand b{font-size:16px}
+}
+@media(min-width:741px){
+ .brand{flex-wrap:wrap}
+}
+@media(max-width:410px){
+ #sadaqa-top span:last-child{display:none}
+ .brand{gap:4px}
+ #suggest{padding:0 6px}
+}
+@media(max-width:350px){
+ .brand b{font-size:15px;padding-right:4px;gap:4px}
+ #suggest{font-size:12px}
+}
