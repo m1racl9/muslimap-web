@@ -38,6 +38,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).on('t
 }).addTo(map)
 const marks=L.layerGroup().addTo(map)
 const pin=(p,html,s,anchor,title)=>L.marker(p,{icon:L.divIcon({html,className:'',iconSize:[s,s],iconAnchor:anchor}),title,alt:title,keyboard:true,riseOnHover:true})
+const firstDA=Object.keys(cities).length;Object.assign(cities,{"\u041c\u0430\u0445\u0430\u0447\u043a\u0430\u043b\u0430": [42.9830241, 47.5048717], "\u041a\u0430\u0441\u043f\u0438\u0439\u0441\u043a": [42.8921817, 47.6372105], "\u0414\u0435\u0440\u0431\u0435\u043d\u0442": [42.057858, 48.2887648], "\u0425\u0430\u0441\u0430\u0432\u044e\u0440\u0442": [43.246916, 46.5855184], "\u0411\u0443\u0439\u043d\u0430\u043a\u0441\u043a": [42.8260906, 47.1219624], "\u0418\u0437\u0431\u0435\u0440\u0431\u0430\u0448": [42.5647434, 47.8697153], "\u041a\u0438\u0437\u043b\u044f\u0440": [43.8546727, 46.7139329], "\u041a\u0438\u0437\u0438\u043b\u044e\u0440\u0442": [43.1999049, 46.8713343], "\u0414\u0430\u0433\u0435\u0441\u0442\u0430\u043d\u0441\u043a\u0438\u0435 \u041e\u0433\u043d\u0438": [42.1152434, 48.1864201], "\u042e\u0436\u043d\u043e-\u0421\u0443\u0445\u043e\u043a\u0443\u043c\u0441\u043a": [44.6592701, 45.6501591]});
 let my,dataReady=false,autoPending=false,dialogOpener=null
 let autoLocation=true,autoLocationAttempted=false,gpsFix=null
 try{
@@ -367,7 +368,7 @@ function detail(p){
  route()
 }
 function fitGps(){
- if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('В базе пока Татарстан и Башкортостан. Выберите город для просмотра.')}
+ if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('В базе пока Татарстан, Башкортостан и Дагестан. Выберите город для просмотра.')}
 }
 function cancelAuto(){if(autoPending){autoPending=false;request++}}
 function gps(automatic=false){
@@ -513,7 +514,7 @@ document.addEventListener('click',e=>{
  else if(key==='qibla')openQibla()
  else if(key==='pick'){dlg.close();if(mobileSheet.matches)setSheetHeight(sheetBounds().min,true);picking=true;$('#here').hidden=false;$('#here').textContent='Взять центр карты за старт';notify('Коснитесь карты, чтобы выбрать старт. Затем откройте нужное место.')}
  else if(key==='here')position(visibleMapCenter(),'Точка','manual',map.getZoom())
- else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<h3>Татарстан</h3><div class="cities">'+Object.keys(cities).map((s,i)=>(i===firstBashkirCity?'</div><h3>Башкортостан</h3><div class="cities">':'')+btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
+ else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<h3>Татарстан</h3><div class="cities">'+Object.keys(cities).map((s,i)=>(i===firstDA?'</div><h3>Дагестан</h3><div class="cities">':i===firstBashkirCity?'</div><h3>Башкортостан</h3><div class="cities">':'')+btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
  else if(key==='city'){let c=Object.keys(cities)[id];dlg.close();position(cities[c],c,'city',14)}
  else if(key==='expand'){if(performance.now()>suppressSheetClick)toggleSheet()}
  else if(key==='plus'||key==='minus')map.setZoom(map.getZoom()+(key==='plus'?1:-1))
@@ -566,7 +567,7 @@ document.addEventListener('click',e=>{
   })
   if(!navigator.clipboard)status.textContent='Выделите номер карты и скопируйте его вручную.'
  }
- else if(key==='info')modal('Muslimap','<p>Карта Татарстана и Башкортостана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях, включая «Где намаз». Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
+ else if(key==='info')modal('Muslimap','<p>Карта Татарстана, Башкортостана и Дагестана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях, включая «Где намаз». Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
 })
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()}
 input.oninput=()=>{cancelAuto();favorites=false;expand(!!input.value);update(true);if(!input.value)center(anchor,15.25)}
@@ -643,7 +644,7 @@ async function loadData(file){
  if(!response.ok)throw new Error(file)
  return response.json()
 }
-Promise.all([loadData('places.json?v=rb2'),loadData('dining.json?v=rb1').catch(()=>{
+Promise.all([loadData('places.json?v=da1'),loadData('dining.json?v=da1').catch(()=>{
  notify('Не удалось загрузить заведения. Обновите страницу.')
  return []
 })]).then(([data,dining])=>{
