@@ -719,6 +719,9 @@
     "hours": "Mo-Su 08:00-21:00",
     "wheelchair": "no"
   },
+  "https://www.openstreetmap.org/node/9913991011": {
+    "wheelchair": "no"
+  },
   "https://www.openstreetmap.org/node/9913994164": {
     "wheelchair": "limited",
     "cuisine": "regional"
@@ -949,6 +952,11 @@
     "hours": "Mo-Su 08:00-22:00",
     "wheelchair": "limited"
   },
+  "https://www.openstreetmap.org/node/10760918364": {
+    "hours": "Mo-Su 09:00-20:00",
+    "wheelchair": "limited",
+    "cuisine": "coffee_shop"
+  },
   "https://www.openstreetmap.org/node/10861924992": {
     "hours": "08:00-01:00",
     "wheelchair": "no"
@@ -1029,6 +1037,9 @@
   },
   "https://islamcenter.ru/?item=2186": {
     "hours": "08:00-22:00"
+  },
+  "https://vremyanamaza.org/moskva/": {
+    "phone": "+7 (499) 322-82-30"
   },
   "https://vremyanamaza.org/habarovsk/": {
     "hours": "09:00–20:00",
@@ -1952,6 +1963,9 @@
     "hours": "Mo-Su 07:30-20:30",
     "phone": "+7 962 5561561",
     "site": "https://www.dobropechka.ru/"
+  },
+  "https://www.openstreetmap.org/way/1221935909": {
+    "site": "https://xn--80aax3bij.xn--p1ai/"
   },
   "https://www.openstreetmap.org/way/116587182": {
     "phone": "+7 (8512) 52-53-45",
