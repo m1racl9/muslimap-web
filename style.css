@@ -301,3 +301,9 @@ dialog .venue-details a.venue-menu{display:flex;align-items:center;justify-conte
  .brand b{font-size:15px;padding-right:4px;gap:4px}
  #suggest{font-size:12px}
 }
+
+#food-tabs{display:flex;gap:6px;margin:6px 0}
+#food-tabs button{flex:1;padding:0 6px;font-size:13px;min-height:40px}
+#food-tabs button[aria-pressed=true]{background:#006956;color:white}
+#food-tabs strong{font-variant-numeric:tabular-nums}
+.sheet-closed #food-tabs{visibility:hidden}

@@ -1,0 +1,2203 @@
+{
+  "https://www.openstreetmap.org/node/726624780": {
+    "hours": "PH,Mo-Su 00:00-24:00",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/1592454868": {
+    "hours": "Mo-Su 10:00-22:00",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/2294005871": {
+    "hours": "Mo-Su 12:00-23:00",
+    "cuisine": "georgian"
+  },
+  "https://www.openstreetmap.org/node/2360536545": {
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/2966309463": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/3105116611": {
+    "hours": "24/7",
+    "phone": "+7 968 6860000",
+    "cuisine": "middle_eastern"
+  },
+  "https://www.openstreetmap.org/node/4181096782": {
+    "hours": "Mo-Su 09:00-22:00",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/4279947491": {
+    "site": "https://islamcenter.ru/?item=957"
+  },
+  "https://www.openstreetmap.org/node/4322041598": {
+    "hours": "Mo-Su 08:00-23:00",
+    "site": "https://5ka.ru",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/4400788096": {
+    "floor": "2",
+    "wheelchair": "yes",
+    "cuisine": "mediterranean"
+  },
+  "https://www.openstreetmap.org/node/4463589033": {
+    "hours": "Mo-Fr 10:00-23:30; Sa-Su 10:30-24:30",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/4466373478": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/4518852665": {
+    "hours": "24/7",
+    "site": "https://www.perekrestok.ru",
+    "floor": "0",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/4731242023": {
+    "hours": "08:00-23:00",
+    "phone": "+7 800 5555505",
+    "site": "https://5ka.ru",
+    "floor": "0",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/4843397584": {
+    "hours": "Mo-Su 07:00-23:00",
+    "site": "https://spar.ru",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/4991374057": {
+    "hours": "Mo-Su 10:00-22:00",
+    "phone": "+7 495 9799119",
+    "site": "http://kazancafe.tatar"
+  },
+  "https://www.openstreetmap.org/node/5010942038": {
+    "floor": "1",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/5030865154": {
+    "hours": "24/7",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/5097293039": {
+    "hours": "Mo-Fr 09:00-20:00; Sa-Su 09:00-19:00"
+  },
+  "https://www.openstreetmap.org/node/5270103618": {
+    "hours": "09:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/5288067001": {
+    "hours": "Mo-Su 09:00-21:00",
+    "floor": "-1",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/5299044436": {
+    "hours": "Mo-Su 08:00-20:00",
+    "phone": "+7 499 9036088"
+  },
+  "https://www.openstreetmap.org/node/5743977321": {
+    "hours": "Mo-Su 03:00-23:00",
+    "phone": "+7 903 2094921"
+  },
+  "https://www.openstreetmap.org/node/5918970255": {
+    "cuisine": "bistro;middle_eastern;pie"
+  },
+  "https://www.openstreetmap.org/node/6046716411": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/6143223741": {
+    "hours": "Mo-Su 09:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/6334313843": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/6383328945": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/6386160522": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/7214000671": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/7217929485": {
+    "hours": "24/7",
+    "phone": "+7 963 7589393",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/7928649768": {
+    "hours": "24/7",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/8087196109": {
+    "hours": "24/7",
+    "cuisine": "oriental"
+  },
+  "https://www.openstreetmap.org/node/8162419745": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/8300387797": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/8334481417": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/8731337004": {
+    "hours": "24/7",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9308986154": {
+    "hours": "Mo-Su 09:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/9339740102": {
+    "hours": "24/7",
+    "wheelchair": "yes",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/9427513784": {
+    "hours": "Mo-Su 13:00-24:00",
+    "phone": "+7 906 7569599",
+    "site": "https://chefs-table.ru/",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/9433162601": {
+    "hours": "Mo-Sa 09:00-21:00; Su 09:00-20:00"
+  },
+  "https://www.openstreetmap.org/node/9442768445": {
+    "hours": "24/7",
+    "cuisine": "kazakh"
+  },
+  "https://www.openstreetmap.org/node/9527496395": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/9865607775": {
+    "hours": "24/7",
+    "phone": "+7 (925) 160-80-85",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/9951592684": {
+    "hours": "Mo-Fr 09:00-20:00; PH closed",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/10034912553": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/10051932618": {
+    "hours": "Mo-Su 09:00-22:00",
+    "phone": "+7 977 8539325"
+  },
+  "https://www.openstreetmap.org/node/10086763621": {
+    "hours": "PH,Mo-Su 09:00-23:00",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/10146847330": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/10722898465": {
+    "hours": "Mo-Su 08:00-22:00",
+    "phone": "+7 495 5328690"
+  },
+  "https://www.openstreetmap.org/node/10746363751": {
+    "hours": "24/7",
+    "phone": "+7 925 0818000"
+  },
+  "https://www.openstreetmap.org/node/10837099765": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11134764567": {
+    "hours": "10:00-22:00",
+    "phone": "+7 926 3134053",
+    "site": "https://ashlyanfu-msk.ru/",
+    "floor": "-1",
+    "wheelchair": "no",
+    "cuisine": "kyrgyz"
+  },
+  "https://www.openstreetmap.org/node/11197689057": {
+    "hours": "Mo-Su 10:00-22:00",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/11238718775": {
+    "hours": "Mo-Su 10:00-20:00",
+    "phone": "+7 495 5328690",
+    "site": "http://www.archakov.su"
+  },
+  "https://www.openstreetmap.org/node/11241063232": {
+    "hours": "Mo-Su 10:00-22:00"
+  },
+  "https://www.openstreetmap.org/node/11598359485": {
+    "floor": "-1"
+  },
+  "https://www.openstreetmap.org/node/11699000904": {
+    "hours": "Mo-Su 09:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/11819323411": {
+    "hours": "Mo-Su 10:00-22:00",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/11826301400": {
+    "hours": "Mo-Su 00:00-00:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11918152917": {
+    "hours": "24/7",
+    "wheelchair": "limited",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11936546520": {
+    "hours": "Mo-Su 10:00-21:00",
+    "phone": "+7 (929) 649-16-58",
+    "site": "https://umma.shop/"
+  },
+  "https://www.openstreetmap.org/node/11966971369": {
+    "hours": "Mo-Th 09:30-21:00; Fr 14:30-21:00; Sa 09:30-21:00; Su 09:30-20:00"
+  },
+  "https://www.openstreetmap.org/node/12091485862": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/12091644805": {
+    "hours": "07:00-23:55",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/12091671427": {
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/12100394737": {
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/12288404901": {
+    "hours": "Mo-Su 05:00-20:00"
+  },
+  "https://www.openstreetmap.org/node/12289834904": {
+    "hours": "11:00-24:00",
+    "wheelchair": "no",
+    "cuisine": "middle_eastern"
+  },
+  "https://www.openstreetmap.org/node/12533815631": {
+    "hours": "24/7",
+    "wheelchair": "no",
+    "cuisine": "shawarma;kebab"
+  },
+  "https://www.openstreetmap.org/node/12609668616": {
+    "phone": "+8 920 271 40 82"
+  },
+  "https://www.openstreetmap.org/node/12669598273": {
+    "hours": "Mo-Su 10:00-22:00",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/12809729209": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/12826147502": {
+    "hours": "Mo-Sa 10:00-22:00; Su 11:00-22:00",
+    "phone": "+7 965 396-24-53",
+    "site": "https://cafealshami24.ru/",
+    "floor": "-1",
+    "wheelchair": "no",
+    "cuisine": "middle_eastern"
+  },
+  "https://www.openstreetmap.org/node/13064455321": {
+    "hours": "24/7",
+    "phone": "+79055959540",
+    "cuisine": "shawarma;hot_dog"
+  },
+  "https://www.openstreetmap.org/node/13180099001": {
+    "hours": "24/7",
+    "phone": "+7 (985) 846-59-29",
+    "cuisine": "coffee_shop;kebab;oriental;persian;sausage"
+  },
+  "https://www.openstreetmap.org/node/13787754987": {
+    "floor": "13",
+    "cuisine": "asian"
+  },
+  "https://www.openstreetmap.org/node/13795715102": {
+    "hours": "Mo-Su 10:00-22:00",
+    "phone": "+7(929)578-00-30"
+  },
+  "https://www.openstreetmap.org/node/14318207702": {
+    "floor": "2",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/14380883542": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/way/27794368": {
+    "hours": "Mo-Su 10:00-21:00",
+    "phone": "+7 495 1421938",
+    "floor": "2",
+    "photo": "venue-photos/mosque-27794368.jpg",
+    "author": "User:Simm",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Memorial_mosque.jpg"
+  },
+  "https://www.openstreetmap.org/way/80183986": {
+    "phone": "+79009013098"
+  },
+  "https://www.openstreetmap.org/way/163849860": {
+    "hours": "Mo-Su 07:00-00:00",
+    "phone": "+7 498 715-74-14",
+    "site": "https://vkusnoitochka.ru/",
+    "cuisine": "burger"
+  },
+  "https://www.openstreetmap.org/way/184818730": {
+    "hours": "Mo-Su 08:00-23:00"
+  },
+  "https://www.openstreetmap.org/relation/14561032": {
+    "hours": "Fr-Sa 10:00-02:00; Mo-Th,Su 10:00-24:00",
+    "phone": "+7 495 449-76-01",
+    "site": "https://chaihona.ru/",
+    "cuisine": "asian;pizza;regional;japanese"
+  },
+  "https://www.openstreetmap.org/way/319947012": {
+    "site": "https://mechetnara.ru/"
+  },
+  "https://www.openstreetmap.org/relation/7418784": {
+    "site": "http://manar.ru",
+    "photo": "venue-photos/mosque-7418784.jpg",
+    "author": "Ludvig14",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Moscow_HistoricalMosque2.jpg"
+  },
+  "https://www.openstreetmap.org/relation/10293041": {
+    "hours": "Tu-Su 09:30-16:30",
+    "photo": "venue-photos/mosque-10293041.jpg",
+    "author": "Luciaaterton91",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg"
+  },
+  "https://www.openstreetmap.org/way/1021399760": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/way/1441623076": {
+    "floor": "1"
+  },
+  "https://www.openstreetmap.org/relation/19996467": {
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/7047294675": {
+    "floor": "3"
+  },
+  "https://www.openstreetmap.org/node/2105788498": {
+    "hours": "09:00-04:00",
+    "wheelchair": "no",
+    "cuisine": "oriental"
+  },
+  "https://www.openstreetmap.org/node/2261776302": {
+    "hours": "11:00-23:00",
+    "phone": "+7 812 310-59-53",
+    "site": "http://persiaspb.ru/",
+    "wheelchair": "limited",
+    "cuisine": "asian;persian;georgian;indian"
+  },
+  "https://www.openstreetmap.org/node/2273970156": {
+    "hours": "08:00-22:30",
+    "phone": "+7 800 5555505",
+    "site": "https://5ka.ru",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/2421202055": {
+    "hours": "24/7",
+    "site": "https://rostics.ru/",
+    "wheelchair": "yes",
+    "cuisine": "chicken"
+  },
+  "https://www.openstreetmap.org/node/2449050446": {
+    "phone": "+7 (905) 707-57-77",
+    "hours": "Пн–пт 09:00–21:00, сб–вс 10:00–21:00",
+    "site": "https://halallavka.ru/"
+  },
+  "https://www.openstreetmap.org/node/2903082255": {
+    "hours": "12:00-23:00",
+    "phone": "+7 812 3128772",
+    "site": "http://tandoorinightsspb.ru/",
+    "wheelchair": "no",
+    "cuisine": "indian"
+  },
+  "https://www.openstreetmap.org/node/2968569424": {
+    "hours": "Mo-Su 08:00-22:00",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/3987909465": {
+    "hours": "24/7",
+    "cuisine": "coffee_shop;hot_dog;kebab"
+  },
+  "https://www.openstreetmap.org/node/4609009938": {
+    "hours": "Mo-Su 08:00-22:00",
+    "wheelchair": "yes",
+    "cuisine": "pastry"
+  },
+  "https://www.openstreetmap.org/node/4685331660": {
+    "hours": "24/7",
+    "wheelchair": "yes",
+    "cuisine": "pastry;friture"
+  },
+  "https://www.openstreetmap.org/node/5622788412": {
+    "hours": "09:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/6911308185": {
+    "phone": "+7 904 2707675"
+  },
+  "https://www.openstreetmap.org/node/9186965538": {
+    "hours": "Mo-Fr 09:00-17:00"
+  },
+  "https://www.openstreetmap.org/node/9775171751": {
+    "hours": "Su-Th 12:00-23:00, Fr,Sa 12:00-24:00",
+    "phone": "+7 921 889-45-96",
+    "site": "https://mrindia.ru",
+    "cuisine": "indian;asian"
+  },
+  "https://www.openstreetmap.org/node/10031965189": {
+    "hours": "Mo-Th 10:00-22:00, Fr 10:00-16:00, Sa-Su 10:00-22:00"
+  },
+  "https://www.openstreetmap.org/node/10200046125": {
+    "hours": "13:00-22:00",
+    "phone": "+7 812 386-37-73",
+    "wheelchair": "yes",
+    "cuisine": "russian;european"
+  },
+  "https://www.openstreetmap.org/node/10589176847": {
+    "cuisine": "kebab;shawarma"
+  },
+  "https://www.openstreetmap.org/node/10887527249": {
+    "hours": "24/7",
+    "phone": "+7 919 997-55-48",
+    "wheelchair": "no",
+    "cuisine": "shawarma;mexican;egyptian"
+  },
+  "https://www.openstreetmap.org/node/11407493503": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "pastry"
+  },
+  "https://www.openstreetmap.org/node/11582796343": {
+    "hours": "09:00-21:00",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/11774821663": {
+    "hours": "Mo-Fr 09:00-20:00; Sa 10:00-15:00",
+    "phone": "+7 922 3731009",
+    "site": "https://kormilets-1701961691.clients.site",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/12342747971": {
+    "hours": "Mo 10:00-22:00, Tu-Su 10:00-24:00",
+    "wheelchair": "yes",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/12451148467": {
+    "hours": "08:00-22:00"
+  },
+  "https://www.openstreetmap.org/node/12690679477": {
+    "hours": "Mo-Su 08:00-22:00",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/12895486902": {
+    "hours": "Mo-Su 12:00-21:00",
+    "wheelchair": "yes",
+    "cuisine": "dagestani"
+  },
+  "https://www.openstreetmap.org/node/12895710794": {
+    "phone": "+7 (996) 959-09-75",
+    "cuisine": "kebab;shawarma"
+  },
+  "https://www.openstreetmap.org/node/13175188669": {
+    "hours": "Mo-Su 10:00-24:00",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/13184492090": {
+    "hours": "11:00-23:30",
+    "phone": "+7 905 214-60-40",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "kebab;asian"
+  },
+  "https://www.openstreetmap.org/node/13206244996": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/13512189823": {
+    "hours": "09:00-22:00",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/13759211782": {
+    "floor": "0",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/14122214515": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/14151668800": {
+    "hours": "Mo-Su 07:00-04:00",
+    "phone": "+7 931 0017080",
+    "wheelchair": "yes",
+    "cuisine": "shawarma;oriental;hot_dog"
+  },
+  "https://www.openstreetmap.org/node/14417259816": {
+    "hours": "Su-Th 12:00-24:00; Fr-Sa 12:00-02:00",
+    "site": "https://www.verandamekan.ru/",
+    "wheelchair": "no",
+    "cuisine": "caucasian;georgian;european;oriental;kebab;barbecue;plov;pasta"
+  },
+  "https://www.openstreetmap.org/way/28712430": {
+    "wheelchair": "limited",
+    "photo": "venue-photos/mosque-28712430.jpg",
+    "author": "Florstein (Telegram:WikiPhoto.Space)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mosque_SPB.jpg"
+  },
+  "https://www.openstreetmap.org/way/79605438": {
+    "hours": "Mo-Th,Su 08:00-24:00; Fr-Sa 08:00-02:00",
+    "phone": "+7 962 7271680",
+    "site": "https://rostics.ru",
+    "wheelchair": "limited",
+    "cuisine": "chicken"
+  },
+  "https://www.openstreetmap.org/way/96724793": {
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/way/456045229": {
+    "hours": "08:00-22:00",
+    "phone": "+7 800 5555505",
+    "site": "https://5ka.ru",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/485300166": {
+    "hours": "24/7",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/way/584381305": {
+    "wheelchair": "yes",
+    "cuisine": "pastry;friture"
+  },
+  "https://www.openstreetmap.org/way/611634222": {
+    "hours": "Mo-Su,PH 08:00-23:00"
+  },
+  "https://www.openstreetmap.org/way/707651404": {
+    "hours": "Mo-Su 09:00-18:00"
+  },
+  "https://www.openstreetmap.org/way/1105739681": {
+    "hours": "Mo-Su 10:00-22:00",
+    "phone": "+79535316787",
+    "cuisine": "meat"
+  },
+  "https://www.openstreetmap.org/way/1178619845": {
+    "hours": "09:00-21:00",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/3740370256": {
+    "hours": "Mo-Su 09:00-21:00",
+    "phone": "+7 (981) 124-77-36",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/10598724817": {
+    "hours": "24/7",
+    "phone": "+7 905 264-80-08",
+    "floor": "-1",
+    "wheelchair": "no",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/4843317621": {
+    "hours": "Mo-Su 09:00-22:00",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/5063942080": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/6073625373": {
+    "hours": "Mo-Su 08:00-20:00"
+  },
+  "https://www.openstreetmap.org/node/6806185793": {
+    "hours": "Mo-Su 07:00-19:00",
+    "phone": "+7 905 4055605"
+  },
+  "https://www.openstreetmap.org/node/6855129885": {
+    "hours": "Mo-Su 07:30-21:00",
+    "phone": "+7 966 7408855"
+  },
+  "https://www.openstreetmap.org/node/8006910297": {
+    "hours": "Mo-Su 07:30-20:00",
+    "phone": "+7 800 2500690",
+    "site": "https://www.agrokomplex.ru/",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/11016638384": {
+    "hours": "Mo-Su 08:00-00:00",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/11668762697": {
+    "hours": "Mo-Su 08:00-20:00",
+    "phone": "+7 960 8550033"
+  },
+  "https://www.openstreetmap.org/node/11668762698": {
+    "hours": "Mo-Su 08:00-20:00",
+    "phone": "+7 960 8550033"
+  },
+  "https://www.openstreetmap.org/node/11758112214": {
+    "hours": "Mo-Su 09:00-21:00",
+    "phone": "+7 988 3144142"
+  },
+  "https://www.openstreetmap.org/node/12088945064": {
+    "hours": "Mo-Su 07:00-24:00",
+    "wheelchair": "no",
+    "cuisine": "georgian"
+  },
+  "https://www.openstreetmap.org/node/14177921661": {
+    "hours": "Mo-Fr 09:00-19:00"
+  },
+  "https://www.openstreetmap.org/node/14498173201": {
+    "hours": "09:00-19:00",
+    "cuisine": "sandwich;pizza;tea;coffee_shop;cake"
+  },
+  "https://www.openstreetmap.org/relation/18009691": {
+    "site": "https://dumraikk.ru/3089-2/",
+    "photo": "venue-photos/mosque-18009691.jpg",
+    "author": "Kesoff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%B9%D0%BA%D0%BE%D0%BF%D1%81%D0%BA%D0%B0%D1%8F_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.JPG"
+  },
+  "https://www.openstreetmap.org/way/283906503": {
+    "phone": "+78614064210"
+  },
+  "https://www.openstreetmap.org/way/413625604": {
+    "hours": "PH,Mo-Su 10:00",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/1006688823": {
+    "hours": "Mo-Su 08:00-00:00"
+  },
+  "https://www.openstreetmap.org/node/7001486185": {
+    "hours": "Mo-Su 11:00-24:00",
+    "phone": "+7 861 2998899",
+    "site": "https://www.halalcafe.ru/",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/4386564189": {
+    "phone": "+79780644277"
+  },
+  "https://www.openstreetmap.org/node/14111904201": {
+    "phone": "+79788565426"
+  },
+  "https://www.openstreetmap.org/way/133327613": {
+    "wheelchair": "yes",
+    "cuisine": "crimean_tatar;regional"
+  },
+  "https://www.openstreetmap.org/way/402318003": {
+    "site": "http://imuslim.net/?item=67#.Vu6S1_mLQdU"
+  },
+  "https://www.openstreetmap.org/way/690938698": {
+    "phone": "+7 (978) 074-18-47",
+    "site": "https://qmdi.org/"
+  },
+  "https://www.openstreetmap.org/node/6904948285": {
+    "hours": "07:30-23:00",
+    "phone": "+7 928 0279962",
+    "site": "https://arkhyz-vertical.ru/restaurant/",
+    "cuisine": "regional;burger;coffee_shop;sandwich;international;chicken"
+  },
+  "https://www.openstreetmap.org/node/8337168722": {
+    "cuisine": "regional;asian;coffee_shop"
+  },
+  "https://www.openstreetmap.org/node/9516512986": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/9911023238": {
+    "hours": "Mo-Su 08:00-21:00",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9913994164": {
+    "wheelchair": "limited",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/10008627530": {
+    "hours": "Mo-Su 09:00-20:00",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/12076837450": {
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/way/128521315": {
+    "site": "https://www.grozny-inform.ru/news/society/44174/"
+  },
+  "https://www.openstreetmap.org/way/181081922": {
+    "site": "http://islamosetia.ru",
+    "photo": "venue-photos/mosque-181081922.jpg",
+    "author": "Иосиф Короткий (Iosif Korotkij)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Muxtarov_mosque_Vlz.jpg"
+  },
+  "https://www.openstreetmap.org/way/479138592": {
+    "floor": "3"
+  },
+  "https://www.openstreetmap.org/way/485658740": {
+    "floor": "2"
+  },
+  "https://www.openstreetmap.org/way/563578575": {
+    "floor": "1"
+  },
+  "https://www.openstreetmap.org/way/1511060872": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/10603605107": {
+    "hours": "Mo-Su 11:00-01:00",
+    "phone": "+7 906 4444128",
+    "site": "https://brosco.2gis.biz"
+  },
+  "https://www.openstreetmap.org/node/12250621701": {
+    "hours": "Mo-Su 08:30-20:30",
+    "phone": "+79887139114",
+    "cuisine": "local;regional"
+  },
+  "https://www.openstreetmap.org/node/1368781174": {
+    "hours": "Mo-Sa 09:00-21:00",
+    "phone": "+7 917 4139559",
+    "site": "http://halyal-ufa.ru/",
+    "wheelchair": "no",
+    "cuisine": "local"
+  },
+  "https://www.openstreetmap.org/node/1432504566": {
+    "hours": "08:00-22:00"
+  },
+  "https://www.openstreetmap.org/node/3226185543": {
+    "hours": "Mo-Su 10:00-20:00"
+  },
+  "https://www.openstreetmap.org/node/5327751934": {
+    "hours": "09:00-18:30",
+    "phone": "+7 (937) 364-20-77"
+  },
+  "https://www.openstreetmap.org/node/8403348317": {
+    "phone": "+79273322634"
+  },
+  "https://www.openstreetmap.org/node/10919456733": {
+    "hours": "Mo-Su 08:00-22:00",
+    "phone": "+7 926 2028298"
+  },
+  "https://www.openstreetmap.org/node/11533989099": {
+    "hours": "Mo-Fr 09:00-12:00,13:00-18:00; Sa 09:00-17:00"
+  },
+  "https://www.openstreetmap.org/node/12056870825": {
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/12144970817": {
+    "hours": "09:00-20:00",
+    "phone": "+7 952 0433880",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/13177199863": {
+    "hours": "09:00-21:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/7686683591": {
+    "hours": "Mo-Su 08:00-22:00"
+  },
+  "https://www.openstreetmap.org/node/9400334054": {
+    "hours": "08:00-22:00",
+    "phone": "+7 800 5555505",
+    "site": "https://5ka.ru",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/9871790072": {
+    "hours": "Mo-Su 08:00-21:00",
+    "phone": "+7 800 3331631"
+  },
+  "https://www.openstreetmap.org/node/10942944005": {
+    "hours": "Mo-Sa 09:30-19:30; Su 09:30-19:00",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/11287155323": {
+    "hours": "Mo-Fr 08:00-17:00; Sa 08:00-13:00"
+  },
+  "https://www.openstreetmap.org/way/78001465": {
+    "hours": "08:00-22:00",
+    "floor": "0",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/78004295": {
+    "phone": "88002009002",
+    "floor": "0",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/335820995": {
+    "hours": "9:00-20:00"
+  },
+  "https://www.openstreetmap.org/way/493457015": {
+    "cuisine": "tatar"
+  },
+  "https://www.openstreetmap.org/way/751324203": {
+    "hours": "Mo-Su 08:00-20:00"
+  },
+  "https://www.openstreetmap.org/way/902758690": {
+    "hours": "Mo-Su 08:00-22:00"
+  },
+  "https://www.openstreetmap.org/way/982355492": {
+    "hours": "24/7",
+    "wheelchair": "no",
+    "cuisine": "kebab;pizza"
+  },
+  "https://www.openstreetmap.org/node/2283043943": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/5585980598": {
+    "hours": "Mo 09:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/5972785085": {
+    "hours": "Mo-Su 12:00-00:00",
+    "phone": "+7 345 2601038",
+    "site": "http://sobolev.delivery",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/9957364952": {
+    "hours": "Mo-Fr 10:00-03:00; Sa-Su 10:00-04:00",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/10094963420": {
+    "hours": "24/7",
+    "floor": "1"
+  },
+  "https://www.openstreetmap.org/node/12187726545": {
+    "hours": "Mo-Sa 09:00-00:00",
+    "phone": "+7 922 202-71-74",
+    "site": "https://t.me/cafe_halal",
+    "floor": "1",
+    "wheelchair": "no",
+    "cuisine": "kebab;uzbek"
+  },
+  "https://www.openstreetmap.org/node/12411878054": {
+    "hours": "Mo-Su 08:00-24:00"
+  },
+  "https://www.openstreetmap.org/node/13036732401": {
+    "hours": "Mo-Su 10:00-22:30",
+    "phone": "+73452618119",
+    "site": "http://sushinka-tyumen.ru",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "italian_pizza;japanese"
+  },
+  "https://www.openstreetmap.org/way/87900728": {
+    "phone": "+7 3439 253440"
+  },
+  "https://www.openstreetmap.org/way/104050629": {
+    "phone": "+7 932 0162202"
+  },
+  "https://www.openstreetmap.org/way/108788588": {
+    "phone": "+7 35163 26609",
+    "site": "https://www.muslim.ru"
+  },
+  "https://www.openstreetmap.org/way/108803807": {
+    "site": "https://www.muslim.ru"
+  },
+  "https://www.openstreetmap.org/way/146202355": {
+    "phone": "+7 351 7925920"
+  },
+  "https://www.openstreetmap.org/way/317781670": {
+    "site": "https://russian-mosques.com/ShowMosque.aspx?regionCode=CHE&cityName=Magnitogorsk&mosqueID=f5aaea99-f829-4688-b7bf-047e8f081764",
+    "photo": "venue-photos/mosque-317781670.jpg",
+    "author": "Toshishiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_(%D0%9C%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA).jpg"
+  },
+  "https://www.openstreetmap.org/way/1112708133": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/way/306689135": {
+    "hours": "24/7",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/7260639458": {
+    "hours": "Mo-Su 08:00-23:00",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/7796341758": {
+    "hours": "24/7",
+    "floor": "1",
+    "wheelchair": "yes",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/7991395299": {
+    "hours": "09:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9908963708": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/9944324796": {
+    "hours": "Mo-Fr 08:00-23:00; Sa-Su 09:00-23:00",
+    "phone": "+7 800 7001077",
+    "site": "https://myfasol.ru"
+  },
+  "https://www.openstreetmap.org/node/10760877804": {
+    "hours": "Mo-Su 08:00-22:00",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/10861924992": {
+    "hours": "08:00-01:00",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/12433899761": {
+    "phone": "+7 (924) 368 03-53",
+    "cuisine": "oriental"
+  },
+  "https://www.openstreetmap.org/node/12829175962": {
+    "hours": "Mo-Su 10:20-??:??",
+    "phone": "+79130373839"
+  },
+  "https://www.openstreetmap.org/node/13294464014": {
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/way/38656480": {
+    "hours": "24/7",
+    "phone": "+7 800 7004111",
+    "site": "https://www.lenta.com",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/60220511": {
+    "hours": "Mo-Su 12:00-00:00; Fr, Sa 12:00-02:00",
+    "phone": "+7 (391) 216-98-55",
+    "site": "https://fon-baron.ru/",
+    "cuisine": "steak_house;fish;seafood;salad;soup;dessert"
+  },
+  "https://www.openstreetmap.org/way/227614107": {
+    "hours": "24/7",
+    "phone": "+7 800 7004111",
+    "site": "https://www.lenta.com",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/311576751": {
+    "site": "http://dumko42.ru"
+  },
+  "https://www.openstreetmap.org/way/430893027": {
+    "hours": "24/7",
+    "phone": "+7 800 7004111",
+    "site": "https://www.lenta.com",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/1287758249": {
+    "hours": "24/7",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/way/1288144202": {
+    "hours": "24/7",
+    "phone": "8 (800) 500-00-07",
+    "site": "https://chickendener.ru",
+    "floor": "0",
+    "wheelchair": "limited",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/1350772415": {
+    "hours": "Mo-Su,PH 00:00-23:59"
+  },
+  "https://www.openstreetmap.org/node/8006969829": {
+    "hours": "24/7",
+    "phone": "+7 800 1001224",
+    "site": "https://raz2va.ru/"
+  },
+  "https://www.openstreetmap.org/node/11083645309": {
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/11414404075": {
+    "hours": "24/7",
+    "phone": "+7 924 3312233",
+    "site": "https://70000001051399490.2gis.biz",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/13018679184": {
+    "hours": "24/7",
+    "site": "https://raz2va.ru/"
+  },
+  "https://islamcenter.ru/?item=1337": {
+    "hours": "Пятничный намаз 13:00–14:00"
+  },
+  "https://islamcenter.ru/?item=2186": {
+    "hours": "08:00-22:00"
+  },
+  "https://vremyanamaza.org/habarovsk/": {
+    "hours": "09:00–20:00",
+    "phone": "+7 (4212) 69-33-72"
+  },
+  "https://www.alfurkan.ru/": {
+    "hours": "Пятничный намаз 13:00–13:30"
+  },
+  "https://vremyanamaza.org/ryazan/": {
+    "hours": "10:00–20:00",
+    "phone": "+7 (4912) 99-06-68"
+  },
+  "https://vremyanamaza.org/volgograd/": {
+    "hours": "08:00–21:00"
+  },
+  "https://dumrf.ru/regions/34/regnews/25925": {
+    "hours": "Круглосуточно",
+    "phone": "+7 (961) 084-41-35"
+  },
+  "https://vremyanamaza.org/novokuznetsk/": {
+    "hours": "08:00–20:00",
+    "phone": "+7 (3843) 31-03-99"
+  },
+  "https://vremyanamaza.org/nizhnevartovsk/": {
+    "hours": "10:00–17:00"
+  },
+  "https://vremyanamaza.org/stavropol/": {
+    "hours": "Пн–пт 09:00–17:00",
+    "phone": "+7 (988) 085-78-19"
+  },
+  "https://vremyanamaza.org/sochi/": {
+    "hours": "12:00–19:00"
+  },
+  "https://vremyanamaza.org/sankt-peterburg/": {
+    "hours": "09:00–21:00"
+  },
+  "https://vremyanamaza.org/omsk/": {
+    "hours": "07:00–22:00",
+    "phone": "+7 (3812) 36-92-92"
+  },
+  "https://vremyanamaza.org/novosibirsk/": {
+    "hours": "Круглосуточно"
+  },
+  "https://vremyanamaza.org/perm/": {
+    "hours": "09:00–18:00",
+    "phone": "+7 (342) 283-09-29"
+  },
+  "https://vremyanamaza.org/ekaterinburg/": {
+    "hours": "11:00–18:00",
+    "phone": "+7 (343) 268-00-69"
+  },
+  "https://vremyanamaza.org/ulan-ude/": {
+    "hours": "08:00–22:00",
+    "phone": "+7 (983) 337-87-80"
+  },
+  "https://vremyanamaza.org/lipetsk/": {
+    "phone": "+7 (920) 544-44-89"
+  },
+  "https://vremyanamaza.org/voronezh/": {
+    "hours": "09:00–21:00",
+    "phone": "+7 (920) 400-11-66"
+  },
+  "https://www.dme.ru/ru/airportguide/services/religious/mosque/": {
+    "hours": "10:00–18:00",
+    "phone": "+7 (925) 740-05-53"
+  },
+  "https://www.openstreetmap.org/node/3217801339": {
+    "hours": "24/7",
+    "floor": "2"
+  },
+  "https://www.openstreetmap.org/node/3465452761": {
+    "hours": "10:00-22:00",
+    "cuisine": "international"
+  },
+  "https://www.openstreetmap.org/node/5421592722": {
+    "hours": "Mo-Su 10:00-23:00",
+    "site": "https://cafesicilia.ru",
+    "wheelchair": "no",
+    "cuisine": "pizza;sushi;caucasian"
+  },
+  "https://www.openstreetmap.org/node/7996485785": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/9654495295": {
+    "hours": "Mo-Su 12:00-23:00",
+    "phone": "+7(988)2911399",
+    "site": "https://blackstarburger.ru/zavedeniya/bsb-mahachkala/",
+    "cuisine": "turkish"
+  },
+  "https://www.openstreetmap.org/node/14353895302": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/way/95596144": {
+    "site": "http://masdjid.ru",
+    "photo": "venue-photos/mosque-95596144.jpg",
+    "author": "Шамиль Магомедов",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%96%D1%83%D0%BC%D0%B3%D0%86%D0%B0_%D0%BC%D0%B0%D0%B6%D0%B3%D0%B8%D1%82,_%D0%9C%D0%B0%D1%85%D0%86%D0%B0%D1%87%D1%85%D1%8A%D0%B0%D0%BB%D0%B0.jpg"
+  },
+  "https://www.openstreetmap.org/way/100139208": {
+    "wheelchair": "no",
+    "photo": "venue-photos/mosque-100139208.jpg",
+    "author": "Alfredovic",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Freitagsmoschee_Derbent.jpg"
+  },
+  "https://www.openstreetmap.org/way/533830875": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/way/881274578": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/way/881274580": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/way/995617138": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/way/1308674143": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/12749567445": {
+    "hours": "24/7",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/1559516113": {
+    "hours": "24/7",
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/1560811175": {
+    "floor": "1",
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/node/1805428302": {
+    "hours": "24/7",
+    "phone": "+7 927 9833203",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "shawarma;kebab"
+  },
+  "https://www.openstreetmap.org/node/2072185995": {
+    "phone": "+7 8552 386702",
+    "site": "https://www.akmechet.ru/"
+  },
+  "https://www.openstreetmap.org/node/2131879515": {
+    "phone": "+7 84374 37071",
+    "site": "http://buamedrese.ru"
+  },
+  "https://www.openstreetmap.org/node/2157253577": {
+    "hours": "Mo-Sa 08:00-20:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/2689338016": {
+    "hours": "Mo-Fr 00:00-06:00,07:00-24:00",
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/3219859043": {
+    "hours": "10:00-22:00",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/3237542500": {
+    "cuisine": "japanese"
+  },
+  "https://www.openstreetmap.org/node/3237572596": {
+    "hours": "Mo-Su 10:00-22:00",
+    "phone": "+7 8552 367146",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/3237572597": {
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/3649315974": {
+    "hours": "08:00-22:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "tea"
+  },
+  "https://www.openstreetmap.org/node/3862512839": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/4120622589": {
+    "hours": "10:00-20:00",
+    "site": "https://eniem-ashlary.ru/",
+    "floor": "0",
+    "cuisine": "local"
+  },
+  "https://www.openstreetmap.org/node/4231966718": {
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "pizza;shawarma;hot_dog"
+  },
+  "https://www.openstreetmap.org/node/4267713992": {
+    "hours": "24/7",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/4456766477": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "kebab;pizza"
+  },
+  "https://www.openstreetmap.org/node/4560583290": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/4988070521": {
+    "hours": "08:00-23:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/4991122821": {
+    "hours": "Mo-Th,Su 11:00-01:00; Fr-Sa 11:00-03:00",
+    "floor": "0;1",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/5327119930": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/5366460021": {
+    "hours": "08:00-22:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/5502652269": {
+    "hours": "08:00-22:00",
+    "floor": "0",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/5683856621": {
+    "hours": "Mo-Fr 08:00-22:00; Sa-Su 09:00-22:00",
+    "phone": "+7 843 2155565",
+    "floor": "0",
+    "wheelchair": "limited",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/6333462986": {
+    "hours": "Mo-Th 11:00-22:00; Fr 13:00-23:00; Sa-Su 11:00-23:00",
+    "phone": "+7 843 2023320",
+    "site": "https://itle.pro",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "burger;russian;steak_house;international;coffee_shop;grill"
+  },
+  "https://www.openstreetmap.org/node/6430795385": {
+    "phone": "+7 843 2495052",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/6466483486": {
+    "hours": "09:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/6510707285": {
+    "hours": "Mo-Fr 09:00-19:00",
+    "phone": "+7 8432 581949",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/6944964985": {
+    "hours": "Mo-Fr 08:00-20:00; Sa 09:00-20:00; Su 10:00-20:00",
+    "phone": "+7 927 4082271",
+    "site": "https://tubatay.com/",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/7063831187": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/7128645187": {
+    "hours": "24/7",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/7296806085": {
+    "hours": "10:00-22:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/7505840273": {
+    "hours": "00:00-01:00,08:00-24:00",
+    "phone": "+7 495 5445000",
+    "site": "https://burgerkingrus.ru/",
+    "floor": "0",
+    "cuisine": "burger"
+  },
+  "https://www.openstreetmap.org/node/7569461185": {
+    "hours": "Mo-Fr 10:00-23:00; Sa-Su 11:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/7815016085": {
+    "hours": "Mo-Fr 08:30-21:00; Sa-Su 10:00-21:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/7832351396": {
+    "hours": "off",
+    "site": "https://halalpizza-napoletana.com/"
+  },
+  "https://www.openstreetmap.org/node/7955534660": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/8088531377": {
+    "hours": "09:00-22:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/8176169117": {
+    "hours": "00:00-03:00,18:00-24:00",
+    "wheelchair": "no",
+    "cuisine": "asian;grill;kebab;oriental"
+  },
+  "https://www.openstreetmap.org/node/8288795918": {
+    "hours": "10:00-22:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/8506647917": {
+    "hours": "00:00-01:00,07:00-24:00",
+    "phone": "+7 927 4576526",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "chicken"
+  },
+  "https://www.openstreetmap.org/node/8789849914": {
+    "phone": "+7 8552 919110",
+    "cuisine": "regional;kebab;greek;pizza;shawarma;halyal"
+  },
+  "https://www.openstreetmap.org/node/8792493493": {
+    "cuisine": "regional;halyal;tatar"
+  },
+  "https://www.openstreetmap.org/node/8792515480": {
+    "phone": "+7 8552 396840",
+    "cuisine": "regional;tatar;halyal"
+  },
+  "https://www.openstreetmap.org/node/8815970390": {
+    "phone": "+7 9053722275",
+    "cuisine": "tatar;regional"
+  },
+  "https://www.openstreetmap.org/node/8826031015": {
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/8944760319": {
+    "hours": "11:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/8964058335": {
+    "phone": "+7 927 0486699",
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/node/8968753517": {
+    "hours": "24/7",
+    "floor": "0",
+    "cuisine": "oriental"
+  },
+  "https://www.openstreetmap.org/node/9007203517": {
+    "hours": "Mo-Fr 08:00-22:00; Sa-Su 09:00-22:00",
+    "cuisine": "local;oriental"
+  },
+  "https://www.openstreetmap.org/node/9153235360": {
+    "hours": "Mo-Su 07:00-23:59",
+    "phone": "+7 9600887000",
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/node/9153235364": {
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/node/9209920658": {
+    "hours": "09:00-21:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9210120926": {
+    "hours": "Mo-Sa 07:30-21:00; Su 09:00-21:00",
+    "site": "http://domstolovaya.ru/",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "tatar;russian"
+  },
+  "https://www.openstreetmap.org/node/9249744917": {
+    "hours": "Mo-Fr 09:00-17:00; Sa 09:00-16:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "oriental"
+  },
+  "https://www.openstreetmap.org/node/9664227594": {
+    "hours": "08:00-22:00",
+    "phone": "+7 843 2033434",
+    "site": "https://www.kebabsofra.ru/",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9668691324": {
+    "hours": "10:00-23:00",
+    "floor": "0",
+    "wheelchair": "limited",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/9723540938": {
+    "hours": "09:00-21:00",
+    "phone": "+7 843 5610366",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9753054672": {
+    "phone": "+7 999 1640856",
+    "cuisine": "kebab;regional"
+  },
+  "https://www.openstreetmap.org/node/9836179596": {
+    "hours": "11:00-22:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9891192647": {
+    "hours": "11:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9896951943": {
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/9923021153": {
+    "hours": "open",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/9937772975": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9978776589": {
+    "hours": "Mo,Sa-Su 00:00-03:00,11:00-24:00; Tu-Fr 00:00-01:00,11:00-24:00",
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/9982083910": {
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/9992841198": {
+    "hours": "Mo-Sa 08:00-21:00; Su 10:00-21:00",
+    "site": "https://tubatay.com/",
+    "floor": "0",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/10016636505": {
+    "hours": "Mo-Fr 11:00-24:00; Sa-Su 00:00-01:00,11:00-24:00",
+    "wheelchair": "no",
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/node/10016645457": {
+    "hours": "08:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/10017314010": {
+    "hours": "Mo-Su 09:00-21:00",
+    "cuisine": "japanese"
+  },
+  "https://www.openstreetmap.org/node/10033815279": {
+    "wheelchair": "limited",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/10178322196": {
+    "hours": "10:00-23:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/10618687801": {
+    "hours": "Mo-Sa 07:30-21:00; Su 09:00-21:00",
+    "floor": "0",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/10694718535": {
+    "hours": "08:00-18:00"
+  },
+  "https://www.openstreetmap.org/node/10797336399": {
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/10799007089": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/10911286322": {
+    "hours": "24/7",
+    "floor": "0",
+    "cuisine": "tatar"
+  },
+  "https://www.openstreetmap.org/node/10958198093": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/10964092308": {
+    "hours": "24/7",
+    "site": "https://sb-pizza.ru",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11042925762": {
+    "floor": "2"
+  },
+  "https://www.openstreetmap.org/node/11063998696": {
+    "hours": "08:00-22:00",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "coffee_shop"
+  },
+  "https://www.openstreetmap.org/node/11069752420": {
+    "hours": "Mo-Su 09:00-21:00",
+    "phone": "+7 960 3994888",
+    "site": "https://madina-cafe.2gis.biz"
+  },
+  "https://www.openstreetmap.org/node/11157813799": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/11327801968": {
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/11397544126": {
+    "hours": "Mo-Su 08:00-20:00",
+    "phone": "+7 919 6318318",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/11403898260": {
+    "phone": "+7 843 2121117",
+    "site": "https://sushishok116.ru/",
+    "cuisine": "sushi"
+  },
+  "https://www.openstreetmap.org/node/11693091662": {
+    "phone": "+7 800 3020060",
+    "site": "https://dodopizza.ru",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/11730046919": {
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11730046925": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "kebab;pizza"
+  },
+  "https://www.openstreetmap.org/node/11742062503": {
+    "floor": "0",
+    "wheelchair": "no",
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/11747627192": {
+    "hours": "Fr-Sa 11:00-23:00; Mo-Th,Su 11:00-22:00",
+    "phone": "+7 927 3546263",
+    "site": "https://zaman.rest",
+    "floor": "7",
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/node/11763097367": {
+    "floor": "0",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11819963047": {
+    "hours": "24/7",
+    "wheelchair": "no",
+    "cuisine": "pizza"
+  },
+  "https://www.openstreetmap.org/node/11913887969": {
+    "hours": "11:00-22:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/11941431965": {
+    "hours": "24/7",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/11985365379": {
+    "hours": "Mo-Th 08:00-22:00; Fr-Su 08:00-23:00",
+    "phone": "+79867190000",
+    "site": "https://cafeurman.ru/",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "pizza;japanese;regional;italian;seafood;breakfast;fish_and_chips;pasta;tea"
+  },
+  "https://www.openstreetmap.org/node/12000754594": {
+    "hours": "08:00-21:00",
+    "floor": "0",
+    "wheelchair": "limited"
+  },
+  "https://www.openstreetmap.org/node/12027551341": {
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/12146492691": {
+    "hours": "Mo-Su 09:00-21:00",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/12151170141": {
+    "hours": "24/7",
+    "floor": "0",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/12152154882": {
+    "floor": "0",
+    "cuisine": "oriental"
+  },
+  "https://www.openstreetmap.org/node/12152154920": {
+    "cuisine": "pizza;shawarma"
+  },
+  "https://www.openstreetmap.org/node/12330559170": {
+    "cuisine": "sushi"
+  },
+  "https://www.openstreetmap.org/node/12538560296": {
+    "hours": "Mo-Su 12:00-24:00",
+    "phone": "+79177772222",
+    "cuisine": "regional;kebab;pizza;burger;salad;noodle"
+  },
+  "https://www.openstreetmap.org/node/12600023914": {
+    "phone": "+7 9600595440",
+    "site": "https://chorsu.ru.com/",
+    "cuisine": "regional;uzbek"
+  },
+  "https://www.openstreetmap.org/node/12600058899": {
+    "cuisine": "regional"
+  },
+  "https://www.openstreetmap.org/node/12663126220": {
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/12863010213": {
+    "hours": "10:00-23:00",
+    "phone": "+7 843 2555065",
+    "site": "https://izumkzn.ru",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/13037239604": {
+    "hours": "Mo-Su 10:00-23:00"
+  },
+  "https://www.openstreetmap.org/node/13152930135": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/node/13430009375": {
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/13787268328": {
+    "hours": "Mo-Su 09:00-22:00"
+  },
+  "https://www.openstreetmap.org/node/13902870102": {
+    "hours": "24/7",
+    "floor": "0",
+    "wheelchair": "yes",
+    "cuisine": "asian"
+  },
+  "https://www.openstreetmap.org/node/13938342252": {
+    "hours": "Mo-Su 12:00-24:00",
+    "wheelchair": "no",
+    "cuisine": "asian"
+  },
+  "https://www.openstreetmap.org/node/14190794981": {
+    "floor": "3"
+  },
+  "https://www.openstreetmap.org/node/14200496800": {
+    "floor": "-1"
+  },
+  "https://www.openstreetmap.org/node/14241314470": {
+    "phone": "+7 987 988-80-00"
+  },
+  "https://www.openstreetmap.org/node/14283766123": {
+    "cuisine": "georgian"
+  },
+  "https://www.openstreetmap.org/node/14310926827": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/way/52873846": {
+    "phone": "+7 8552 346464"
+  },
+  "https://www.openstreetmap.org/way/75609429": {
+    "phone": "+7 8552 387963"
+  },
+  "https://www.openstreetmap.org/way/93047537": {
+    "phone": "+7 843 2695037"
+  },
+  "https://www.openstreetmap.org/way/101290376": {
+    "phone": "+7 8552 568558",
+    "site": "http://islamtatar.ru"
+  },
+  "https://www.openstreetmap.org/way/105146836": {
+    "phone": "+7 843 5371283",
+    "site": "https://zakaban.ru",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/107324714": {
+    "phone": "+7 8552 705123"
+  },
+  "https://www.openstreetmap.org/way/110431065": {
+    "phone": "+7 8552 706848"
+  },
+  "https://www.openstreetmap.org/way/123422865": {
+    "phone": "+7 843 2782983"
+  },
+  "https://www.openstreetmap.org/way/132198846": {
+    "phone": "+7 8552 346496"
+  },
+  "https://www.openstreetmap.org/way/133264399": {
+    "phone": "+7 843 2934292"
+  },
+  "https://www.openstreetmap.org/way/133264577": {
+    "phone": "+7 843 2494525"
+  },
+  "https://www.openstreetmap.org/way/133264866": {
+    "phone": "+7 843 2927881"
+  },
+  "https://www.openstreetmap.org/way/174278729": {
+    "phone": "+7 843 5136650"
+  },
+  "https://www.openstreetmap.org/way/174724870": {
+    "phone": "+7 843 5713011"
+  },
+  "https://www.openstreetmap.org/way/179750813": {
+    "hours": "08:00-19:00"
+  },
+  "https://www.openstreetmap.org/way/201418367": {
+    "phone": "+7 831 2522508"
+  },
+  "https://www.openstreetmap.org/way/230132591": {
+    "phone": "+7 843 5678077",
+    "site": "https://www.kul-sharif.com/"
+  },
+  "https://www.openstreetmap.org/way/242798318": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/271413325": {
+    "hours": "24/7"
+  },
+  "https://www.openstreetmap.org/way/272781836": {
+    "phone": "+7 843 2523050",
+    "photo": "venue-photos/mosque-272781836.jpg",
+    "author": "Engelberthumperdink",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Rajab_Mosque_(2021-04-29)_09.jpg"
+  },
+  "https://www.openstreetmap.org/way/307701608": {
+    "phone": "+7 85569 59385",
+    "site": "http://bavlinsk.muhtasibat.tatar"
+  },
+  "https://www.openstreetmap.org/way/317482771": {
+    "hours": "Mo-Su 08:00-17:00",
+    "phone": "+7 8552 585082"
+  },
+  "https://www.openstreetmap.org/way/317490943": {
+    "phone": "+7 8552 701675"
+  },
+  "https://www.openstreetmap.org/way/317887269": {
+    "hours": "24/7",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/way/321028615": {
+    "floor": "1"
+  },
+  "https://www.openstreetmap.org/way/339534116": {
+    "phone": "+7 8552 463600"
+  },
+  "https://www.openstreetmap.org/way/357659204": {
+    "hours": "24/7",
+    "phone": "+7 8552 340564"
+  },
+  "https://www.openstreetmap.org/way/371194132": {
+    "hours": "Mo-Su 11:00-20:00",
+    "phone": "+7 917 878-62-51",
+    "site": "https://wwwtugan-avilim.ru/"
+  },
+  "https://www.openstreetmap.org/way/391900684": {
+    "hours": "09:00-18:00",
+    "phone": "+7 927 4766537",
+    "wheelchair": "yes",
+    "cuisine": "regional;tatar"
+  },
+  "https://www.openstreetmap.org/way/435631258": {
+    "hours": "Mo-Su 03:00-23:00"
+  },
+  "https://www.openstreetmap.org/way/446136555": {
+    "phone": "+7 927 2418960"
+  },
+  "https://www.openstreetmap.org/way/513819363": {
+    "phone": "+7 34130 4-52-03",
+    "site": "http://islamio.ru/structure/uvinsky_area/mosque_in_p_uva/"
+  },
+  "https://www.openstreetmap.org/way/551498013": {
+    "phone": "+7 (34778) 3-51-55",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/way/552165528": {
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/way/632083326": {
+    "hours": "08:00-01:00"
+  },
+  "https://www.openstreetmap.org/way/702693175": {
+    "hours": "24/7",
+    "cuisine": "regional;coffee_shop"
+  },
+  "https://www.openstreetmap.org/way/775224258": {
+    "hours": "Mo-Su 12:00-20:00",
+    "phone": "+73472709595"
+  },
+  "https://www.openstreetmap.org/way/804583596": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/842634926": {
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/way/845720689": {
+    "phone": "+7 937 7728888"
+  },
+  "https://www.openstreetmap.org/way/1256492134": {
+    "hours": "24/7",
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/way/1363605292": {
+    "hours": "09:00-23:00",
+    "wheelchair": "yes",
+    "cuisine": "chicken"
+  },
+  "https://www.openstreetmap.org/way/1458152197": {
+    "site": "https://izge-ai.ru"
+  },
+  "https://www.openstreetmap.org/way/1503862013": {
+    "hours": "24/7",
+    "wheelchair": "designated"
+  },
+  "https://www.openstreetmap.org/node/6597358257": {
+    "hours": "Mo-Th 11:00-21:00; Fr 13:00-21:00; Sa 11:00-22:00",
+    "phone": "+7 (982) 390 2984"
+  },
+  "https://www.openstreetmap.org/node/7803175385": {
+    "hours": "Mo-Su 08:00-20:00",
+    "cuisine": "cake;coffee_shop;tea"
+  },
+  "https://www.openstreetmap.org/node/7832314464": {
+    "hours": "Mo-Su 08:00-21:00",
+    "phone": "+7 917 9257592"
+  },
+  "https://www.openstreetmap.org/node/9119080917": {
+    "hours": "08:00-22:00",
+    "floor": "0"
+  },
+  "https://www.openstreetmap.org/node/9644702564": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/10278145609": {
+    "hours": "Mo-Fr 12:00-21:00"
+  },
+  "https://www.openstreetmap.org/node/10697384666": {
+    "hours": "Mo-Su 09:00-23:00",
+    "site": "https://70000001057662341.2gis.biz",
+    "cuisine": "uzbek"
+  },
+  "https://www.openstreetmap.org/node/11247773182": {
+    "hours": "Mo-Fr 11:30-22:00; Sa 11:30-23:00; Su 11:30-20:00",
+    "phone": "+79123355869"
+  },
+  "https://www.openstreetmap.org/node/11364051300": {
+    "cuisine": "kebab"
+  },
+  "https://www.openstreetmap.org/node/12003981414": {
+    "hours": "Mo-Fr 07:00-20:00; Sa-Su 08:00-18:00",
+    "floor": "0",
+    "wheelchair": "no"
+  },
+  "https://www.openstreetmap.org/node/12155251734": {
+    "hours": "Mo-Su 10:00-22:45",
+    "phone": "+7 937 5757547",
+    "site": "https://wabisabi-kazan.ru"
+  },
+  "https://www.openstreetmap.org/node/14169626894": {
+    "hours": "Mo-Su 11:00-22:00",
+    "phone": "+7 (993) 532-91-92",
+    "cuisine": "shawarma"
+  },
+  "https://www.openstreetmap.org/node/1757029192": {
+    "hours": "24/7",
+    "phone": "+7 800 5555505",
+    "site": "https://5ka.ru",
+    "floor": "0",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/5273687443": {
+    "hours": "Mo-Su 07:00-20:00",
+    "phone": "+7 9600714378",
+    "site": "https://vk.com/id424308251",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/5502537443": {
+    "hours": "08:00-22:00",
+    "phone": "+7 800 5555505",
+    "site": "https://5ka.ru",
+    "floor": "0",
+    "wheelchair": "yes"
+  },
+  "https://www.openstreetmap.org/node/11089127975": {
+    "hours": "Mo-Su 07:30-20:30",
+    "phone": "+7 962 5561561",
+    "site": "https://www.dobropechka.ru/"
+  },
+  "https://www.openstreetmap.org/way/116587182": {
+    "phone": "+7 (8512) 52-53-45",
+    "hours": "ежедневно: 09:00–18:00",
+    "contactSource": "https://vremyanamaza.org/astrahan/"
+  },
+  "https://www.openstreetmap.org/way/283792587": {
+    "phone": "+7 (8512) 51-81-93",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/astrahan/"
+  },
+  "https://www.openstreetmap.org/way/714497860": {
+    "phone": "+7 (8512) 49-14-06",
+    "hours": "пн–сб: 08:00–22:00; вс: 10:00–22:00",
+    "contactSource": "https://vremyanamaza.org/astrahan/"
+  },
+  "https://www.openstreetmap.org/way/588033997": {
+    "phone": "+7 (951) 451-20-89",
+    "contactSource": "https://vremyanamaza.org/chelyabinsk/"
+  },
+  "https://www.openstreetmap.org/way/842061191": {
+    "phone": "+7 (3022) 36-49-87",
+    "hours": "ежедневно: 10:00–22:00",
+    "contactSource": "https://vremyanamaza.org/chita/"
+  },
+  "https://www.openstreetmap.org/way/152345808": {
+    "phone": "+7 (343) 233-98-95",
+    "hours": "ежедневно: 10:00–16:00",
+    "contactSource": "https://vremyanamaza.org/ekaterinburg/"
+  },
+  "https://www.openstreetmap.org/way/38523993": {
+    "phone": "+7 (951) 477-60-38",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/ekaterinburg/"
+  },
+  "https://www.openstreetmap.org/way/211023936": {
+    "phone": "+7 (4932) 56-05-68",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/ivanovo/"
+  },
+  "https://www.openstreetmap.org/way/92016285": {
+    "phone": "+7 (843) 234-65-23",
+    "hours": "ежедневно: 07:00–20:00",
+    "contactSource": "https://vremyanamaza.org/kazan/",
+    "photo": "venue-photos/mosque-92016285.jpg",
+    "author": "Наргиза Амруллаева",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kazan_Islam_Mosque_(2022-08-23)_05.jpg"
+  },
+  "https://www.openstreetmap.org/way/46854284": {
+    "phone": "+7 (495) 681-38-66",
+    "hours": "ежедневно: 09:30–22:00",
+    "contactSource": "https://vremyanamaza.org/moskva/"
+  },
+  "https://www.openstreetmap.org/way/29159966": {
+    "phone": "+7 (383) 278-06-07",
+    "hours": "ежедневно: 09:00–20:00",
+    "contactSource": "https://vremyanamaza.org/novosibirsk/"
+  },
+  "https://www.openstreetmap.org/way/38617203": {
+    "phone": "+7 (3812) 31-82-32",
+    "hours": "ежедневно: 10:00–17:00",
+    "contactSource": "https://vremyanamaza.org/omsk/"
+  },
+  "https://www.openstreetmap.org/node/5481816840": {
+    "phone": "+7 (3812) 35-00-80",
+    "hours": "ежедневно: 10:00–18:00",
+    "contactSource": "https://vremyanamaza.org/omsk/"
+  },
+  "https://www.openstreetmap.org/way/44281416": {
+    "phone": "+7 (3532) 56-09-49",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/orenburg/"
+  },
+  "https://www.openstreetmap.org/node/5898643339": {
+    "phone": "+7 (3532) 77-92-39",
+    "hours": "ежедневно: 09:00–19:00",
+    "contactSource": "https://vremyanamaza.org/orenburg/"
+  },
+  "https://www.openstreetmap.org/way/43838139": {
+    "phone": "+7 (3532) 77-27-00",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/orenburg/"
+  },
+  "https://www.openstreetmap.org/way/123312401": {
+    "phone": "+7 (342) 237-50-66",
+    "hours": "ежедневно: 09:00–19:00",
+    "contactSource": "https://vremyanamaza.org/perm/"
+  },
+  "https://www.openstreetmap.org/way/102680239": {
+    "phone": "+7 (931) 233-90-00",
+    "hours": "ежедневно: 10:00–18:00",
+    "contactSource": "https://vremyanamaza.org/sankt-peterburg/",
+    "photo": "venue-photos/mosque-102680239.jpg",
+    "author": "andrew.zorin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kolom_mechet.jpg"
+  },
+  "https://www.openstreetmap.org/way/95543068": {
+    "phone": "+7 (3822) 42-41-94",
+    "contactSource": "https://vremyanamaza.org/tomsk/"
+  },
+  "https://www.openstreetmap.org/way/105682880": {
+    "phone": "+7 (3452) 52-12-86",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/tyumen/"
+  },
+  "https://www.openstreetmap.org/way/95809606": {
+    "phone": "+7 (347) 250-80-74",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/ufa/"
+  },
+  "https://www.openstreetmap.org/way/108627977": {
+    "phone": "+7 (347) 242-22-33",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/ufa/"
+  },
+  "https://www.openstreetmap.org/relation/5633959": {
+    "phone": "+7 (904) 252-54-63",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/vladimir/"
+  },
+  "https://www.openstreetmap.org/way/60408090": {
+    "phone": "+7 (8172) 54-45-96",
+    "hours": "ежедневно: 11:00–19:00",
+    "contactSource": "https://vremyanamaza.org/vologda/"
+  },
+  "https://barakahalal.ru/info": {
+    "phone": "+7 (968) 043-43-34",
+    "hours": "Ежедневно 08:00–20:00",
+    "site": "https://barakahalal.ru/"
+  },
+  "https://www.openstreetmap.org/way/265653923": {
+    "photo": "venue-photos/mosque-265653923.jpg",
+    "author": "Alexxx1979",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Bolgar._White_Mosque_P6270610_2575.jpg"
+  },
+  "https://www.openstreetmap.org/way/393600003": {
+    "photo": "venue-photos/mosque-393600003.jpg",
+    "author": "Vyacheslav Kirillin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mirgaziyan_Mosque_(2023-06-13)_16.jpg"
+  },
+  "https://www.openstreetmap.org/way/70910317": {
+    "photo": "venue-photos/mosque-70910317.jpg",
+    "author": "Наргиза Амруллаева",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Bulgar_Mosque,_Kazan_(2022-10-06)_01.jpg"
+  },
+  "https://www.openstreetmap.org/way/83410332": {
+    "photo": "venue-photos/mosque-83410332.jpg",
+    "author": "Engelberthumperdink",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kazan_Nury_Mosque_(2021-08-07)_02.jpg"
+  },
+  "https://www.openstreetmap.org/way/95236281": {
+    "photo": "venue-photos/mosque-95236281.jpg",
+    "author": "Svetlov Artem",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D0%BA%D0%B8%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_2022-05.jpg"
+  },
+  "https://www.openstreetmap.org/way/96704998": {
+    "photo": "venue-photos/mosque-96704998.jpg",
+    "author": "Chernyshov.tt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg"
+  },
+  "https://www.openstreetmap.org/way/116587145": {
+    "photo": "venue-photos/mosque-116587145.jpg",
+    "author": "Ludushka",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%B0%D0%BD%D1%8C._%D0%91%D0%B5%D0%BB%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.JPG"
+  },
+  "https://www.openstreetmap.org/way/116587152": {
+    "photo": "venue-photos/mosque-116587152.jpg",
+    "author": "Ludushka",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%B0%D0%BD%D1%8C._%D0%A7%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg"
+  },
+  "https://www.openstreetmap.org/way/26382490": {
+    "photo": "venue-photos/mosque-26382490.jpg",
+    "author": "Artem Svetlov from Moscow, Russia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Samara_Mosque_2_(cropped).jpg"
+  },
+  "https://www.openstreetmap.org/way/335173017": {
+    "photo": "venue-photos/mosque-335173017.jpg",
+    "author": "St-prokopii",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%B2_%D0%9C%D0%B5%D0%B6%D0%BE%D0%B7%D1%91%D1%80%D0%BD%D0%BE%D0%BC.jpg"
+  },
+  "https://www.openstreetmap.org/way/376077826": {
+    "photo": "venue-photos/mosque-376077826.jpg",
+    "author": "Nalchick",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Central_mosque_in_Nalchik._Rear_entry.jpg"
+  },
+  "https://www.openstreetmap.org/way/446879143": {
+    "photo": "venue-photos/mosque-446879143.jpg",
+    "author": "Dinamik",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Prophet_Mohammed_Mosque_in_Makhachkala_-_2024-05-01b.jpg"
+  },
+  "https://www.openstreetmap.org/way/471842835": {
+    "photo": "venue-photos/mosque-471842835.jpg",
+    "author": "Пресс-служба Главы и Правительства РД",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D1%88%D0%B5%D0%B9%D1%85%D0%B0_%D0%A8%D0%B0%D0%BC%D0%B8%D0%BB%D1%8F_%D0%B2_%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B5.png"
+  },
+  "https://www.openstreetmap.org/way/93677985": {
+    "photo": "venue-photos/mosque-93677985.jpg",
+    "author": "Eimtiyaz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Nurd_Kamal_Mosque.jpg"
+  },
+  "https://www.openstreetmap.org/way/93689346": {
+    "photo": "venue-photos/mosque-93689346.jpg",
+    "author": "Muhammed al azan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mosque_in_the_city_of_Rostov-on-Don,_Russia,1.jpg"
+  },
+  "https://kyzyl.spravker.ru/stolovyie/khalial-vostochnaia-kukhnia.htm": {
+    "hours": "Ежедневно 09:00–21:00"
+  },
+  "https://alem.ws/": {
+    "phone": "+7 (978) 871-84-06",
+    "site": "https://alem.ws/",
+    "certificateSource": "https://qmdi.ru/v-dumk-vydali-eshhe-odin-sertifikat-elyal/",
+    "certificate": "29 октября 2026 года ДУМК сообщил о продлении сертификата «Элял» для марки ALEM. Срок действия и список филиалов в публикации не указаны."
+  }
+}

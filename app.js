@@ -1,4 +1,5 @@
 const drawings={
+shop:'<path d="M3 10v11h18V10M2 9l2-6h16l2 6M2 9q2 5 5 0 2 5 5 0 2 5 5 0 3 5 5 0M9 21v-6h6v6"/>',
 money:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9h1m12 6h1"/>',
 install:'<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 11h6m-3-3v6m-1 4h2"/>',
 qibla:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
@@ -40,6 +41,9 @@ const marks=L.layerGroup().addTo(map)
 const pin=(p,html,s,anchor,title)=>L.marker(p,{icon:L.divIcon({html,className:'',iconSize:[s,s],iconAnchor:anchor}),title,alt:title,keyboard:true,riseOnHover:true})
 const firstVolga=Object.keys(cities).length
 Object.assign(cities,{"Самара": [53.1956255, 50.1014927], "Пермь": [58.0108531, 56.2318528], "Саратов": [51.530018, 46.034683], "Оренбург": [51.7671248, 55.0978517], "Пенза": [53.1953477, 45.0190437], "Нижний Новгород": [56.3264816, 44.0051395], "Йошкар-Ола": [56.6315556, 47.8868803], "Саранск": [54.18671, 45.18383], "Ульяновск": [54.3150278, 48.403373], "Чебоксары": [56.1399598, 47.2480999], "Ижевск": [56.8529729, 53.2103071], "Киров": [58.6035661, 49.6666241]})
+const firstRussia=Object.keys(cities).length
+Object.assign(cities,{"Москва": [55.7505412, 37.6174782], "Санкт-Петербург": [59.938732, 30.316229], "Калининград": [54.710128, 20.5105838], "Грозный": [43.3197031, 45.6934308], "Нальчик": [43.4769604, 43.5966578], "Назрань": [43.2319005, 44.7540343], "Черкесск": [44.2285229, 42.048257], "Ставрополь": [45.0433245, 41.9690934], "Владикавказ": [43.024593, 44.68211], "Краснодар": [45.0351532, 38.9772396], "Ростов-на-Дону": [47.2222596, 39.7198736], "Волгоград": [48.7081906, 44.5153353], "Астрахань": [46.3498308, 48.0326203], "Майкоп": [44.6062079, 40.104053], "Екатеринбург": [56.8382071, 60.6007886], "Тюмень": [57.153534, 65.542274], "Челябинск": [55.1598408, 61.4025547], "Сургут": [61.2419217, 73.3952717], "Салехард": [66.5298656, 66.6146311], "Новосибирск": [55.0288307, 82.9226887], "Омск": [54.991375, 73.371529], "Иркутск": [52.2891225, 104.279829], "Красноярск": [56.0091173, 92.872586], "Улан-Удэ": [51.8357841, 107.5839105], "Чита": [52.033409, 113.500893]})
+Object.assign(cities,{"Владивосток": [43.1150678, 131.8855768], "Якутск": [62.0274078, 129.7319787], "Петропавловск-Камчатский": [53.0199838, 158.6471356], "Южно-Сахалинск": [46.9574273, 142.727438], "Хабаровск": [48.4812568, 135.0762968], "Благовещенск": [50.2600417, 127.5337378], "Магадан": [59.5645655, 150.8078832]})
 const firstDA=Object.keys(cities).length;Object.assign(cities,{"\u041c\u0430\u0445\u0430\u0447\u043a\u0430\u043b\u0430": [42.9830241, 47.5048717], "\u041a\u0430\u0441\u043f\u0438\u0439\u0441\u043a": [42.8921817, 47.6372105], "\u0414\u0435\u0440\u0431\u0435\u043d\u0442": [42.057858, 48.2887648], "\u0425\u0430\u0441\u0430\u0432\u044e\u0440\u0442": [43.246916, 46.5855184], "\u0411\u0443\u0439\u043d\u0430\u043a\u0441\u043a": [42.8260906, 47.1219624], "\u0418\u0437\u0431\u0435\u0440\u0431\u0430\u0448": [42.5647434, 47.8697153], "\u041a\u0438\u0437\u043b\u044f\u0440": [43.8546727, 46.7139329], "\u041a\u0438\u0437\u0438\u043b\u044e\u0440\u0442": [43.1999049, 46.8713343], "\u0414\u0430\u0433\u0435\u0441\u0442\u0430\u043d\u0441\u043a\u0438\u0435 \u041e\u0433\u043d\u0438": [42.1152434, 48.1864201], "\u042e\u0436\u043d\u043e-\u0421\u0443\u0445\u043e\u043a\u0443\u043c\u0441\u043a": [44.6592701, 45.6501591]});
 let my,dataReady=false,autoPending=false,dialogOpener=null
 let autoLocation=true,autoLocationAttempted=false,gpsFix=null
@@ -132,14 +136,18 @@ function showPins(){
  const buckets=new Map(),z=map.getZoom(),b=map.getBounds().pad(.15)
  for(let p of filtered){
   if(!b.contains(p.ll))continue
-  let q=map.project(p.ll,z),key=z>=17?p.id:Math.floor(q.x/51)+'x'+Math.floor(q.y/51)
+  let q=map.project(p.ll,z),key=Math.floor(q.x/51)+'x'+Math.floor(q.y/51)
   if(!buckets.has(key))buckets.set(key,[])
   buckets.get(key).push(p)
  }
  for(let a of buckets.values()){
   let p=a[0],cluster=a.length>1,pt=cluster?L.latLngBounds(a.map(x=>x.ll)).getCenter():p.ll
   let m=pin(pt,cluster?'<span class="cl">'+a.length+'</span>':'<span class="marker '+p.type+'">'+icon(p.type)+'</span>',39,cluster?[19,19]:[19,43],cluster?'Приблизить группу из '+a.length:p.name)
-  m.on('click',()=>cluster?center(pt,Math.min(18,z+2)):detail(p)).addTo(marks)
+  m.on('click',()=>{
+   if(!cluster)detail(p)
+   else if(z>=18||a.every(item=>item.ll.equals(p.ll)))modal('Места рядом',a.map(item=>btn('place:'+item.id,esc(item.name),'more')).join(''))
+   else center(pt,Math.min(18,z+2))
+  }).addTo(marks)
  }
 }
 map.on('moveend',showPins).on('dragend',()=>{cancelAuto();$('#here').hidden=false})
@@ -164,10 +172,28 @@ function positionCategorySlider(){
 const categoryResize=new ResizeObserver(positionCategorySlider)
 categoryResize.observe(categoryBar)
 for(const button of categoryBar.querySelectorAll('button'))categoryResize.observe(button)
+let foodGroup='cafe'
+const foodTabs=$('#food-tabs')
 function update(focus=false){
  let words=norm(input.value).split(' ').filter(Boolean)
  filtered=points.filter(p=>(kind==='all'||kind===p.type)&&(!favorites||saved.has(p.id))&&words.every(w=>p.search.includes(w)))
- filtered.forEach(p=>p.dist=map.distance(anchor,p.ll));const hit=p=>words.length&&norm(p.name).includes(words.join(" "))?1:0;filtered.sort((a,b)=>hit(b)-hit(a)||a.dist-b.dist)
+ foodTabs.hidden=kind!=='food'
+ if(kind==='food'){
+  const shops=filtered.filter(p=>p.shop)
+  const cafes=filtered.filter(p=>!p.shop)
+  for(const button of foodTabs.querySelectorAll('button')){
+   const group=button.dataset.do
+   button.setAttribute('aria-pressed',String(group===foodGroup))
+   button.querySelector('strong').textContent=group==='shop'?shops.length:cafes.length
+  }
+  filtered=foodGroup==='shop'?shops:cafes
+ }
+ const query=words.join(' ')
+ for(const p of filtered){
+  p.dist=map.distance(anchor,p.ll)
+  p.nameMatch=query&&norm(p.name).includes(query)?1:0
+ }
+ filtered.sort((a,b)=>b.nameMatch-a.nameMatch||a.dist-b.dist)
  all('#chips button').forEach(b=>{b.classList.toggle('on',b.dataset.do===kind);b.setAttribute('aria-pressed',String(b.dataset.do===kind))})
  positionCategorySlider()
  all('[data-do=fav]').forEach(b=>{b.classList.toggle('active',favorites);b.setAttribute('aria-pressed',String(favorites))})
@@ -283,6 +309,9 @@ function venueRating(place){
 const kazanMenus=new Map([
  ['Медина Food',{menu:'https://medinafoodkzn.ru/',photo:'medina',description:'В меню кафе есть завтраки, бизнес-ланчи, шашлык, пицца и японские блюда.'}],
  ['Кыстыбый',{menu:'https://kstbcafe.ru/menu/kistibii',photo:'kystybiy',description:'Кафе татарской кухни. В меню сети есть кыстыбый с разными начинками, завтраки и горячие блюда.'}],
+ ['Урман',{menu:'https://cafeurman.ru/',description:'Семейное кафе. В меню есть татарские и восточные блюда, пицца и десерты.'}],
+ ['Азу',{menu:'https://azu.cafe/',description:'Кафе татарской кухни. В меню есть выпечка, супы и горячие блюда.'}],
+ ['Тюбетей',{menu:'https://tubatay.com/',description:'Ресторан татарской кухни. В меню есть кыстыбый и эчпочмаки.'}],
  ['Туган авылым',{menu:'https://tugan-avilim.ru/kitchen',description:'Ресторан татарской кухни в комплексе «Туган авылым».'}]
 ])
 function venueDetails(place){
@@ -355,6 +384,68 @@ function donationLink(){
  if(!donationUrl)return ''
  return '<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(donationUrl)+'">Пожертвовать через Т-Банк</a><p><small>В Т-Банке сбор называется «Сбор на общедомовые нужды». Организатор — Камиль Д.</small></p>'
 }
+let placeDetails={}
+function showPlaceDetails(place){
+ const data=placeDetails[place.url]
+ if(!data)return
+ const block=document.createElement('div')
+ if(data.photo?.startsWith('venue-photos/mosque-')){
+  const image=document.createElement('img')
+  image.src=data.photo
+  image.alt=place.name
+  image.style.width='100%'
+  image.style.borderRadius='12px'
+  const credit=document.createElement('small')
+  credit.innerHTML='<a href="'+esc(data.photoSource)+'" target="_blank" rel="noopener noreferrer">Фото: '+esc(data.author)+'</a> · <a href="'+esc(data.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(data.license)+'</a> · Уменьшено'
+  block.append(image,credit)
+ }
+ const labels={hours:'Часы работы',floor:'Этаж',cuisine:'Кухня'}
+ for(const [key,label] of Object.entries(labels)){
+  if(!data[key])continue
+  const line=document.createElement('p')
+  line.textContent=label+' — '+data[key]
+  block.append(line)
+ }
+ if(data.wheelchair==='yes'||data.wheelchair==='limited'){
+  const line=document.createElement('p')
+  line.textContent=data.wheelchair==='yes'?'Доступно для колясок':'Доступ для колясок ограничен'
+  block.append(line)
+ }
+ if(data.phone){
+  const phone=document.createElement('a')
+  phone.href='tel:'+data.phone.replace(/[^+0-9]/g,'')
+  phone.textContent=data.phone
+  block.append(phone)
+ }
+ if(data.site&&/^https?:[/][/]/.test(data.site)){
+  const site=document.createElement('a')
+  site.href=data.site
+  site.target='_blank'
+  site.rel='noopener noreferrer'
+  site.textContent='Сайт организации'
+  block.append(document.createTextNode(' '),site)
+ }
+ if(data.certificateSource?.startsWith('https://qmdi.ru/')){
+  const note=document.createElement('p')
+  note.textContent=data.certificate+' '
+  const source=document.createElement('a')
+  source.href=data.certificateSource
+  source.target='_blank'
+  source.rel='noopener noreferrer'
+  source.textContent='Публикация ДУМК'
+  note.append(source)
+  block.append(note)
+ }
+ if(data.contactSource?.startsWith('https://vremyanamaza.org/')){
+  const source=document.createElement('a')
+  source.href=data.contactSource
+  source.target='_blank'
+  source.rel='noopener noreferrer'
+  source.textContent='Источник контактов'
+  block.append(document.createTextNode(' '),source)
+ }
+ if(block.childNodes.length)$('#route-options').before(block)
+}
 function detail(p){
  const sourceInfo='<p>'+(p.pending?'<strong>Не подтверждено.</strong> Место на модерации в «Где намаз». Перед поездкой уточните адрес и доступность входа. ':'' )+(p.info?esc(p.info):'Мечеть. Часы работы и доступность входа уточните на месте.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Источник</a></p>'
  chosen=p;expand(false);center(p.ll,16)
@@ -363,6 +454,7 @@ function detail(p){
  const origin=from==='gps'?'от вас':from==='city'?'от центра города':'от выбранной точки'
  const info='<div class="place-summary"><span class="thumb '+p.type+'" aria-hidden="true">'+icon(p.type)+'</span><div><strong>'+esc(category)+'</strong><small>'+distance+' '+origin+' по прямой</small></div></div>'
  modal(p.name,info+'<div class="line"> <strong>'+esc(p.address)+'</strong>'+star(p)+'</div>'+(p.type==='food'?'':sourceInfo)+'<details id="route-options"><summary class="primary">'+icon('route')+'Построить маршрут</summary><div class="modes">'+btn('mode:pd','Пешком')+btn('mode:auto','На авто')+btn('mode:mt','Транспорт')+'</div><a id="route" class="btn" rel="noreferrer" target="_blank">'+icon('route')+'Открыть в Яндекс Картах</a><p><small>'+(from==='city'?'Старт определят Яндекс Карты. При необходимости укажите его вручную.':from==='gps'?'Яндекс Карты получат вашу позицию и адрес места.':'Маршрут в Яндекс Картах от выбранной точки.')+'</small></p>'+btn('pick','Выбрать старт на карте','more')+'</details>')
+ showPlaceDetails(p)
  venueDetails(p)
  if(p.type==='food'){
   dlg.insertAdjacentHTML('beforeend','<details class="venue-source"><summary aria-label="Информация о халяльных блюдах и источник">'+icon('info')+'</summary>'+sourceInfo+'</details>')
@@ -370,7 +462,7 @@ function detail(p){
  route()
 }
 function fitGps(){
- if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('В базе Поволжье и Дагестан. Выберите город для просмотра.')}
+ if(filtered[0]?.dist>1400){map.fitBounds([anchor,filtered[0].ll],{paddingTopLeft:[45,60],paddingBottomRight:[45,mobileSheet.matches?sheetHeight+24:60],maxZoom:14});if(filtered[0].dist>50000)notify('Выберите ближайший город для просмотра.')}
 }
 function cancelAuto(){if(autoPending){autoPending=false;request++}}
 function gps(automatic=false){
@@ -516,12 +608,16 @@ document.addEventListener('click',e=>{
  else if(key==='qibla')openQibla()
  else if(key==='pick'){dlg.close();if(mobileSheet.matches)setSheetHeight(sheetBounds().min,true);picking=true;$('#here').hidden=false;$('#here').textContent='Взять центр карты за старт';notify('Коснитесь карты, чтобы выбрать старт. Затем откройте нужное место.')}
  else if(key==='here')position(visibleMapCenter(),'Точка','manual',map.getZoom())
- else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<h3>Татарстан</h3><div class="cities">'+Object.keys(cities).map((s,i)=>(i===firstDA?'</div><h3>Дагестан</h3><div class="cities">':i===firstVolga?'</div><h3>Другие города Поволжья</h3><div class="cities">':i===firstBashkirCity?'</div><h3>Башкортостан</h3><div class="cities">':'')+btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
+ else if(key==='cities')modal('Где искать?',btn('gps','Рядом со мной','primary')+btn('pick','Указать точку на карте','more')+'<h3>Татарстан</h3><div class="cities">'+Object.keys(cities).map((s,i)=>(i===firstDA?'</div><h3>Дагестан</h3><div class="cities">':i===firstRussia?'</div><h3>Другие города России</h3><div class="cities">':i===firstVolga?'</div><h3>Другие города Поволжья</h3><div class="cities">':i===firstBashkirCity?'</div><h3>Башкортостан</h3><div class="cities">':'')+btn('city:'+i,s)).join('')+'</div><p>Другие населённые пункты можно найти через поиск.</p>')
  else if(key==='city'){let c=Object.keys(cities)[id];dlg.close();position(cities[c],c,'city',14)}
  else if(key==='expand'){if(performance.now()>suppressSheetClick)toggleSheet()}
  else if(key==='plus'||key==='minus')map.setZoom(map.getZoom()+(key==='plus'?1:-1))
  else if(key==='fav'){favorites=!favorites;kind='all';input.value='';expand(favorites);update(true)}
  else if(key==='save'){saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('namaz-saved',JSON.stringify([...saved]))}catch{};if(favorites)filtered=filtered.filter(t=>saved.has(t.id));rows();if(dlg.open)a.outerHTML=star(p)}
+ else if(key==='shop'||key==='cafe'){
+  foodGroup=key
+  update(true)
+ }
  else if(key==='place')detail(p)
  else if(key==='mode'){mode=id;route()}
  else if(key==='more'){limit+=30;rows()}
@@ -569,7 +665,7 @@ document.addEventListener('click',e=>{
   })
   if(!navigator.clipboard)status.textContent='Выделите номер карты и скопируйте его вручную.'
  }
- else if(key==='info')modal('Muslimap','<p>Карта Поволжья и Дагестана. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях, включая «Где намаз». Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
+ else if(key==='info')modal('Muslimap','<p>Карта России. Расстояние считается по прямой. Чтобы изменить точку поиска, переместите карту или выберите «Рядом со мной».</p><p>Метки основаны на данных © OpenStreetMap contributors (ODbL) и открытых публикациях, включая «Где намаз». Источники указаны в карточках. Расположение входов и доступность помещений могут измениться.</p><p>Избранное хранится в браузере. При открытии маршрута его координаты передаются Яндекс Картам.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="places.json" download>Данные карты</a> · <a href="dining.json" download>Заведения</a><p>Источники заведений — © OpenStreetMap contributors (ODbL) и справочники по ссылкам в карточках. Отметка «Есть халяль» относится к отдельным блюдам.</p>')
 })
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()}
 input.oninput=()=>{cancelAuto();favorites=false;expand(!!input.value);update(true);if(!input.value)center(anchor,15.25)}
@@ -646,22 +742,27 @@ async function loadData(file){
  if(!response.ok)throw new Error(file)
  return response.json()
 }
-Promise.all([loadData('places.json?v=volga2'),loadData('dining.json?v=volga2').catch(()=>{
+loadData('details.json?v=night13').then(data=>{placeDetails=data}).catch(()=>{})
+Promise.all([loadData('places.json?v=night18'),loadData('dining.json?v=night13').catch(()=>{
  notify('Не удалось загрузить заведения. Обновите страницу.')
  return []
 })]).then(([data,dining])=>{
  points=data.map(([name,addr,town,lat,lng,pic,info,url,area,tt,status])=>({pending:status==="pending",name,address:[town,addr].filter(Boolean).join(', '),ll:L.latLng(lat,lng),pic,info,url,type:info?'room':'mos',id:lat+'_'+lng,search:norm([name,addr,town,area,tt,info?'молельная комната':'мечеть'].join(' '))}))
  const descriptions = {
-  listed:'В названии или описании на OpenStreetMap указано «халяль». Уточните состав блюд у сотрудников.',
+  goods:'В OpenStreetMap указаны халяльные товары. Уточните ассортимент и сертификаты в магазине.',
+  listed:'В названии или характеристиках на OpenStreetMap указано «халяль». Уточните состав блюд или ассортимент у сотрудников.',
   directory:'Халяльная кухня по данным справочника.',
+  official:'Заведение указывает, что готовит по стандартам халяль.',
+  review:'Халяльную кухню упоминают гости в отзывах. Уточните состав блюд у сотрудников.',
+  store:'Халяльные продукты по данным продавца или справочника.',
   yes:'По данным OpenStreetMap, есть халяльные блюда. Уточните состав выбранного блюда.',
   only:'По данным OpenStreetMap, всё меню халяльное.'
  }
  for(const [name,address,lat,lng,category,url,status,region] of dining){
   points.push({
-   name,address,url,type:'food',id:'food_'+lat+'_'+lng,ll:L.latLng(lat,lng),
-   category:category+(status==='listed'?' · Указано халяль':status==='yes'?' · Есть халяль':' · Халяль'),
-   info:descriptions[status]+' Наличие действующего сертификата уточните в заведении.',
+   shop:['Магазин','Супермаркет','Мясная лавка'].includes(category),name,address,url,type:'food',id:'food_'+lat+'_'+lng,ll:L.latLng(lat,lng),
+   category:category+(status==='goods'?' · Есть халяльные товары':status==='review'?' · Халяль по отзывам':status==='listed'?' · Указано халяль':status==='yes'?' · Есть халяль':' · Халяль'),
+   info:status==='goods'?descriptions.goods:descriptions[status]+' Наличие действующего сертификата уточните в заведении.',
    search:norm([name,address,region,category,'халяль еда кухня halal'].join(' '))
   })
  }
