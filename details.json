@@ -866,6 +866,54 @@
   "https://islamcenter.ru/?item=2186": {
     "hours": "08:00-22:00"
   },
+  "https://vremyanamaza.org/yandare/#mosque-list-panel": {
+    "hours": "Круглосуточно",
+    "phone": "+7 (929) 886-20-02"
+  },
+  "https://vremyanamaza.org/birsk/": {
+    "hours": "10:00–17:00",
+    "phone": "+7 (34784) 2-19-43"
+  },
+  "https://vremyanamaza.org/zalukokoazhe/": {
+    "hours": "Круглосуточно"
+  },
+  "https://vremyanamaza.org/lyambir/": {
+    "hours": "12:00–20:00"
+  },
+  "https://dum-spb.ru/kontakty": {
+    "hours": "10:00–17:00",
+    "phone": "+7 (812) 233-95-58"
+  },
+  "https://vremyanamaza.org/elektrostal/": {
+    "hours": "Пт 12:00–14:00, сб–вс 10:00–14:00",
+    "phone": "+7 (916) 280-42-48"
+  },
+  "https://vremyanamaza.org/ekazhevo/#tab-mosque-map": {
+    "hours": "Круглосуточно"
+  },
+  "https://vremyanamaza.org/kunashak/": {
+    "hours": "Круглосуточно",
+    "phone": "+7 (992) 509-69-79"
+  },
+  "https://vremyanamaza.org/nefteyugansk/": {
+    "hours": "09:00–19:30, перерыв 12:00–12:30",
+    "phone": "+7 (3463) 22-13-10"
+  },
+  "https://vremyanamaza.org/novye-burasy/": {
+    "hours": "04:30–22:30",
+    "phone": "+7 (905) 030-38-22"
+  },
+  "https://vremyanamaza.org/chajkovskij/": {
+    "hours": "12:00–17:00",
+    "phone": "+7 (34241) 4-64-04"
+  },
+  "https://vremyanamaza.org/chehov/": {
+    "hours": "10:00–20:00",
+    "phone": "+7 (964) 575-27-27"
+  },
+  "https://vremyanamaza.org/priyutovo/": {
+    "phone": "+7 (34786) 7-04-04"
+  },
   "https://vremyanamaza.org/koshehabl/#mosque-map-panel": {
     "hours": "Круглосуточно"
   },
@@ -1873,6 +1921,10 @@
   "https://www.openstreetmap.org/way/1221935909": {
     "site": "https://xn--80aax3bij.xn--p1ai/"
   },
+  "https://www.openstreetmap.org/node/11682056810": {
+    "phone": "+7 (983) 216-61-02",
+    "contactSource": "https://vremyanamaza.org/osinniki/"
+  },
   "https://www.openstreetmap.org/way/116587182": {
     "phone": "+7 (8512) 52-53-45",
     "hours": "ежедневно: 09:00–18:00",
@@ -2160,6 +2212,31 @@
   "https://www.openstreetmap.org/way/508221031": {
     "contactSource": "https://vremyanamaza.org/surhahi/"
   },
+  "https://www.openstreetmap.org/node/1639219442": {
+    "phone": "+7 (928) 830-29-39",
+    "contactSource": "https://vremyanamaza.org/kaspijsk/",
+    "hours": "Вт–вс 10:00–17:00, перерыв 13:00–14:00"
+  },
+  "https://www.openstreetmap.org/way/282755691": {
+    "phone": "+7 (84371) 6-40-30",
+    "contactSource": "https://vremyanamaza.org/vasilevo/",
+    "hours": "Круглосуточно"
+  },
+  "https://www.openstreetmap.org/way/493067498": {
+    "phone": "+7 (937) 485-06-33",
+    "contactSource": "https://vremyanamaza.org/sharan/",
+    "hours": "10:00–17:00"
+  },
+  "https://www.openstreetmap.org/way/545851786": {
+    "phone": "+7 (34782) 2-13-70",
+    "contactSource": "https://vremyanamaza.org/tujmazy/",
+    "hours": "08:00–20:00"
+  },
+  "https://www.openstreetmap.org/way/549784399": {
+    "phone": "+7 (927) 953-86-72",
+    "contactSource": "https://vremyanamaza.org/tujmazy/",
+    "hours": "Круглосуточно"
+  },
   "https://www.openstreetmap.org/node/9937813187": {
     "phone": "+7 (34771) 2-71-40",
     "contactSource": "https://vremyanamaza.org/askino/"
@@ -2177,5 +2254,20 @@
   "https://www.openstreetmap.org/way/351103455": {
     "phone": "+7 (85555) 3-21-54",
     "contactSource": "https://vremyanamaza.org/menzelinsk/"
+  },
+  "https://www.openstreetmap.org/way/724741237": {
+    "contactSource": "https://vremyanamaza.org/ust-dzheguta/"
+  },
+  "https://www.openstreetmap.org/way/422857989": {
+    "hours": "Круглосуточно",
+    "contactSource": "https://vremyanamaza.org/aramil/"
+  },
+  "https://www.openstreetmap.org/way/231554224": {
+    "hours": "Круглосуточно",
+    "contactSource": "https://vremyanamaza.org/kunashak/"
+  },
+  "https://www.openstreetmap.org/way/137524949": {
+    "hours": "08:00–22:00",
+    "contactSource": "https://vremyanamaza.org/noyabrsk/"
   }
 }
