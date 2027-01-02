@@ -743,7 +743,7 @@ async function loadData(file){
  return response.json()
 }
 loadData('details.json?v=night17').then(data=>{placeDetails=data}).catch(()=>{})
-Promise.all([loadData('places.json?v=night20'),loadData('dining.json?v=night16').catch(()=>{
+Promise.all([loadData('places.json?v=night21'),loadData('dining.json?v=night17').catch(()=>{
  notify('Не удалось загрузить заведения. Обновите страницу.')
  return []
 })]).then(([data,dining])=>{
