@@ -27,7 +27,9 @@
     "wheelchair": "limited"
   },
   "https://www.openstreetmap.org/node/4279947491": {
-    "site": "https://islamcenter.ru/?item=957"
+    "site": "https://islamcenter.ru/?item=957",
+    "phone": "+7 (903) 115-32-04",
+    "contactSource": "https://vremyanamaza.org/domodedovo/"
   },
   "https://www.openstreetmap.org/node/4400788096": {
     "floor": "2",
@@ -66,8 +68,9 @@
     "phone": "+7 499 9036088"
   },
   "https://www.openstreetmap.org/node/5743977321": {
-    "hours": "Mo-Su 03:00-23:00",
-    "phone": "+7 903 2094921"
+    "hours": "09:00–18:00",
+    "phone": "+7 (903) 209-49-21",
+    "contactSource": "https://vremyanamaza.org/yahroma/"
   },
   "https://www.openstreetmap.org/node/5918970255": {
     "cuisine": "bistro;middle_eastern;pie"
@@ -306,10 +309,14 @@
     "cuisine": "asian;pizza;regional;japanese"
   },
   "https://www.openstreetmap.org/way/319947012": {
-    "site": "https://mechetnara.ru/"
+    "site": "https://mechetnara.ru/",
+    "phone": "+7 (903) 553-86-65",
+    "contactSource": "https://vremyanamaza.org/naro-fominsk/"
   },
   "https://www.openstreetmap.org/relation/7418784": {
     "site": "http://manar.ru",
+    "phone": "+7 (495) 951-17-81",
+    "contactSource": "https://vremyanamaza.org/moskva/",
     "photo": "venue-photos/mosque-7418784.jpg",
     "author": "Ludvig14",
     "license": "CC BY-SA 3.0",
@@ -482,6 +489,8 @@
   },
   "https://www.openstreetmap.org/way/28712430": {
     "wheelchair": "limited",
+    "phone": "+7 (812) 233-98-19",
+    "contactSource": "https://vremyanamaza.org/sankt-peterburg/",
     "photo": "venue-photos/mosque-28712430.jpg",
     "author": "Florstein (Telegram:WikiPhoto.Space)",
     "license": "CC BY-SA 4.0",
@@ -645,6 +654,9 @@
   },
   "https://www.openstreetmap.org/way/181081922": {
     "site": "http://islamosetia.ru",
+    "phone": "+7 (8672) 25-77-73",
+    "hours": "ежедневно: 09:00–20:00",
+    "contactSource": "https://vremyanamaza.org/vladikavkaz/",
     "photo": "venue-photos/mosque-181081922.jpg",
     "author": "Иосиф Короткий (Iosif Korotkij)",
     "license": "CC BY-SA 3.0",
@@ -788,6 +800,9 @@
   },
   "https://www.openstreetmap.org/way/317781670": {
     "site": "https://russian-mosques.com/ShowMosque.aspx?regionCode=CHE&cityName=Magnitogorsk&mosqueID=f5aaea99-f829-4688-b7bf-047e8f081764",
+    "phone": "+7 (3519) 49-33-93",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/magnitogorsk/",
     "photo": "venue-photos/mosque-317781670.jpg",
     "author": "Toshishiro",
     "license": "CC BY-SA 4.0",
@@ -837,7 +852,10 @@
     "cuisine": "steak_house;fish;seafood;salad;soup;dessert"
   },
   "https://www.openstreetmap.org/way/311576751": {
-    "site": "http://dumko42.ru"
+    "site": "http://dumko42.ru",
+    "phone": "+7 (3842) 74-16-99",
+    "hours": "ежедневно: 08:00–21:00",
+    "contactSource": "https://vremyanamaza.org/kemerovo/"
   },
   "https://www.openstreetmap.org/way/1287758249": {
     "hours": "24/7",
@@ -865,6 +883,43 @@
   },
   "https://islamcenter.ru/?item=2186": {
     "hours": "08:00-22:00"
+  },
+  "https://vremyanamaza.org/sultan-yangi-yurt/": {
+    "phone": "+7 (928) 566-29-90"
+  },
+  "https://vremyanamaza.org/yuryuzan/": {
+    "phone": "+7 (919) 328-65-22"
+  },
+  "https://vremyanamaza.org/kineshma/": {
+    "hours": "Круглосуточно",
+    "phone": "+7 (988) 005-05-37"
+  },
+  "https://vremyanamaza.org/novyj-hushet/": {
+    "hours": "09:00–19:00",
+    "phone": "+7 (964) 007-74-22"
+  },
+  "https://vremyanamaza.org/tejkovo/": {
+    "hours": "Круглосуточно"
+  },
+  "https://vremyanamaza.org/severomorsk/": {
+    "hours": "Пн–сб 10:00–22:00",
+    "phone": "+7 (950) 899-99-58"
+  },
+  "https://vremyanamaza.org/vyborg/": {
+    "hours": "Пт 12:30–14:00",
+    "phone": "+7 (922) 053-24-24"
+  },
+  "https://vremyanamaza.org/sergiev-posad/": {
+    "hours": "11:30–19:00, перерыв 12:30–16:00"
+  },
+  "https://vremyanamaza.org/magaramkent/#mosque-map-panel": {
+    "hours": "Круглосуточно"
+  },
+  "https://vremyanamaza.org/rostov/": {
+    "hours": "Пт 12:00–14:00"
+  },
+  "https://vremyanamaza.org/kizner/": {
+    "hours": "Круглосуточно"
   },
   "https://vremyanamaza.org/yandare/#mosque-list-panel": {
     "hours": "Круглосуточно",
@@ -1764,7 +1819,9 @@
     "wheelchair": "yes"
   },
   "https://www.openstreetmap.org/way/271413325": {
-    "hours": "24/7"
+    "hours": "24/7",
+    "phone": "+7 (843) 266-34-04",
+    "contactSource": "https://vremyanamaza.org/kazan/"
   },
   "https://www.openstreetmap.org/way/272781836": {
     "phone": "+7 843 2523050",
@@ -1828,7 +1885,9 @@
     "wheelchair": "no"
   },
   "https://www.openstreetmap.org/way/632083326": {
-    "hours": "08:00-01:00"
+    "hours": "08:00-01:00",
+    "phone": "+7 (347) 234-92-94",
+    "contactSource": "https://vremyanamaza.org/ufa/"
   },
   "https://www.openstreetmap.org/way/702693175": {
     "hours": "24/7",
@@ -1842,7 +1901,10 @@
     "wheelchair": "yes"
   },
   "https://www.openstreetmap.org/way/842634926": {
-    "wheelchair": "yes"
+    "wheelchair": "yes",
+    "phone": "+7 (8453) 56-90-25",
+    "hours": "ежедневно: 06:00–23:00",
+    "contactSource": "https://vremyanamaza.org/engels/"
   },
   "https://www.openstreetmap.org/way/845720689": {
     "phone": "+7 937 7728888"
@@ -1920,6 +1982,346 @@
   },
   "https://www.openstreetmap.org/way/1221935909": {
     "site": "https://xn--80aax3bij.xn--p1ai/"
+  },
+  "https://www.openstreetmap.org/way/500477060": {
+    "phone": "+7 (937) 315-76-32",
+    "contactSource": "https://vremyanamaza.org/akyar/"
+  },
+  "https://www.openstreetmap.org/way/428806689": {
+    "phone": "+7 (8553) 32-88-25",
+    "contactSource": "https://vremyanamaza.org/almetevsk/"
+  },
+  "https://www.openstreetmap.org/way/47030854": {
+    "phone": "+7 (8553) 30-06-97",
+    "hours": "ежедневно: 08:00–16:00",
+    "contactSource": "https://vremyanamaza.org/almetevsk/"
+  },
+  "https://www.openstreetmap.org/way/496726353": {
+    "phone": "+7 (84376) 2-23-86",
+    "contactSource": "https://vremyanamaza.org/apastovo/"
+  },
+  "https://www.openstreetmap.org/way/704265378": {
+    "phone": "+7 (8512) 35-37-67",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/astrahan/"
+  },
+  "https://www.openstreetmap.org/node/9764458222": {
+    "phone": "+7 (34742) 3-11-79",
+    "contactSource": "https://vremyanamaza.org/bakaly/"
+  },
+  "https://www.openstreetmap.org/node/3046147390": {
+    "phone": "+7 (85569) 5-76-65",
+    "hours": "ежедневно: 09:00–18:00",
+    "contactSource": "https://vremyanamaza.org/bavly/"
+  },
+  "https://www.openstreetmap.org/way/1310655193": {
+    "phone": "+7 (3424) 23-63-33",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/berezniki/"
+  },
+  "https://www.openstreetmap.org/way/265653923": {
+    "phone": "+7 (939) 396-07-96",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/bolgar/",
+    "photo": "venue-photos/mosque-265653923.jpg",
+    "author": "Alexxx1979",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Bolgar._White_Mosque_P6270610_2575.jpg"
+  },
+  "https://www.openstreetmap.org/way/562504636": {
+    "phone": "+7 (908) 161-46-30",
+    "hours": "ежедневно: 09:00–19:00",
+    "contactSource": "https://vremyanamaza.org/bor/"
+  },
+  "https://www.openstreetmap.org/way/184010592": {
+    "phone": "+7 (992) 521-13-85",
+    "hours": "ежедневно: 10:00–16:00",
+    "contactSource": "https://vremyanamaza.org/chelyabinsk/"
+  },
+  "https://www.openstreetmap.org/node/2124773146": {
+    "phone": "+7 (84342) 5-15-10",
+    "contactSource": "https://vremyanamaza.org/chistopol/"
+  },
+  "https://www.openstreetmap.org/way/103681027": {
+    "phone": "+7 (84342) 4-04-47",
+    "contactSource": "https://vremyanamaza.org/chistopol/"
+  },
+  "https://www.openstreetmap.org/way/71427705": {
+    "phone": "+7 (84235) 2-66-60",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/dimitrovgrad/"
+  },
+  "https://www.openstreetmap.org/way/241696752": {
+    "phone": "+7 (34787) 3-02-41",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/dyurtyuli/"
+  },
+  "https://www.openstreetmap.org/way/81204669": {
+    "phone": "+7 (85557) 3-89-09",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/elabuga/"
+  },
+  "https://www.openstreetmap.org/way/146942052": {
+    "phone": "+7 (3412) 79-74-11",
+    "hours": "ежедневно: 07:00–19:00",
+    "contactSource": "https://vremyanamaza.org/izhevsk/"
+  },
+  "https://www.openstreetmap.org/way/106413354": {
+    "phone": "+7 (3412) 74-29-10",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/izhevsk/"
+  },
+  "https://www.openstreetmap.org/way/455297953": {
+    "phone": "+7 (3412) 90-56-62",
+    "contactSource": "https://vremyanamaza.org/izhevsk/"
+  },
+  "https://www.openstreetmap.org/way/87448745": {
+    "phone": "+7 (906) 335-43-51",
+    "contactSource": "https://vremyanamaza.org/joshkar-ola/"
+  },
+  "https://www.openstreetmap.org/way/52101467": {
+    "phone": "+7 (965) 647-32-85",
+    "hours": "ежедневно: 10:00–19:00",
+    "contactSource": "https://vremyanamaza.org/karmaskaly/"
+  },
+  "https://www.openstreetmap.org/way/169365141": {
+    "phone": "+7 (963) 433-80-16",
+    "hours": "ежедневно: 09:00–16:00",
+    "contactSource": "https://vremyanamaza.org/kirov/"
+  },
+  "https://www.openstreetmap.org/way/412777109": {
+    "phone": "+7 (915) 902-48-88",
+    "hours": "ежедневно: 09:00–21:00",
+    "contactSource": "https://vremyanamaza.org/kostroma/"
+  },
+  "https://www.openstreetmap.org/way/54747296": {
+    "phone": "+7 (391) 245-51-00",
+    "contactSource": "https://vremyanamaza.org/krasnoyarsk/"
+  },
+  "https://www.openstreetmap.org/way/72879979": {
+    "phone": "+7 (912) 979-05-63",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/kurgan/"
+  },
+  "https://www.openstreetmap.org/way/578387340": {
+    "phone": "+7 (928) 594-45-49",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/kurush/"
+  },
+  "https://www.openstreetmap.org/node/1601248680": {
+    "phone": "+7 (85595) 5-10-10",
+    "hours": "ежедневно: 07:00–19:00",
+    "contactSource": "https://vremyanamaza.org/leninogorsk/"
+  },
+  "https://www.openstreetmap.org/way/98877419": {
+    "phone": "+7 (982) 140-33-61",
+    "hours": "ежедневно: 10:00–17:00",
+    "contactSource": "https://vremyanamaza.org/lyantor/"
+  },
+  "https://www.openstreetmap.org/way/167299095": {
+    "phone": "+7 (927) 882-85-07",
+    "contactSource": "https://vremyanamaza.org/medvedevo/"
+  },
+  "https://www.openstreetmap.org/way/268224766": {
+    "phone": "+7 (963) 495-55-03",
+    "hours": "ежедневно: 08:00–22:00",
+    "contactSource": "https://vremyanamaza.org/megion/"
+  },
+  "https://www.openstreetmap.org/node/1420908145": {
+    "phone": "+7 (34764) 3-01-89",
+    "contactSource": "https://vremyanamaza.org/meleuz/"
+  },
+  "https://www.openstreetmap.org/way/119769112": {
+    "phone": "+7 (34783) 4-72-07",
+    "hours": "ежедневно: 08:00–20:00, перерыв 12:00–13:00",
+    "contactSource": "https://vremyanamaza.org/neftekamsk/"
+  },
+  "https://www.openstreetmap.org/way/129303291": {
+    "phone": "+7 (34759) 7-78-88",
+    "hours": "ежедневно: 09:00–18:00",
+    "contactSource": "https://vremyanamaza.org/nikolo-beryozovka/"
+  },
+  "https://www.openstreetmap.org/way/333046654": {
+    "phone": "+7 (8555) 36-07-36",
+    "hours": "ежедневно: 07:00–21:00",
+    "contactSource": "https://vremyanamaza.org/nizhnekamsk/"
+  },
+  "https://www.openstreetmap.org/way/289973889": {
+    "phone": "+7 (8555) 42-92-29",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/nizhnekamsk/"
+  },
+  "https://www.openstreetmap.org/relation/13028362": {
+    "phone": "+7 (831) 282-33-40",
+    "hours": "ежедневно: 10:00–16:00, перерыв 13:30–14:00",
+    "contactSource": "https://vremyanamaza.org/nizhnij-novgorod/"
+  },
+  "https://www.openstreetmap.org/way/174817534": {
+    "phone": "+7 (831) 253-36-33",
+    "hours": "ежедневно: 08:00–18:00",
+    "contactSource": "https://vremyanamaza.org/nizhnij-novgorod/"
+  },
+  "https://www.openstreetmap.org/way/52078753": {
+    "phone": "+7 (913) 892-21-30",
+    "hours": "ежедневно: 08:00–22:00",
+    "contactSource": "https://vremyanamaza.org/novosibirsk/"
+  },
+  "https://www.openstreetmap.org/node/1296231512": {
+    "phone": "+7 (3812) 36-56-43",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/omsk/"
+  },
+  "https://www.openstreetmap.org/way/46692821": {
+    "phone": "+7 (905) 527-27-00",
+    "contactSource": "https://vremyanamaza.org/orehovo-zuevo/"
+  },
+  "https://www.openstreetmap.org/way/444216993": {
+    "phone": "+7 (3532) 68-78-97",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/orenburg/"
+  },
+  "https://www.openstreetmap.org/node/6326460817": {
+    "phone": "+7 (4967) 69-07-15",
+    "contactSource": "https://vremyanamaza.org/podolsk/"
+  },
+  "https://www.openstreetmap.org/way/128493188": {
+    "phone": "+7 (961) 237-14-34",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/rubtsovsk/"
+  },
+  "https://www.openstreetmap.org/way/429066546": {
+    "phone": "+7 (846) 261-60-81",
+    "contactSource": "https://vremyanamaza.org/samara/"
+  },
+  "https://www.openstreetmap.org/way/43166965": {
+    "phone": "+7 (846) 340-74-66",
+    "hours": "ежедневно: 04:00–22:00",
+    "contactSource": "https://vremyanamaza.org/samara/"
+  },
+  "https://www.openstreetmap.org/way/429424679": {
+    "phone": "+7 (846) 330-06-54",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/samara/"
+  },
+  "https://www.openstreetmap.org/way/103029438": {
+    "phone": "+7 (8342) 24-00-00",
+    "contactSource": "https://vremyanamaza.org/saransk/"
+  },
+  "https://www.openstreetmap.org/relation/3921212": {
+    "phone": "+7 (8342) 76-00-64",
+    "contactSource": "https://vremyanamaza.org/saransk/"
+  },
+  "https://www.openstreetmap.org/way/292407272": {
+    "phone": "+7 (919) 351-38-39",
+    "hours": "ежедневно: 10:00–18:00",
+    "contactSource": "https://vremyanamaza.org/satka/"
+  },
+  "https://www.openstreetmap.org/way/92723169": {
+    "phone": "+7 (978) 814-59-37",
+    "hours": "ежедневно: 07:00–22:00",
+    "contactSource": "https://vremyanamaza.org/sevastopol/"
+  },
+  "https://www.openstreetmap.org/way/509131166": {
+    "phone": "+7 (84652) 2-26-68",
+    "hours": "ежедневно: 06:30–18:30",
+    "contactSource": "https://vremyanamaza.org/shentala/"
+  },
+  "https://www.openstreetmap.org/way/1096335107": {
+    "phone": "+7 (927) 936-37-52",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/sibaj/"
+  },
+  "https://www.openstreetmap.org/way/316479682": {
+    "phone": "+7 (34753) 2-07-73",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/starobaltachevo/"
+  },
+  "https://www.openstreetmap.org/way/183255549": {
+    "phone": "+7 (3473) 25-15-40",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/sterlitamak/"
+  },
+  "https://www.openstreetmap.org/way/107027934": {
+    "phone": "+7 (3473) 21-30-79",
+    "hours": "ежедневно: 09:00–18:00",
+    "contactSource": "https://vremyanamaza.org/sterlitamak/"
+  },
+  "https://www.openstreetmap.org/relation/2476592": {
+    "phone": "+7 (3462) 24-52-30",
+    "contactSource": "https://vremyanamaza.org/surgut/"
+  },
+  "https://www.openstreetmap.org/way/1225573081": {
+    "phone": "+7 (927) 022-88-66",
+    "hours": "ежедневно: 09:00–18:00",
+    "contactSource": "https://vremyanamaza.org/syzran/"
+  },
+  "https://www.openstreetmap.org/way/1272741892": {
+    "phone": "+7 (8482) 22-24-74",
+    "hours": "ежедневно: 08:00–18:00",
+    "contactSource": "https://vremyanamaza.org/tolyatti/"
+  },
+  "https://www.openstreetmap.org/way/56995421": {
+    "phone": "+7 (34791) 6-29-00",
+    "hours": "ежедневно: 09:00–21:00",
+    "contactSource": "https://vremyanamaza.org/uchaly/"
+  },
+  "https://www.openstreetmap.org/node/1331908739": {
+    "phone": "+7 (347) 256-18-46",
+    "contactSource": "https://vremyanamaza.org/ufa/"
+  },
+  "https://www.openstreetmap.org/way/288634715": {
+    "phone": "+7 (8422) 31-01-35",
+    "hours": "ежедневно: 09:00–21:00",
+    "contactSource": "https://vremyanamaza.org/ulyanovsk/"
+  },
+  "https://www.openstreetmap.org/way/345178079": {
+    "phone": "+7 (927) 271-26-79",
+    "hours": "ежедневно: 08:00–20:00",
+    "contactSource": "https://vremyanamaza.org/ulyanovsk/"
+  },
+  "https://www.openstreetmap.org/way/282064072": {
+    "phone": "+7 (8422) 62-20-45",
+    "hours": "ежедневно: 08:00–22:00, перерыв 13:00–14:00",
+    "contactSource": "https://vremyanamaza.org/ulyanovsk/"
+  },
+  "https://www.openstreetmap.org/way/450889505": {
+    "phone": "+7 (917) 419-03-48",
+    "contactSource": "https://vremyanamaza.org/verhneyarkeevo/"
+  },
+  "https://www.openstreetmap.org/node/1286770213": {
+    "phone": "+7 (34368) 4-77-05",
+    "hours": "ежедневно: 09:00–18:00",
+    "contactSource": "https://vremyanamaza.org/verhnyaya-pyshma/"
+  },
+  "https://www.openstreetmap.org/way/382005603": {
+    "phone": "+7 (927) 537-87-21",
+    "hours": "ежедневно: 01:45–23:00",
+    "contactSource": "https://vremyanamaza.org/volgograd/"
+  },
+  "https://www.openstreetmap.org/way/283669913": {
+    "phone": "+7 (83334) 6-02-78",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/vyatskie-polyany/"
+  },
+  "https://www.openstreetmap.org/way/100181430": {
+    "phone": "+7 (84371) 5-99-57",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/zelenodolsk/"
+  },
+  "https://www.openstreetmap.org/way/87452512": {
+    "phone": "+7 (84371) 3-41-51",
+    "hours": "ежедневно: круглосуточно",
+    "contactSource": "https://vremyanamaza.org/zelenodolsk/"
+  },
+  "https://www.openstreetmap.org/way/52105188": {
+    "phone": "+7 (84371) 4-08-86",
+    "contactSource": "https://vremyanamaza.org/zelenodolsk/"
+  },
+  "https://www.openstreetmap.org/way/175840770": {
+    "phone": "+7 (967) 231-87-01",
+    "hours": "ежедневно: 09:00–19:00, перерыв 12:30–13:30",
+    "contactSource": "https://vremyanamaza.org/zvenigorod/"
   },
   "https://www.openstreetmap.org/node/11682056810": {
     "phone": "+7 (983) 216-61-02",
@@ -2057,13 +2459,6 @@
     "phone": "+7 (968) 043-43-34",
     "hours": "Ежедневно 08:00–20:00",
     "site": "https://barakahalal.ru/"
-  },
-  "https://www.openstreetmap.org/way/265653923": {
-    "photo": "venue-photos/mosque-265653923.jpg",
-    "author": "Alexxx1979",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Bolgar._White_Mosque_P6270610_2575.jpg"
   },
   "https://www.openstreetmap.org/way/393600003": {
     "photo": "venue-photos/mosque-393600003.jpg",
@@ -2211,6 +2606,47 @@
   },
   "https://www.openstreetmap.org/way/508221031": {
     "contactSource": "https://vremyanamaza.org/surhahi/"
+  },
+  "https://www.openstreetmap.org/way/450884307": {
+    "phone": "+7 (909) 349-13-06",
+    "contactSource": "https://vremyanamaza.org/chekmagush/"
+  },
+  "https://www.openstreetmap.org/way/304547701": {
+    "phone": "+7 (926) 277-34-30",
+    "contactSource": "https://vremyanamaza.org/solnechnogorsk/",
+    "hours": "11:00–17:00"
+  },
+  "https://www.openstreetmap.org/way/449805597": {
+    "phone": "+7 (84249) 2-26-13",
+    "contactSource": "https://vremyanamaza.org/staraya-kulatka/"
+  },
+  "https://www.openstreetmap.org/way/802775195": {
+    "phone": "+7 (978) 032-46-94",
+    "contactSource": "https://vremyanamaza.org/gvardejskoe/"
+  },
+  "https://www.openstreetmap.org/way/507296959": {
+    "phone": "+7 (3537) 67-26-21",
+    "contactSource": "https://vremyanamaza.org/novotroitsk/",
+    "hours": "09:00–18:00"
+  },
+  "https://www.openstreetmap.org/way/1353396113": {
+    "phone": "+7 (906) 767-48-98",
+    "contactSource": "https://vremyanamaza.org/tuchkovo/",
+    "hours": "10:00–17:00, перерыв 12:00–13:00"
+  },
+  "https://www.openstreetmap.org/way/84230496": {
+    "phone": "+7 (83631) 6-03-57",
+    "contactSource": "https://vremyanamaza.org/volzhsk/",
+    "hours": "Круглосуточно"
+  },
+  "https://www.openstreetmap.org/way/492655270": {
+    "phone": "+7 (927) 671-31-84",
+    "contactSource": "https://vremyanamaza.org/shemordan/"
+  },
+  "https://www.openstreetmap.org/way/95281240": {
+    "phone": "+7 (496) 567-14-06",
+    "contactSource": "https://vremyanamaza.org/shhyolkovo/",
+    "hours": "08:00–18:00"
   },
   "https://www.openstreetmap.org/node/1639219442": {
     "phone": "+7 (928) 830-29-39",
